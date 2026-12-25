@@ -12,6 +12,81 @@
 @keyframes wishSprinkle{0%{transform:translateY(-5px) rotate(0);opacity:0}12%{opacity:1}100%{transform:translateY(300px) rotate(400deg);opacity:0}}
 @media(max-width:600px){.admin-festival-popup{top:50%;padding:15px;border-radius:20px}.festival-art{margin:10px auto}.admin-festival-popup p{font-size:.93rem}}
 @media(prefers-reduced-motion:reduce){.festival-confetti i{animation:none!important}}
+
+/* ANVIKA Admin — professional visual refresh (presentation only; no workflow changes) */
+:root{--navy:#10213d;--gold:#c9ac6b;--bg:#f3f5f9;--ink:#172238;--muted:#718096;--line:#e5eaf1;--white:#fff;--shadow:0 12px 34px rgba(16,33,61,.07)}
+body{background:radial-gradient(ellipse at 85% 0%,#fff9e9 0,transparent 32%),#f3f5f9;color:#172238;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;letter-spacing:.005em}
+.layout{grid-template-columns:260px minmax(0,1fr);min-height:100vh}
+.sidebar{background:linear-gradient(180deg,#10213d 0%,#172f52 100%);padding:26px 16px;box-shadow:8px 0 30px rgba(16,33,61,.08);position:relative}
+.sidebar:after{content:"";position:absolute;left:18px;right:18px;bottom:82px;height:1px;background:linear-gradient(90deg,transparent,#ffffff30,transparent)}
+.sidebar .brand{padding:0 12px 28px;font-size:1.04rem;letter-spacing:.12em}
+.sidebar .brand img{max-width:118px;max-height:48px;object-fit:contain}
+.sidebar nav{gap:8px}
+.navbtn{padding:13px 14px;border:1px solid transparent;border-radius:11px;color:#d5deeb;font-size:.92rem;transition:background .18s,border-color .18s,transform .18s}
+.navbtn:hover{background:#ffffff12;border-color:#ffffff15;transform:translateX(2px)}
+.navbtn.active{background:linear-gradient(100deg,#d8bd7e,#c9ac6b);border-color:#e9d49e;color:#10213d;box-shadow:0 7px 18px #050f201f}
+.side-note{line-height:1.7;margin:30px 12px;color:#b8c5d8}
+#sidebarLogout{width:calc(100% - 16px)!important;margin:14px 8px;background:#ffffff12!important;border:1px solid #ffffff28!important;color:#fff!important}
+.main{max-width:1500px;padding:34px clamp(18px,3vw,44px)}
+.top{padding:0 0 22px;margin-bottom:24px;border-bottom:1px solid #e2e8f0}
+.top h1{font-size:clamp(1.55rem,2.2vw,2rem);letter-spacing:-.035em;font-weight:850;color:#122746}
+.top .muted{font-size:.9rem;margin-top:5px}
+.main-card,.stat,.login-card{border:1px solid #e7ebf1;border-radius:17px;box-shadow:var(--shadow);background:rgba(255,255,255,.96)}
+.main-card{padding:24px;margin-bottom:20px}
+.main-card h2{font-size:1.14rem;letter-spacing:-.02em;color:#142b4a}
+.stats{gap:16px;margin-bottom:22px}
+.stat{padding:21px;position:relative;overflow:hidden}
+.stat:before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:linear-gradient(180deg,#e2ca8f,#bd9b4f)}
+.stat strong{font-size:1.9rem;letter-spacing:-.04em;color:#142b4a}
+.stat span{font-size:.83rem;font-weight:650;letter-spacing:.02em}
+button,.btn{transition:transform .16s ease,box-shadow .16s ease,background .16s ease}
+.btn{border-radius:10px;padding:11px 17px;font-weight:750;box-shadow:0 4px 12px rgba(16,33,61,.07)}
+.btn:not(:disabled):hover{transform:translateY(-1px);box-shadow:0 8px 18px rgba(16,33,61,.12)}
+.btn:not(.secondary):not(.danger){background:linear-gradient(110deg,#dfc783,#c9ac6b);color:#10213d}
+.btn.secondary{background:#f2f5f9;border:1px solid #e1e7ef;color:#263b59;box-shadow:none}
+.btn.danger{background:#fff0f0;border:1px solid #ffd6d6}
+input,textarea,select{border:1px solid #dce3ec;border-radius:10px;padding:12px 13px;outline:none;transition:border-color .15s,box-shadow .15s;background:#fff}
+input:focus,textarea:focus,select:focus{border-color:#c4a45d;box-shadow:0 0 0 3px rgba(201,172,107,.18)}
+label{color:#30425c;font-size:.86rem;letter-spacing:.01em}
+.status{border:1px solid #dce6f3;border-radius:11px;line-height:1.55}
+.status.error{border-color:#ffd4d4}
+.status.ok{border-color:#ccebd2}
+.photo{border:1px solid #e5eaf1;border-radius:14px;box-shadow:0 5px 16px rgba(16,33,61,.045);transition:transform .18s,box-shadow .18s}
+.photo:hover{transform:translateY(-2px);box-shadow:0 12px 24px rgba(16,33,61,.09)}
+.photo .body{padding:15px}
+.photo strong{color:#172d4b;line-height:1.45}
+.photo small{display:block;margin-top:4px;line-height:1.45}
+.actions{gap:8px;flex-wrap:wrap}
+.actions .btn{font-size:.82rem;padding:8px 11px}
+.linkcard{border:1px solid #e5eaf1;border-radius:12px;background:#fbfcfe}
+.linkcard a{color:#244e7d}
+.uploadbox{background:#fbfcfe;border:1px dashed #c5cfdd;border-radius:13px}
+.service-row{border-color:#e5eaf1;border-radius:12px;background:#fcfdff}
+.login-wrap{max-width:470px;margin:9vh auto;padding:24px}
+.login-card{padding:34px}
+.login-card h1{font-size:1.8rem;letter-spacing:-.035em;color:#142b4a}
+.login-card .brand{font-size:1rem;letter-spacing:.12em}
+#adminClock{background:#ffffff0b!important;border-color:#ffffff24!important;border-radius:12px!important}
+#globalMessage{box-shadow:0 6px 18px rgba(16,33,61,.05)}
+@media(max-width:800px){
+ .layout{grid-template-columns:1fr}
+ .sidebar{padding:14px 12px;box-shadow:0 6px 20px rgba(16,33,61,.1)}
+ .sidebar .brand{padding:3px 8px 13px}
+ .sidebar nav{gap:6px;padding-bottom:3px}
+ .navbtn{padding:10px 12px;font-size:.84rem}
+ .navbtn:hover{transform:none}
+ .main{padding:20px 14px}
+ .top{padding-bottom:16px;margin-bottom:18px}
+ .main-card{padding:18px}
+ .stat{padding:17px}
+}
+@media(max-width:460px){
+ .login-card{padding:24px}
+ .actions .btn{flex:1}
+ .top{flex-wrap:wrap}
+ .top>div:last-child{display:flex;gap:8px;flex-wrap:wrap}
+}
+
 </style></head><body>
 <div id="loginView" class="login-wrap"><div class="login-card"><div class="brand"><img src="../anvika-logo.jpg" alt="ANVIKA"><span>ADMIN PORTAL</span></div><h1>Welcome back</h1><p class="muted">Sign in to manage your ANVIKA website.</p><form id="loginForm"><label for="email">Admin email</label><input id="email" type="email" autocomplete="username" required><label for="password">Admin password</label><input id="password" type="password" autocomplete="current-password" required><p><button class="btn" type="submit">Secure Login</button> <button class="btn secondary" id="forgotPassword" type="button">Forgot password?</button> <a class="btn secondary" href="recover.html" style="display:inline-block;text-decoration:none">Admin recovery</a></p></form><form id="resetForm" class="hidden"><label for="newPassword">New password</label><input id="newPassword" type="password" minlength="12" autocomplete="new-password" required><label for="confirmPassword">Confirm new password</label><input id="confirmPassword" type="password" minlength="12" autocomplete="new-password" required><p><button class="btn" type="submit">Update password</button></p></form><div id="loginMessage" class="status hidden" role="status"></div></div></div>
 <div id="app" class="layout hidden"><aside class="sidebar"><div class="brand"><img src="../anvika-logo.jpg" alt="ANVIKA"><span>ADMIN</span></div><nav>
