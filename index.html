@@ -235,7 +235,23 @@ function renderNewYearWish(settings={}){
  };
  art.innerHTML='';
  if(/^https:\/\//i.test(image)){const img=document.createElement('img');img.src=image;img.alt='Festival celebration';img.referrerPolicy='no-referrer';art.append(img)}
- else {const visual=document.createElement('div');visual.style.cssText='display:grid;gap:12px;justify-items:center';const emojis=document.createElement('div');emojis.textContent=emojiArt[key]||'🎉 ✨ 🌸 🙏';emojis.style.cssText='font-size:clamp(2.1rem,5vw,3.7rem);line-height:1.4;letter-spacing:.08em;filter:drop-shadow(0 5px 12px #0005)';const words=document.createElement('div');words.textContent='ANVIKA FAMILY';words.style.cssText='font-weight:900;letter-spacing:.18em;color:#fff;font-size:.9rem';visual.append(emojis,words);art.append(visual)}
+ else {
+  const canvas=document.createElement('canvas');canvas.width=1200;canvas.height=760;canvas.setAttribute('role','img');canvas.setAttribute('aria-label',headline+' — ANVIKA');
+  const ctx=canvas.getContext('2d'),g=ctx.createLinearGradient(0,0,1200,760);g.addColorStop(0,'#102344');g.addColorStop(.55,'#244b70');g.addColorStop(1,'#8b6535');ctx.fillStyle=g;ctx.fillRect(0,0,1200,760);
+  ctx.strokeStyle='rgba(255,225,160,.55)';ctx.lineWidth=5;ctx.strokeRect(28,28,1144,704);ctx.strokeStyle='rgba(255,255,255,.22)';ctx.lineWidth=2;ctx.strokeRect(48,48,1104,664);
+  for(let i=0;i<90;i++){const x=(i*137)%1200,y=(i*83)%760;ctx.fillStyle=i%2?'rgba(255,220,145,.8)':'rgba(255,255,255,.65)';ctx.beginPath();ctx.arc(x,y,2+(i%4),0,Math.PI*2);ctx.fill()}
+  ctx.textAlign='center';ctx.shadowColor='rgba(0,0,0,.35)';ctx.shadowBlur=16;ctx.fillStyle='#f6d99b';ctx.font='800 34px Arial';ctx.fillText('ANVIKA INTEGRATED FACILITY MANAGEMENT',600,135);
+  ctx.fillStyle='#fff';ctx.font='800 66px Arial';let title=headline;if(title.length>26)title=title.slice(0,25)+'…';ctx.fillText(title,600,250);
+  ctx.font='100px "Apple Color Emoji","Segoe UI Emoji",sans-serif';ctx.fillText(emojiArt[key]||'🎉 ✨ 🌸 🙏',600,405);
+  ctx.font='34px Arial';ctx.fillStyle='#fff';const words=message.match(/.{1,42}(?:\\s|$)/g)||[message];words.slice(0,3).forEach((line,i)=>ctx.fillText(line.trim(),600,500+i*52));
+  ctx.fillStyle='#f6d99b';ctx.font='bold 30px Arial';ctx.fillText('WISHING YOU JOY, PEACE & PROSPERITY',600,680);ctx.shadowBlur=0;
+  const img=document.createElement('img');img.src=canvas.toDataURL('image/png');img.alt=headline+' ANVIKA festival greeting poster';img.style.cssText='width:100%;max-height:300px;object-fit:contain;border-radius:14px';art.append(img);
+ }
+ // Show the festival banner only during the festival's India-local calendar day (24 hours).
+ const parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).format(now);
+ const midnight=new Date(parts+'T00:00:00+05:30').getTime();
+ const remaining=Math.max(0,midnight+86400000-Date.now());
+ window.setTimeout(()=>{section.hidden=true;document.getElementById('newyear-confetti')?.remove()},remaining);
  if(document.getElementById('newyear-confetti'))return;
  const pieces=document.createElement('div');pieces.id='newyear-confetti';pieces.setAttribute('aria-hidden','true');document.body.append(pieces);
  const colors=['#f7d889','#ffffff','#7ed6ff','#ff8fa3','#b9f2c5','#d9a7ff'];
