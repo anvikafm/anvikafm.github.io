@@ -109,19 +109,8 @@ form .btn{min-height:48px}
 @media(max-width:700px){.newyear-banner{padding:8px 0}.newyear-inner{width:100%}.newyear-art img{width:100%;height:auto;max-height:none;object-fit:contain;border-radius:0!important}.newyear-art{border-radius:0!important}.newyear-banner{border-bottom-width:2px}}
 
 
-#anvika-wish-popup{position:fixed;right:24px;top:92px;width:min(390px,calc(100vw - 28px));z-index:10001;padding:22px 24px 20px;border:1px solid rgba(255,226,160,.85);border-radius:22px;background:radial-gradient(circle at 90% 0,rgba(255,220,139,.25),transparent 42%),linear-gradient(145deg,#102344,#244b70 72%,#59416a);color:#fff;box-shadow:0 22px 70px rgba(4,14,35,.38);text-align:center;opacity:0;visibility:hidden;transform:translateY(-18px) scale(.96);pointer-events:none}
-#anvika-wish-popup.is-visible{visibility:visible;pointer-events:auto;animation:anvikaWishPop .55s cubic-bezier(.2,.85,.25,1) forwards}
-@keyframes anvikaWishPop{0%{opacity:0;transform:translateY(-18px) scale(.94)}70%{opacity:1;transform:translateY(4px) scale(1.015)}100%{opacity:1;transform:translateY(0) scale(1)}}
-.anvika-wish-close{position:absolute;right:10px;top:8px;width:30px;height:30px;border:0;border-radius:50%;background:#ffffff24;color:#fff;font-size:23px;line-height:1;cursor:pointer}
-.anvika-wish-sparkles{font-size:27px;letter-spacing:5px;margin:0 0 7px;animation:anvikaWishSparkle 1.8s ease-in-out infinite alternate}
-@keyframes anvikaWishSparkle{to{transform:scale(1.09);filter:drop-shadow(0 0 9px #f8d98c)}}
-.anvika-wish-popup-brand{font-size:10px;font-weight:900;letter-spacing:3px;color:#f6d99b}
-.anvika-wish-popup-title{font-size:clamp(22px,4vw,29px);line-height:1.15;margin:9px 22px 8px;color:#fff}
-.anvika-wish-popup-emoji{font-size:34px;line-height:1.5;letter-spacing:5px;margin:5px 0 7px}
-.anvika-wish-popup-message{font-size:14px;line-height:1.55;color:#edf3fb;margin:0 auto;max-width:320px;white-space:pre-line}
-.anvika-wish-popup-footer{font-size:10px;letter-spacing:1.5px;color:#f6d99b;font-weight:800;margin-top:13px}
-@media(max-width:600px){#anvika-wish-popup{top:78px;right:14px;width:calc(100vw - 28px);padding:19px 18px 17px}}
-@media(prefers-reduced-motion:reduce){#anvika-wish-popup.is-visible{animation:none}.anvika-wish-sparkles{animation:none}}
+/* Legacy timed wish popup permanently disabled. */
+#anvika-wish-popup,.anvika-wish-popup,.anvika-wish-overlay,[data-anvika-wish-popup]{display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important}
 
 </style>
 </head>
@@ -328,6 +317,16 @@ function renderNewYearWish(settings={}){
  // The banner automatically switches at midnight India time; no manual refresh is needed.
 }
 
+// Permanent kill-switch for the legacy 15-second greeting popup.
+(function(){
+ window.clearInterval(window.__anvikaWishPopupInterval);
+ window.clearTimeout(window.__anvikaWishPopupHideTimer);
+ const kill=()=>document.querySelectorAll('#anvika-wish-popup,.anvika-wish-popup,.anvika-wish-overlay,[data-anvika-wish-popup]').forEach(el=>el.remove());
+ kill();
+ const observer=new MutationObserver(kill);
+ observer.observe(document.documentElement,{childList:true,subtree:true});
+ window.__anvikaLegacyWishPopupObserver=observer;
+})();
 renderNewYearWish({});
 const enquiryForm=document.getElementById('enquiry-form');
 if(enquiryForm){
