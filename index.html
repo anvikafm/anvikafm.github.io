@@ -91,6 +91,23 @@ form .btn{min-height:48px}
 @media(max-width:600px){.checks{grid-template-columns:1fr!important}.check{min-height:52px}.hero h1{font-size:clamp(2.45rem,12vw,3.5rem)}.hero-actions{gap:10px}.hero-actions .btn,.hero-actions .btn-outline{width:100%;text-align:center}.section-head{margin-bottom:30px}.gallery-grid{grid-template-columns:1fr}.gallery-item img{height:220px}.cta-box{border-radius:16px}.whatsapp-float{width:54px;height:54px;justify-content:center;padding:0}.whatsapp-float .wa-label{display:none}}
 
 .trust-strip{background:#fff;border-bottom:1px solid #e8edf4}.trust-inner{display:flex;align-items:center;justify-content:center;gap:22px;flex-wrap:wrap;padding:17px 0;color:#334a68;font-size:.88rem;font-weight:800}.trust-inner i{width:5px;height:5px;border-radius:50%;background:#d0ad63}@media(max-width:600px){.trust-inner{gap:9px 14px;padding:14px 0;font-size:.78rem}.trust-inner i{display:none}}
+
+/* ANVIKA New Year celebration */
+.newyear-banner{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(circle at 12% 10%,#294c78 0,transparent 32%),linear-gradient(120deg,#08172d,#142f55 60%,#4b315e);color:#fff;padding:34px 0;border-bottom:3px solid #d9b96f}
+.newyear-inner{width:min(1120px,92%);margin:auto;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:28px}
+.newyear-kicker{font-size:.76rem;font-weight:900;letter-spacing:.22em;text-transform:uppercase;color:#f2d68f}
+.newyear-banner h2{font-size:clamp(2.2rem,5vw,4.4rem);line-height:1.02;margin:8px 0 12px;letter-spacing:-.045em;color:#fff}
+.newyear-banner h2 span{color:#f4d78d}
+.newyear-banner p{margin:0;color:#e2eaf5;font-size:1.05rem;max-width:650px}
+.newyear-art{min-height:180px;border:1px solid #ffffff36;border-radius:22px;background:linear-gradient(145deg,#ffffff20,#ffffff08);display:grid;place-items:center;text-align:center;padding:18px;box-shadow:0 18px 45px #020b1d55}
+.newyear-art .year{font-size:clamp(3rem,7vw,5.8rem);font-weight:1000;line-height:1;color:#f6d98e;text-shadow:0 5px 25px #f5c75a66;letter-spacing:.06em}
+.newyear-art .stars{font-size:2rem;letter-spacing:.35em;color:#fff}
+.newyear-art img{max-width:100%;max-height:190px;object-fit:contain;border-radius:14px}
+#newyear-confetti{position:fixed;inset:0;pointer-events:none;z-index:9999;overflow:hidden}
+.ny-piece{position:absolute;top:-18px;width:8px;height:13px;border-radius:2px;opacity:.95;animation:ny-fall var(--fall,3s) linear forwards;transform:rotate(var(--rot,0deg))}
+@keyframes ny-fall{to{transform:translate3d(var(--drift,40px),110vh,0) rotate(780deg);opacity:.2}}
+@media(max-width:700px){.newyear-inner{grid-template-columns:1fr;gap:18px}.newyear-banner{padding:26px 0}.newyear-art{min-height:130px}.newyear-art .year{font-size:3.5rem}}
+
 </style>
 </head>
 <body>
@@ -99,6 +116,17 @@ form .btn{min-height:48px}
   <button class="menu-toggle" id="mobileMenuToggle" type="button" aria-expanded="false" aria-controls="publicNav">Menu ☰</button><nav class="links" id="publicNav"><a href="#home">Home</a><a href="#services">Services</a><a href="#about">About</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a></nav>
   <div style="display:flex;align-items:center;gap:10px"><a class="btn" href="admin/">Admin Login</a></div>
 </div></header>
+
+<section class="newyear-banner" id="newyear-wish" aria-label="ANVIKA New Year greeting">
+ <div class="newyear-inner">
+  <div><div class="newyear-kicker">A fresh beginning · New hopes · New achievements</div>
+   <h2 id="newyear-title">Happy New Year <span>2027!</span></h2>
+   <p id="newyear-message">ANVIKA परिवार की ओर से आपको और आपके परिवार को नववर्ष 2027 की हार्दिक शुभकामनाएँ। नया साल आपके जीवन में खुशियाँ, स्वास्थ्य, सफलता और समृद्धि लेकर आए।</p>
+  </div>
+  <div class="newyear-art" id="newyear-art"><div><div class="stars">✦ ✧ ✦</div><div class="year">2027</div><div style="font-weight:800;letter-spacing:.16em;color:#fff">WELCOME THE NEW YEAR</div></div></div>
+ </div>
+</section>
+
 <main>
 <section class="hero" id="home"><div class="wrap hero-grid">
   <div><div class="eyebrow" id="site-hero-eyebrow">Reliable people. Better-managed spaces.</div>
@@ -146,6 +174,23 @@ if(menuToggle&&publicNav){
   publicNav.classList.remove('open');menuToggle.setAttribute('aria-expanded','false');menuToggle.textContent='Menu ☰';
  }));
 }
+
+function renderNewYearWish(settings={}){
+ const enabled=settings.newYearEnabled===undefined?true:settings.newYearEnabled===true||settings.newYearEnabled==='true';
+ const section=document.getElementById('newyear-wish');if(!section)return;
+ section.hidden=!enabled;if(!enabled)return;
+ const title=String(settings.newYearTitle||'Happy New Year 2027!').slice(0,100);
+ const message=String(settings.newYearMessage||'ANVIKA परिवार की ओर से आपको और आपके परिवार को नववर्ष 2027 की हार्दिक शुभकामनाएँ। नया साल आपके जीवन में खुशियाँ, स्वास्थ्य, सफलता और समृद्धि लेकर आए।').slice(0,500);
+ document.getElementById('newyear-title').textContent=title;
+ document.getElementById('newyear-message').textContent=message;
+ const art=document.getElementById('newyear-art'),image=String(settings.newYearImageUrl||'').trim();
+ if(/^https:\/\//i.test(image)){art.innerHTML='';const img=document.createElement('img');img.src=image;img.alt='ANVIKA New Year celebration';img.referrerPolicy='no-referrer';art.append(img)}
+ const pieces=document.createElement('div');pieces.id='newyear-confetti';pieces.setAttribute('aria-hidden','true');document.body.append(pieces);
+ const colors=['#f7d889','#ffffff','#7ed6ff','#ff8fa3','#b9f2c5','#d9a7ff'];
+ for(let i=0;i<72;i++){const bit=document.createElement('i');bit.className='ny-piece';bit.style.left=(Math.random()*100)+'%';bit.style.background=colors[i%colors.length];bit.style.setProperty('--fall',(2.4+Math.random()*3.2)+'s');bit.style.setProperty('--drift',((Math.random()-.5)*220)+'px');bit.style.setProperty('--rot',(Math.random()*360)+'deg');bit.style.animationDelay=(Math.random()*.8)+'s';pieces.append(bit)}
+ window.setTimeout(()=>pieces.remove(),15000);
+}
+
 const enquiryForm=document.getElementById('enquiry-form');
 if(enquiryForm){
  enquiryForm.addEventListener('submit',async event=>{
@@ -196,7 +241,7 @@ if(enquiryForm){
 (async()=>{
  try{
   const {data,error}=await supabase.from('site_settings').select('data').eq('id','main').single();
-  if(!error&&data?.data){const s=data.data;const set=(id,v)=>{const el=document.getElementById(id);if(el&&v!==undefined&&v!==null)el.textContent=v};
+  if(!error&&data?.data){const s=data.data;renderNewYearWish(s);const set=(id,v)=>{const el=document.getElementById(id);if(el&&v!==undefined&&v!==null)el.textContent=v};
    set('site-hero-eyebrow',s.heroEyebrow);set('site-hero-title',s.heroTitle);set('site-hero-text',s.heroText);set('site-about-text',s.aboutText);set('site-cta-title',s.ctaTitle);set('site-cta-text',s.ctaText);set('site-business-name',s.businessName);set('site-footer-name',s.businessName);set('site-address',s.address);set('site-footer-address',s.address);
    const phone=document.getElementById('site-phone');if(phone&&s.phone){phone.textContent=s.phone;phone.href='tel:'+s.phone.replace(/[^+\d]/g,'')}
    const email=document.getElementById('site-email');if(email&&s.email){email.textContent=s.email;email.href='mailto:'+s.email}
