@@ -37,5 +37,10 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" v
 <text x="600" y="520" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-size="34" font-weight="bold">${esc(hindi)}</text>
 <text x="600" y="615" text-anchor="middle" fill="#f6d99b" font-family="Arial,sans-serif" font-size="24">WISHING YOU JOY, GOOD HEALTH &amp; SUCCESS</text>
 <text x="600" y="680" text-anchor="middle" fill="#fff" fill-opacity=".8" font-family="Arial,sans-serif" font-size="20">${esc(dateLabel)} · ANVIKA</text></svg>`;
-await import("node:fs/promises").then(fs => fs.writeFile("daily-poster.svg", svg, "utf8"));
+const fs = await import("node:fs/promises");
+await fs.mkdir("public", { recursive: true });
+await Promise.all([
+  fs.writeFile("daily-poster.svg", svg, "utf8"),
+  fs.writeFile("public/daily-poster.svg", svg, "utf8")
+]);
 console.log(`Generated ANVIKA daily poster for ${date}: ${title}`);
