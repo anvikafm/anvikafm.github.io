@@ -223,9 +223,19 @@ function renderNewYearWish(settings={}){
  document.getElementById('newyear-title').textContent=headline;
  document.getElementById('newyear-message').textContent=message;
  const art=document.getElementById('newyear-art'),image=String(settings.newYearImageUrl||'').trim();
+ const emojiArt={
+  '12-25':'🎄 🎅 🎁 ✨','01-01':'🎆 🥳 🎉 ✨','01-13':'🔥 🪘 🌾 🎉','01-14':'🪁 ☀️ 🌾 🙏','01-15':'🌸 🍚 🌞 🌾',
+  '01-26':'🇮🇳 🫡 🎖️ ✨','02-11':'📚 🎼 🌼 🙏','03-06':'🔱 🕉️ 🌙 🙏','03-10':'🌙 🤲 🕌 ✨','03-22':'🔥 🪔 🌺 ✨',
+  '03-23':'🎨 🌈 💦 🥳','03-26':'✝️ 🕊️ 🤍 🙏','04-07':'🌿 🪔 🌼 🎉','04-14':'🌾 🥁 🎉 🌞','04-15':'🏹 🚩 🙏 🌸',
+  '04-19':'🙏 🕊️ 🌼 🤍','05-17':'🌙 🤲 🕌 💚','05-20':'☸️ 🪷 🕯️ 🙏','06-16':'🌙 🕊️ 🤲 🤍','07-05':'🚩 🛕 🌼 🙏',
+  '08-15':'🇮🇳 🫡 🎉 🕊️','08-17':'🧵 🎀 ❤️ 💐','08-25':'🦚 🪈 🦚 🪔','09-04':'🐘 🙏 🪔 🌺',
+  '09-12':'🌼 🌺 🍃 🎉','10-02':'🇮🇳 🕊️ 🤍 🙏','10-09':'🏹 🔥 🪔 🎉','10-18':'🌙 ❤️ 🌹 ✨',
+  '10-29':'🪔 🪷 🎆 ✨','10-30':'🐄 🌿 🙏 🌼','10-31':'💐 🎁 ❤️ 🌸','11-04':'☀️ 🙏 🌊 🪔',
+  '11-14':'🙏 🪯 🌼 🕊️'
+ };
  art.innerHTML='';
  if(/^https:\/\//i.test(image)){const img=document.createElement('img');img.src=image;img.alt='Festival celebration';img.referrerPolicy='no-referrer';art.append(img)}
- else {const visual=document.createElement('div');visual.innerHTML='<div class="stars">✦ ✧ ✦</div><div class="year" style="font-size:clamp(2rem,5vw,4rem)">शुभकामनाएँ</div><div style="font-weight:800;letter-spacing:.12em;color:#fff">ANVIKA FAMILY</div>';art.append(visual)}
+ else {const visual=document.createElement('div');visual.style.cssText='display:grid;gap:12px;justify-items:center';const emojis=document.createElement('div');emojis.textContent=emojiArt[key]||'🎉 ✨ 🌸 🙏';emojis.style.cssText='font-size:clamp(2.1rem,5vw,3.7rem);line-height:1.4;letter-spacing:.08em;filter:drop-shadow(0 5px 12px #0005)';const words=document.createElement('div');words.textContent='ANVIKA FAMILY';words.style.cssText='font-weight:900;letter-spacing:.18em;color:#fff;font-size:.9rem';visual.append(emojis,words);art.append(visual)}
  if(document.getElementById('newyear-confetti'))return;
  const pieces=document.createElement('div');pieces.id='newyear-confetti';pieces.setAttribute('aria-hidden','true');document.body.append(pieces);
  const colors=['#f7d889','#ffffff','#7ed6ff','#ff8fa3','#b9f2c5','#d9a7ff'];
