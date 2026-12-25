@@ -1,5 +1,9 @@
 name: ANVIKA Daily Poster
 on:
+  push:
+    paths:
+      - "scripts/generate-daily-poster.mjs"
+      - ".github/workflows/daily-poster.yml"
   schedule:
     - cron: "30 18 * * *"
   workflow_dispatch:
