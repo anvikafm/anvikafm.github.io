@@ -265,6 +265,7 @@ const festivalCalendarByYear={
 function renderNewYearWish(settings={}){
  const enabled=settings.newYearEnabled===undefined?true:settings.newYearEnabled===true||settings.newYearEnabled==='true';
  const section=document.getElementById('newyear-wish');if(!section)return;
+ if(!enabled){section.hidden=true;window.clearInterval(window.__anvikaSprinkleInterval);const oldLayer=document.getElementById('newyear-confetti');if(oldLayer)oldLayer.remove();return;}
  const now=new Date(),dateKey=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).format(now);
  const key=dateKey.slice(5),year=dateKey.slice(0,4);
  const festival=(festivalCalendarByYear[year]&&festivalCalendarByYear[year][key])||festivalCalendar[key]||['✨ ANVIKA Daily Special!','हर दिन एक नई शुरुआत है। ANVIKA परिवार की ओर से आपको खुशियों, अच्छे स्वास्थ्य और सफलता से भरे दिन की शुभकामनाएँ।'];
@@ -291,21 +292,16 @@ function renderNewYearWish(settings={}){
  };
  art.innerHTML='';if(emojiRow)emojiRow.textContent=emojiArt[key]||'🎉 ✨ 🌸 🙏';
  {
-  const dailyPoster=document.createElement('img');dailyPoster.src='/daily-poster.svg?date='+encodeURIComponent(dateKey)+'&v=festival-auto-2027';dailyPoster.alt=headline+' ANVIKA illustrated festival greeting poster';dailyPoster.style.cssText='display:block;width:100%;height:auto;max-height:none;object-fit:contain;border-radius:18px';dailyPoster.onerror=()=>{dailyPoster.remove();art.textContent=emojiArt[key]||'🎉 ✨ 🌸 🙏'};art.append(dailyPoster);
-  const canvas=document.createElement('canvas');canvas.width=1200;canvas.height=760;canvas.setAttribute('role','img');canvas.setAttribute('aria-label',headline+' — ANVIKA');
-  const ctx=canvas.getContext('2d'),g=ctx.createLinearGradient(0,0,1200,760);g.addColorStop(0,'#102344');g.addColorStop(.55,'#244b70');g.addColorStop(1,'#8b6535');ctx.fillStyle=g;ctx.fillRect(0,0,1200,760);
-  ctx.strokeStyle='rgba(255,225,160,.55)';ctx.lineWidth=5;ctx.strokeRect(28,28,1144,704);ctx.strokeStyle='rgba(255,255,255,.22)';ctx.lineWidth=2;ctx.strokeRect(48,48,1104,664);
-  for(let i=0;i<90;i++){const x=(i*137)%1200,y=(i*83)%760;ctx.fillStyle=i%2?'rgba(255,220,145,.8)':'rgba(255,255,255,.65)';ctx.beginPath();ctx.arc(x,y,2+(i%4),0,Math.PI*2);ctx.fill()}
-  ctx.textAlign='center';ctx.shadowColor='rgba(0,0,0,.35)';ctx.shadowBlur=16;ctx.fillStyle='#f6d99b';ctx.font='800 34px Arial';ctx.fillText('ANVIKA INTEGRATED FACILITY MANAGEMENT',600,135);
-  ctx.fillStyle='#fff';ctx.font='800 66px Arial';let title=headline;if(title.length>26)title=title.slice(0,25)+'…';ctx.fillText(title,600,250);
-  ctx.font='100px "Apple Color Emoji","Segoe UI Emoji",sans-serif';ctx.fillText(emojiArt[key]||'🎉 ✨ 🌸 🙏',600,405);
-  ctx.font='34px Arial';ctx.fillStyle='#fff';const words=message.match(/.{1,42}(?:\s|$)/g)||[message];words.slice(0,3).forEach((line,i)=>ctx.fillText(line.trim(),600,500+i*52));
-  ctx.fillStyle='#f6d99b';ctx.font='bold 30px Arial';ctx.fillText('WISHING YOU JOY, PEACE & PROSPERITY',600,680);ctx.shadowBlur=0;
-  const img=document.createElement('img');img.src=canvas.toDataURL('image/png');img.alt=headline+' ANVIKA festival greeting poster';img.style.cssText='display:none;width:100%;max-height:300px;object-fit:contain;border-radius:14px';img.onerror=()=>{};art.append(img);
+  const dailyPoster=document.createElement('img');
+  dailyPoster.src='/daily-poster.svg?date='+encodeURIComponent(dateKey)+'&v=festival-auto-2027';
+  dailyPoster.alt=headline+' ANVIKA festival greeting poster';
+  dailyPoster.loading='eager';dailyPoster.decoding='async';
+  dailyPoster.style.cssText='display:block;width:100%;height:auto;max-height:none;object-fit:contain;border-radius:18px';
+  dailyPoster.onerror=()=>{dailyPoster.remove();art.textContent=emojiArt[key]||'🎉 ✨ 🌸 🙏'};
+  art.append(dailyPoster);
  }
 
- // Replace the repeating popup with a light festival-sprinkle celebration.
- // The full festival wish stays visible in the page banner; sprinkles appear briefly every 15 seconds.
+ // Keep the festival wish visible in the banner; brief sprinkles run once per minute.
  window.clearInterval(window.__anvikaWishPopupInterval);
  window.clearTimeout(window.__anvikaWishPopupHideTimer);
  const sprinkleColors=['#f7d889','#ffffff','#7ed6ff','#ff8fa3','#b9f2c5','#d9a7ff','#ffb86b'];
@@ -330,11 +326,6 @@ function renderNewYearWish(settings={}){
  sprinkleBurst();
  window.__anvikaSprinkleInterval=window.setInterval(sprinkleBurst,60000);
  // The banner automatically switches at midnight India time; no manual refresh is needed.
- if(document.getElementById('newyear-confetti'))return;
- const pieces=document.createElement('div');pieces.id='newyear-confetti';pieces.setAttribute('aria-hidden','true');document.body.append(pieces);
- const colors=['#f7d889','#ffffff','#7ed6ff','#ff8fa3','#b9f2c5','#d9a7ff'];
- for(let i=0;i<72;i++){const bit=document.createElement('i');bit.className='ny-piece';bit.style.left=(Math.random()*100)+'%';bit.style.background=colors[i%colors.length];bit.style.setProperty('--fall',(2.4+Math.random()*3.2)+'s');bit.style.setProperty('--drift',((Math.random()-.5)*220)+'px');bit.style.setProperty('--rot',(Math.random()*360)+'deg');bit.style.animationDelay=(Math.random()*.8)+'s';pieces.append(bit)}
- window.setTimeout(()=>pieces.remove(),15000);
 }
 
 renderNewYearWish({});
