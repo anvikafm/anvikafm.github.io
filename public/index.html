@@ -344,7 +344,7 @@ if(enquiryForm){
   }
   const payload={
    name:String(fd.get('name')||'').trim(),
-   phone:String(fd.get('phone')||'').replace(/\D/g,''),
+   phone:String(fd.get('phone')||'').replace(/\D/g,'').replace(/^91(?=\d{10}$)/,''),
    email:String(fd.get('email')||'').trim().toLowerCase(),
    organisation:String(fd.get('organisation')||'').trim(),
    requirement:String(fd.get('requirement')||'').trim(),
@@ -353,7 +353,13 @@ if(enquiryForm){
   const emailOk=/^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i.test(payload.email);
   if(payload.name.length<2||payload.name.length>120||!/^\d{10}$/.test(payload.phone)||!emailOk||payload.organisation.length<2||payload.organisation.length>180||payload.requirement.length<10||payload.requirement.length>3000){
    errorBox.hidden=false;
-   errorBox.textContent='Please enter a valid name, 10-digit Indian mobile number, valid email address, organisation and requirement (at least 10 characters).';
+   const invalid=[];
+   if(payload.name.length<2||payload.name.length>120)invalid.push('name');
+   if(!/^\d{10}$/.test(payload.phone))invalid.push('10-digit mobile number');
+   if(!emailOk)invalid.push('email address');
+   if(payload.organisation.length<2||payload.organisation.length>180)invalid.push('organisation');
+   if(payload.requirement.length<10||payload.requirement.length>3000)invalid.push('requirement');
+   errorBox.textContent='Please check: '+invalid.join(', ')+'.';
    button.disabled=false;button.textContent='Send enquiry';return;
   }
   try{
