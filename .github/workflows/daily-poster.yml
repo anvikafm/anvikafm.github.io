@@ -1,0 +1,31 @@
+name: ANVIKA Daily Poster
+on:
+  schedule:
+    - cron: "30 18 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: anvika-daily-poster
+  cancel-in-progress: false
+jobs:
+  generate-and-publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout website
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Generate today's India-time poster
+        run: node scripts/generate-daily-poster.mjs
+      - name: Publish poster to GitHub Pages
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add daily-poster.svg
+          if git diff --cached --quiet; then
+            echo "Poster is already current."
+          else
+            git commit -m "Publish ANVIKA daily greeting poster"
+            git push origin main
+          fi
