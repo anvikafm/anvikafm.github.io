@@ -38,7 +38,7 @@ function showReset(){sendForm.hidden=true;resetForm.hidden=false;document.getEle
 sendForm.addEventListener('submit',async event=>{
  event.preventDefault();sendButton.disabled=true;sendButton.textContent='Sending secure link…';status.hidden=true;
  try{
-  const redirectTo=window.location.origin+window.location.pathname;
+  const redirectTo='https://anvikafm.github.io/admin/recover.html';
   const {error}=await supabase.auth.resetPasswordForEmail(ADMIN_EMAIL,{redirectTo});
   if(error)throw error;
   show('If the registered admin account is eligible, Supabase will send a password recovery link to '+ADMIN_EMAIL+'. Check Inbox and Spam.','ok');
