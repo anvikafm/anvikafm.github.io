@@ -237,59 +237,87 @@ if(enquiryForm){
  {m:11,d:31,icon:'🥳',title:'Happy New Year’s Eve!',message:'Wishing you a joyful farewell to the year and a wonderful year ahead.'}
  ];
  const greetings=[
- [/holi/i,['🎨','Happy Holi!','May your life be filled with vibrant colours, happiness and togetherness.']],
- [/diwali|deepavali/i,['🪔','Happy Diwali!','May the festival of lights bring prosperity, peace and happiness.']],
+ [/holi|dolyatra|dol jatra/i,['🎨','Happy Holi!','May your life be filled with vibrant colours, happiness and togetherness.']],
+ [/diwali|deepavali|deepawali/i,['🪔','Happy Diwali!','May the festival of lights bring prosperity, peace and happiness.']],
  [/chhath/i,['🌅','Chhath Puja ki hardik shubhkamnayein!','May Surya Dev bless every family with health, strength and prosperity.']],
- [/raksha bandhan/i,['🧵','Happy Raksha Bandhan!','Celebrating the bond of love, care and togetherness.']],
- [/janmashtami/i,['🦚','Happy Krishna Janmashtami!','May love, wisdom and positivity fill every heart.']],
- [/ganesh/i,['🐘','Happy Ganesh Chaturthi!','May Lord Ganesha remove obstacles and bring success and happiness.']],
- [/dussehra|vijaya dashami/i,['🏹','Happy Dussehra!','May goodness, courage and truth always triumph.']],
- [/ram navmi/i,['🏹','Happy Ram Navami!','May Lord Ram inspire truth, courage and compassion.']],
- [/maha.?shivratri/i,['🔱','Maha Shivratri ki hardik shubhkamnayein!','May Lord Shiva bless everyone with peace, strength and wisdom.']],
- [/eid|id-ul-fitr/i,['🌙','Eid Mubarak!','May this special day bring peace, kindness and blessings to all.']],
+ [/raksha bandhan|rakhi/i,['🧵','Happy Raksha Bandhan!','Celebrating the bond of love, care and togetherness.']],
+ [/janmashtami|krishna ashtami/i,['🦚','Happy Krishna Janmashtami!','May love, wisdom and positivity fill every heart.']],
+ [/ganesh|vinayaka chaturthi/i,['🐘','Happy Ganesh Chaturthi!','May Lord Ganesha remove obstacles and bring success and happiness.']],
+ [/dussehra|vijaya dashami|vijayadashami/i,['🏹','Happy Dussehra!','May goodness, courage and truth always triumph.']],
+ [/ram navmi|rama navami/i,['🏹','Happy Ram Navami!','May Lord Ram inspire truth, courage and compassion.']],
+ [/maha.?shivratri|shivaratri/i,['🔱','Maha Shivratri ki hardik shubhkamnayein!','May Lord Shiva bless everyone with peace, strength and wisdom.']],
+ [/eid|id-ul-fitr|ramzan|ramadan/i,['🌙','Eid Mubarak!','May this special day bring peace, kindness and blessings to all.']],
  [/bakrid|id-ul-zuha|eid al-adha/i,['🌙','Eid al-Adha Mubarak!','Wishing you and your loved ones peace, generosity and blessings.']],
- [/guru nanak/i,['🙏','Happy Guru Nanak Jayanti!','May the message of equality, service and kindness guide us.']],
+ [/muharram|ashura/i,['🌙','Warm wishes on Muharram','May this day bring reflection, peace and compassion.']],
+ [/milad|mawlid|eid-e-milad/i,['🌙','Eid-e-Milad Mubarak!','Wishing everyone peace, kindness and blessings.']],
+ [/guru nanak|gurpurab/i,['🙏','Happy Guru Nanak Jayanti!','May the message of equality, service and kindness guide us.']],
+ [/guru gobind/i,['🙏','Guru Gobind Singh Jayanti','May courage, service and compassion inspire us all.']],
  [/christmas/i,['🎄','Merry Christmas!','May your home be filled with peace, love, joy and beautiful moments.']],
  [/republic day/i,['🇮🇳','Happy Republic Day!','Celebrating the Constitution, unity and spirit of our incredible India.']],
  [/independence day/i,['🇮🇳','Happy Independence Day!','Celebrating freedom, courage and the unity of India.']],
  [/gandhi/i,['🕊️','Gandhi Jayanti','Remembering the message of truth, peace and non-violence.']],
- [/makar sankranti|pongal/i,['🪁','Happy Makar Sankranti & Pongal!','May this harvest season bring prosperity, warmth and new hope.']],
- [/buddha purnima/i,['🌕','Buddha Purnima','May the teachings of compassion, wisdom and peace inspire us.']],
+ [/makar sankranti|pongal|magh bihu|lohri/i,['🪁','Happy harvest festival!','May this season bring prosperity, warmth and new hope.']],
+ [/buddha purnima|vesak/i,['🌕','Buddha Purnima','May the teachings of compassion, wisdom and peace inspire us.']],
  [/mahavir jayanti/i,['🙏','Mahavir Jayanti','May the values of peace, truth and non-violence guide us all.']],
- [/good friday/i,['✝️','Good Friday','Wishing everyone a day of reflection, compassion and peace.']],
+ [/good friday|maundy thursday/i,['✝️','Good Friday','Wishing everyone a day of reflection, compassion and peace.']],
  [/easter/i,['🐣','Happy Easter!','May this day bring hope, renewal and joy to every home.']],
- [/onam/i,['🌼','Happy Onam!','Wishing you a joyful Onam filled with harmony and prosperity.']],
- [/rath yatra/i,['🛕','Happy Rath Yatra!','May Lord Jagannath bless everyone with happiness and well-being.']],
- [/basant|vasant panchami/i,['🌼','Basant Panchami ki hardik shubhkamnayein!','May knowledge, creativity and new beginnings brighten your life.']],
- [/ugadi|gudi padwa|chaitra suk/i,['🌸','Happy Ugadi & Gudi Padwa!','Wishing you a prosperous and joyful new beginning.']]
+ [/onam|thiruvonam/i,['🌼','Happy Onam!','Wishing you a joyful Onam filled with harmony and prosperity.']],
+ [/rath yatra|jagannath/i,['🛕','Happy Rath Yatra!','May Lord Jagannath bless everyone with happiness and well-being.']],
+ [/basant|vasant panchami|sri panchami/i,['🌼','Basant Panchami ki hardik shubhkamnayein!','May knowledge, creativity and new beginnings brighten your life.']],
+ [/ugadi|gudi padwa|chaitra suk|cheti chand/i,['🌸','Happy Ugadi & Gudi Padwa!','Wishing you a prosperous and joyful new beginning.']],
+ [/shivaji jayanti/i,['🚩','Shivaji Jayanti','Remembering the courage and leadership of Chhatrapati Shivaji Maharaj.']],
+ [/ravidas/i,['🙏','Guru Ravidas Jayanti','May equality, compassion and humanity guide us all.']],
+ [/ambedkar/i,['🇮🇳','Ambedkar Jayanti','Remembering the architect of the Indian Constitution.']],
+ [/vaisakhi|baisakhi|vishu|tamil new year/i,['🌾','Happy regional New Year & harvest festival!','Wishing you prosperity, happiness and new beginnings.']],
+ [/navroz|parsi new year/i,['✨','Navroz Mubarak!','May the New Year bring peace, prosperity and happiness.']],
+ [/hazrat ali|shab.?e.?barat|jamat-ul-vida/i,['🌙','Warm wishes on this special occasion','May the day bring peace, kindness and blessings.']],
+ [/rabindranath tagore/i,['📚','Remembering Rabindranath Tagore','Celebrating literature, learning and creativity.']],
+ [/children.?s day/i,['🧒','Happy Children’s Day!','Celebrating every child’s curiosity, dreams and bright future.']],
+ [/teachers.?day/i,['👩‍🏫','Happy Teachers’ Day!','Thank you to the teachers who inspire and guide us.']]
  ];
  const now=new Date();
  const dateKey=[now.getFullYear(),String(now.getMonth()+1).padStart(2,'0'),String(now.getDate()).padStart(2,'0')].join('-');
- let event=fixed.find(x=>x.m===now.getMonth()&&x.d===now.getDate());
- // Fetch this year's India holiday calendar on every page open; the year rolls over automatically.
+ const events=[];
+ const fixedToday=fixed.find(x=>x.m===now.getMonth()&&x.d===now.getDate());
+ if(fixedToday)events.push({name:fixedToday.title,icon:fixedToday.icon,message:fixedToday.message});
+ const addEvent=name=>{if(name&&!events.some(e=>e.name.toLowerCase()===name.toLowerCase()))events.push({name});};
+ // National public-holiday data; automatically requests the current year.
  try{
   const response=await fetch('https://nagerholidays.com/api/v4/Holidays/IN/'+now.getFullYear(),{headers:{Accept:'application/json'},cache:'no-store'});
+  if(response.ok){const list=await response.json();(Array.isArray(list)?list:[]).filter(h=>h.date===dateKey).forEach(h=>addEvent(h.localName||h.name));}
+ }catch(err){console.info('National holiday feed unavailable',err)}
+ // Festival + gazetted/restricted holiday calendar feed (updated by its publisher).
+ try{
+  const response=await fetch('https://freepanchang.org/calendar/free-panchang.ics',{cache:'no-store'});
   if(response.ok){
-   const holidays=await response.json();
-   const today=(Array.isArray(holidays)?holidays:[]).find(h=>h.date===dateKey);
-   if(today){
-    const label=String(today.localName||today.name||'');
-    const match=greetings.find(([pattern])=>pattern.test(label));
-    if(match)event={icon:match[1][0],title:match[1][1],message:match[1][2]};
-    else if(!event)event={icon:'🎉',title:'Today is a special day in India!',message:'Warm wishes to you and your family from ANVIKA.'};
+   const raw=(await response.text()).replace(/\r?\n[ \t]/g,'');
+   const blocks=raw.split('BEGIN:VEVENT');
+   for(const block of blocks){
+    const dateMatch=block.match(/DTSTART(?:;[^:]*)?:(\d{4})(\d{2})(\d{2})/);
+    if(!dateMatch||dateMatch[1]+'-'+dateMatch[2]+'-'+dateMatch[3]!==dateKey)continue;
+    const summary=block.match(/SUMMARY(?:;[^:]*)?:(.*)/);
+    if(summary)addEvent(summary[1].replace(/\\,/g,',').replace(/\\;/g,';').replace(/\\n/g,' ').trim());
    }
   }
- }catch(err){console.info('Festival calendar is temporarily offline; fixed-date greetings remain available.',err)}
- if(!event)return;
+ }catch(err){console.info('Festival calendar feed unavailable',err)}
+ const matched=[];
+ for(const event of events){
+  if(event.icon){matched.push(event);continue;}
+  const match=greetings.find(([pattern])=>pattern.test(event.name));
+  if(match)matched.push({name:event.name,icon:match[1][0],title:match[1][1],message:match[1][2]});
+  else matched.push({name:event.name,icon:'🎉',title:event.name,message:'Warm wishes to you and your family from ANVIKA.'});
+ }
+ if(!matched.length)return;
+ const unique=[...new Map(matched.map(e=>[e.title||e.name,e])).values()];
+ const first=unique[0];
  const box=document.getElementById('festivalGreeting');
- document.getElementById('festivalIcon').textContent=event.icon;
- document.getElementById('festivalTitle').textContent=event.title;
- document.getElementById('festivalMessage').textContent=event.message;
+ document.getElementById('festivalIcon').textContent=unique.map(e=>e.icon||'🎉').join(' ');
+ document.getElementById('festivalTitle').textContent=unique.length===1?first.title||first.name:'Today: '+unique.map(e=>e.title||e.name).join(' • ');
+ document.getElementById('festivalMessage').textContent=unique.length===1?first.message:'ANVIKA sends warm wishes to you and your family on all today’s festivals and special occasions.';
  document.getElementById('festivalDate').textContent=now.toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'});
  box.hidden=false;
- // No daily suppression: show the greeting on every fresh website open.
  document.getElementById('festivalClose').addEventListener('click',()=>{box.hidden=true});
- setTimeout(()=>{box.hidden=true},14000);
-})();
+ setTimeout(()=>{box.hidden=true},16000);
+})();;
 </script>
 </body></html>
