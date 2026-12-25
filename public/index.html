@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://yffworylbqxlmweujmjs.supabase.co; connect-src 'self' https://yffworylbqxlmweujmjs.supabase.co wss://yffworylbqxlmweujmjs.supabase.co https://nagerholidays.com; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://yffworylbqxlmweujmjs.supabase.co wss://yffworylbqxlmweujmjs.supabase.co; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -92,15 +92,37 @@ form .btn{min-height:48px}
 
 .trust-strip{background:#fff;border-bottom:1px solid #e8edf4}.trust-inner{display:flex;align-items:center;justify-content:center;gap:22px;flex-wrap:wrap;padding:17px 0;color:#334a68;font-size:.88rem;font-weight:800}.trust-inner i{width:5px;height:5px;border-radius:50%;background:#d0ad63}@media(max-width:600px){.trust-inner{gap:9px 14px;padding:14px 0;font-size:.78rem}.trust-inner i{display:none}}
 
-.festival-greeting{position:fixed;top:92px;left:50%;transform:translateX(-50%);z-index:50;width:min(92vw,560px);padding:22px 54px 20px 22px;border:1px solid #e8d7a8;border-radius:20px;background:linear-gradient(135deg,#fffdf5,#fff 62%,#f4f8ff);box-shadow:0 18px 55px #101f3a30;text-align:center;animation:festivalPop .65s cubic-bezier(.2,.8,.2,1) both;overflow:hidden}.festival-greeting[hidden]{display:none}.festival-icon{font-size:2rem}.festival-greeting h2{margin:7px 0 5px;color:#142b4d;font-size:clamp(1.35rem,4vw,1.8rem);line-height:1.2}.festival-greeting p{margin:0;color:#52627a;font-size:.96rem}.festival-date{display:inline-block;margin-top:10px;padding:5px 12px;border-radius:99px;background:#f5edda;color:#765b25;font-size:.78rem;font-weight:800}.festival-close{position:absolute;right:12px;top:10px;width:34px;height:34px;border:0;border-radius:50%;background:#edf1f6;color:#233a5b;font-size:1.2rem;font-weight:800}.festival-sparkles{position:absolute;inset:0;pointer-events:none;overflow:hidden}.festival-sparkles span{position:absolute;top:-30px;font-size:1.2rem;opacity:0;animation:festivalFall 4.8s ease-in infinite}.festival-sparkles span:nth-child(1){left:8%;animation-delay:.1s}.festival-sparkles span:nth-child(2){left:25%;animation-delay:1.3s}.festival-sparkles span:nth-child(3){left:72%;animation-delay:.7s}.festival-sparkles span:nth-child(4){left:90%;animation-delay:2s}@keyframes festivalPop{from{opacity:0;transform:translate(-50%,-18px) scale(.96)}to{opacity:1;transform:translate(-50%,0) scale(1)}}@keyframes festivalFall{0%{transform:translateY(0) rotate(0);opacity:0}12%{opacity:.85}90%{opacity:.7}100%{transform:translateY(190px) rotate(220deg);opacity:0}}@media(max-width:600px){.festival-greeting{top:82px;padding:18px 46px 16px 16px;border-radius:16px}.festival-greeting p{font-size:.88rem}}@media(prefers-reduced-motion:reduce){.festival-greeting,.festival-sparkles span{animation:none!important}}
+/* ANVIKA New Year celebration */
+#newyear-wish{display:block!important;visibility:visible!important;position:relative;z-index:2;margin:0!important}#newyear-wish[hidden]{display:block!important}.newyear-banner{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(circle at 12% 10%,#294c78 0,transparent 32%),linear-gradient(120deg,#08172d,#142f55 60%,#4b315e);color:#fff;padding:34px 0;border-bottom:3px solid #d9b96f}
+.newyear-inner{width:min(1120px,92%);margin:auto;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:28px}
+.newyear-kicker{font-size:.76rem;font-weight:900;letter-spacing:.22em;text-transform:uppercase;color:#f2d68f}
+.newyear-banner h2{font-size:clamp(2.2rem,5vw,4.4rem);line-height:1.02;margin:8px 0 12px;letter-spacing:-.045em;color:#fff}
+.newyear-banner h2 span{color:#f4d78d}
+.newyear-banner p{margin:0;color:#e2eaf5;font-size:1.05rem;max-width:650px}
+.newyear-art{min-height:180px;border:1px solid #ffffff36;border-radius:22px;background:linear-gradient(145deg,#ffffff20,#ffffff08);display:grid;place-items:center;text-align:center;padding:18px;box-shadow:0 18px 45px #020b1d55}
+.newyear-art .year{font-size:clamp(3rem,7vw,5.8rem);font-weight:1000;line-height:1;color:#f6d98e;text-shadow:0 5px 25px #f5c75a66;letter-spacing:.06em}
+.newyear-art .stars{font-size:2rem;letter-spacing:.35em;color:#fff}
+.newyear-art img{max-width:100%;max-height:190px;object-fit:contain;border-radius:14px}
+#newyear-confetti{position:fixed;inset:0;pointer-events:none;z-index:9999;overflow:hidden}
+.ny-piece{position:absolute;top:-18px;width:8px;height:13px;border-radius:2px;opacity:.95;animation:ny-fall var(--fall,3s) linear forwards;transform:rotate(var(--rot,0deg))}
+@keyframes ny-fall{to{transform:translate3d(var(--drift,40px),110vh,0) rotate(780deg);opacity:.2}}
+@media(max-width:700px){.newyear-inner{grid-template-columns:1fr;gap:18px}.newyear-banner{padding:26px 0}.newyear-art{min-height:130px}.newyear-art .year{font-size:3.5rem}}
 
-/* Celebration popup artwork and falling confetti */
-.festival-greeting{width:min(94vw,650px);padding:20px 24px 22px;top:50%;transform:translate(-50%,-50%);border:1px solid #e7d39c;background:linear-gradient(145deg,#fffdf6,#fff 55%,#f4f7ff);box-shadow:0 25px 90px #07172c66;border-radius:26px;z-index:9999}
-.festival-greeting h2{font-size:clamp(1.7rem,5vw,2.65rem);font-weight:950;letter-spacing:-.04em;margin:10px 0 8px;color:#142b50}.festival-greeting p{font-size:1.05rem;max-width:540px;margin:0 auto;color:#465875}.festival-icon{font-size:2.35rem}.festival-art{margin:14px auto 10px;max-width:100%;border-radius:18px;overflow:hidden;box-shadow:0 10px 30px #142b5030}.festival-art svg{display:block;width:100%;height:auto}
-.festival-confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden;border-radius:inherit}.festival-confetti i{position:absolute;top:-28px;font-style:normal;font-size:20px;color:#e2b94f;animation:wishSprinkle 2.2s linear infinite}.festival-confetti i:nth-child(1){left:5%;animation-delay:0s;color:#ed739a}.festival-confetti i:nth-child(2){left:14%;animation-delay:.4s}.festival-confetti i:nth-child(3){left:25%;animation-delay:.8s;color:#73b9e8}.festival-confetti i:nth-child(4){left:39%;animation-delay:.2s}.festival-confetti i:nth-child(5){left:53%;animation-delay:1s;color:#ed739a}.festival-confetti i:nth-child(6){left:65%;animation-delay:.6s}.festival-confetti i:nth-child(7){left:76%;animation-delay:1.2s;color:#73b9e8}.festival-confetti i:nth-child(8){left:88%;animation-delay:.3s}.festival-confetti i:nth-child(9){left:95%;animation-delay:1.1s;color:#ed739a}.festival-confetti i:nth-child(10){left:33%;animation-delay:1.4s}.festival-confetti i:nth-child(11){left:71%;animation-delay:1.6s}.festival-confetti i:nth-child(12){left:47%;animation-delay:1.8s}
-@keyframes wishSprinkle{0%{transform:translateY(-5px) rotate(0);opacity:0}12%{opacity:1}100%{transform:translateY(300px) rotate(400deg);opacity:0}}
-@media(max-width:600px){.festival-greeting{top:50%;padding:15px;border-radius:20px}.festival-art{margin:10px auto}.festival-greeting p{font-size:.93rem}}
-@media(prefers-reduced-motion:reduce){.festival-confetti i{animation:none!important}}
+
+#anvika-wish-popup{position:fixed;right:24px;top:92px;width:min(390px,calc(100vw - 28px));z-index:10001;padding:22px 24px 20px;border:1px solid rgba(255,226,160,.85);border-radius:22px;background:radial-gradient(circle at 90% 0,rgba(255,220,139,.25),transparent 42%),linear-gradient(145deg,#102344,#244b70 72%,#59416a);color:#fff;box-shadow:0 22px 70px rgba(4,14,35,.38);text-align:center;opacity:0;visibility:hidden;transform:translateY(-18px) scale(.96);pointer-events:none}
+#anvika-wish-popup.is-visible{visibility:visible;pointer-events:auto;animation:anvikaWishPop .55s cubic-bezier(.2,.85,.25,1) forwards}
+@keyframes anvikaWishPop{0%{opacity:0;transform:translateY(-18px) scale(.94)}70%{opacity:1;transform:translateY(4px) scale(1.015)}100%{opacity:1;transform:translateY(0) scale(1)}}
+.anvika-wish-close{position:absolute;right:10px;top:8px;width:30px;height:30px;border:0;border-radius:50%;background:#ffffff24;color:#fff;font-size:23px;line-height:1;cursor:pointer}
+.anvika-wish-sparkles{font-size:27px;letter-spacing:5px;margin:0 0 7px;animation:anvikaWishSparkle 1.8s ease-in-out infinite alternate}
+@keyframes anvikaWishSparkle{to{transform:scale(1.09);filter:drop-shadow(0 0 9px #f8d98c)}}
+.anvika-wish-popup-brand{font-size:10px;font-weight:900;letter-spacing:3px;color:#f6d99b}
+.anvika-wish-popup-title{font-size:clamp(22px,4vw,29px);line-height:1.15;margin:9px 22px 8px;color:#fff}
+.anvika-wish-popup-emoji{font-size:34px;line-height:1.5;letter-spacing:5px;margin:5px 0 7px}
+.anvika-wish-popup-message{font-size:14px;line-height:1.55;color:#edf3fb;margin:0 auto;max-width:320px;white-space:pre-line}
+.anvika-wish-popup-footer{font-size:10px;letter-spacing:1.5px;color:#f6d99b;font-weight:800;margin-top:13px}
+@media(max-width:600px){#anvika-wish-popup{top:78px;right:14px;width:calc(100vw - 28px);padding:19px 18px 17px}}
+@media(prefers-reduced-motion:reduce){#anvika-wish-popup.is-visible{animation:none}.anvika-wish-sparkles{animation:none}}
+
 </style>
 </head>
 <body>
@@ -109,8 +131,18 @@ form .btn{min-height:48px}
   <button class="menu-toggle" id="mobileMenuToggle" type="button" aria-expanded="false" aria-controls="publicNav">Menu ☰</button><nav class="links" id="publicNav"><a href="#home">Home</a><a href="#services">Services</a><a href="#about">About</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a></nav>
   <div style="display:flex;align-items:center;gap:10px"><a class="btn" href="admin/">Admin Login</a></div>
 </div></header>
+
+<section class="newyear-banner" id="newyear-wish" aria-label="ANVIKA New Year greeting">
+ <div class="newyear-inner">
+  <div><div class="newyear-kicker">A fresh beginning · New hopes · New achievements</div>
+   <h2 id="newyear-title">✨ ANVIKA Daily Wishes ✨</h2>
+   <p id="newyear-message">ANVIKA परिवार की ओर से आपको हर दिन खुशियों, अच्छे स्वास्थ्य और सफलता की शुभकामनाएँ।</p>
+  </div>
+  <div class="newyear-art" id="newyear-art"><div><div class="stars">✦ ✧ ✦</div><div class="year">2027</div><div style="font-weight:800;letter-spacing:.16em;color:#fff">WELCOME THE NEW YEAR</div></div></div>
+ </div>
+</section>
+
 <main>
-<div class="festival-greeting" id="festivalGreeting" role="dialog" aria-live="polite" aria-label="Festival wishes" hidden><div class="festival-sparkles" aria-hidden="true"><span>✨</span><span>🎊</span><span>🌟</span><span>🎉</span></div><div class="festival-confetti" aria-hidden="true"><i>✦</i><i>✦</i><i>✦</i><i>✦</i><i>✦</i><i>✦</i><i>✦</i><i>✦</i><i>✦</i><i>✦</i><i>✦</i><i>✦</i></div><div class="festival-art" aria-hidden="true"><svg viewBox="0 0 640 230"><defs><linearGradient id="wishbg" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#142b50"/><stop offset="1" stop-color="#563a78"/></linearGradient><linearGradient id="wishgold"><stop stop-color="#ffe9a8"/><stop offset="1" stop-color="#f4ad4e"/></linearGradient></defs><rect width="640" height="230" rx="24" fill="url(#wishbg)"/><circle cx="320" cy="105" r="82" fill="#fff" opacity=".06"/><g fill="none" stroke-linecap="round" stroke-width="7"><path stroke="#ffd66e" d="M110 40v30M95 55h30M99 44l22 22M121 44L99 66M510 34v32M494 50h32M499 39l22 22M521 39l-22 22"/><path stroke="#ff9ac5" d="M220 28v22M209 39h22M212 31l16 16M228 31l-16 16M420 165v22M409 176h22M412 168l16 16M428 168l-16 16"/><path stroke="#8ce6d0" d="M65 145v22M54 156h22M57 148l16 16M73 148l-16 16M570 110v22M559 121h22M562 113l16 16M578 113l-16 16"/></g><g fill="url(#wishgold)"><path d="M320 42l11 38 39-12-25 31 31 25-40-6-16 38-9-39-40 4 29-25-24-32 38 14z"/><circle cx="150" cy="105" r="8"/><circle cx="480" cy="75" r="7"/><circle cx="545" cy="184" r="6"/><circle cx="92" cy="195" r="5"/></g><text x="320" y="205" text-anchor="middle" fill="#fff" font-size="20" font-family="Arial" font-weight="700" letter-spacing="4">ANVIKA CELEBRATES WITH YOU</text></svg></div><button class="festival-close" id="festivalClose" type="button" aria-label="Close wishes">×</button><div class="festival-icon" id="festivalIcon">🎉</div><h2 id="festivalTitle">Warm wishes!</h2><p id="festivalMessage">Wishing you joy, peace and happiness.</p><span class="festival-date" id="festivalDate"></span></div>
 <section class="hero" id="home"><div class="wrap hero-grid">
   <div><div class="eyebrow" id="site-hero-eyebrow">Reliable people. Better-managed spaces.</div>
     <h1 id="site-hero-title">Your Space,<br><span>Our Responsibility.</span></h1>
@@ -157,6 +189,150 @@ if(menuToggle&&publicNav){
   publicNav.classList.remove('open');menuToggle.setAttribute('aria-expanded','false');menuToggle.textContent='Menu ☰';
  }));
 }
+
+const festivalCalendar={
+ '12-25':['🎄 Merry Christmas!','ANVIKA परिवार की ओर से आपको और आपके परिवार को क्रिसमस की हार्दिक शुभकामनाएँ। आपके जीवन में प्रेम, शांति और खुशियाँ बनी रहें।'],
+ '01-01':['✨ Happy New Year!','ANVIKA परिवार की ओर से आपको नववर्ष की हार्दिक शुभकामनाएँ। नया साल आपके जीवन में नई उम्मीदें, सफलता और समृद्धि लेकर आए।'],
+ '01-13':['🔥 Happy Lohri!','लोहड़ी की हार्दिक शुभकामनाएँ। आपके जीवन में सुख, समृद्धि और खुशहाली की नई फसल आए।'],
+ '01-14':['🌾 Happy Makar Sankranti!','मकर संक्रांति की हार्दिक शुभकामनाएँ। आपके जीवन में नई ऊर्जा, स्वास्थ्य और खुशियों का संचार हो।'],
+ '01-15':['🌸 Happy Pongal!','पोंगल की हार्दिक शुभकामनाएँ। आपके घर में सुख, शांति और समृद्धि बनी रहे।'],
+ '01-26':['🇮🇳 Happy Republic Day!','गणतंत्र दिवस की हार्दिक शुभकामनाएँ। आइए, एक मजबूत, स्वच्छ और समृद्ध भारत के निर्माण का संकल्प लें।'],
+ '02-11':['🌼 बसंत पंचमी की शुभकामनाएँ','माँ सरस्वती की कृपा से आपके जीवन में ज्ञान, विवेक और सफलता का प्रकाश फैले।'],
+ '03-06':['🔱 महाशिवरात्रि की शुभकामनाएँ','महादेव आप सभी पर अपनी कृपा बनाए रखें। आपके जीवन में सुख, शांति और सकारात्मकता आए।'],
+ '03-10':['🌙 ईद मुबारक!','ईद-उल-फितर की दिली मुबारकबाद। आपके घर में अमन, खुशहाली और बरकत बनी रहे।'],
+ '03-22':['🔥 होलिका दहन की शुभकामनाएँ','बुराई पर अच्छाई की जीत का यह पर्व आपके जीवन से सभी नकारात्मकताओं को दूर करे।'],
+ '03-23':['🎨 होली की हार्दिक शुभकामनाएँ','रंगों का यह त्योहार आपके जीवन को खुशियों, प्रेम और उमंग के रंगों से भर दे।'],
+ '03-26':['✝️ Good Friday','गुड फ्राइडे पर प्रेम, करुणा, क्षमा और मानवता के संदेश को अपनाएँ।'],
+ '04-07':['🌿 गुड़ी पड़वा एवं उगादी की शुभकामनाएँ','नववर्ष आपके जीवन में नई शुरुआत, स्वास्थ्य और समृद्धि लेकर आए।'],
+ '04-14':['🌾 बैसाखी की शुभकामनाएँ','बैसाखी का पर्व आपके जीवन में खुशहाली, मेहनत का फल और समृद्धि लेकर आए।'],
+ '04-15':['🏹 राम नवमी की शुभकामनाएँ','प्रभु श्रीराम का आदर्श और आशीर्वाद आपके जीवन में सत्य, साहस और सद्भाव बनाए रखे।'],
+ '04-19':['🙏 महावीर जयंती की शुभकामनाएँ','भगवान महावीर के अहिंसा, सत्य और करुणा के संदेश को अपने जीवन में अपनाएँ।'],
+ '05-17':['🌙 ईद-अल-अजहा मुबारक!','ईद-अल-अजहा की मुबारकबाद। त्याग, दया और भाईचारे की भावना सभी के जीवन में बनी रहे।'],
+ '05-20':['☸️ बुद्ध पूर्णिमा की शुभकामनाएँ','भगवान बुद्ध के शांति, करुणा और मध्यम मार्ग के संदेश से जीवन प्रकाशित हो।'],
+ '06-16':['🌙 मुहर्रम की शुभकामनाएँ','मुहर्रम का संदेश हमें शांति, धैर्य, इंसाफ और मानवता के मार्ग पर चलने की प्रेरणा दे।'],
+ '07-05':['🚩 जगन्नाथ रथ यात्रा की शुभकामनाएँ','महाप्रभु जगन्नाथ की कृपा आप सभी पर बनी रहे। जय जगन्नाथ!'],
+ '08-15':['🇮🇳 स्वतंत्रता दिवस की शुभकामनाएँ','स्वतंत्रता दिवस पर देश की एकता, अखंडता और प्रगति के लिए मिलकर आगे बढ़ें। जय हिंद!'],
+ '08-17':['❤️ रक्षाबंधन की शुभकामनाएँ','रक्षाबंधन का पावन पर्व रिश्तों में प्रेम, विश्वास और अपनापन मजबूत करे।'],
+ '08-25':['🦚 श्रीकृष्ण जन्माष्टमी की शुभकामनाएँ','नंदलाल की कृपा से आपके जीवन में प्रेम, आनंद और धर्म का प्रकाश बना रहे।'],
+ '09-04':['🐘 गणेश चतुर्थी की शुभकामनाएँ','विघ्नहर्ता श्री गणेश आपके सभी कार्यों को सफल करें और सुख-समृद्धि प्रदान करें।'],
+ '09-12':['🌼 ओणम की शुभकामनाएँ','ओणम का पर्व आपके परिवार में खुशहाली, एकता और समृद्धि लेकर आए।'],
+ '10-02':['🇮🇳 गांधी जयंती की शुभकामनाएँ','महात्मा गांधी के सत्य और अहिंसा के आदर्श हमें बेहतर समाज बनाने की प्रेरणा दें।'],
+ '10-09':['🏹 विजयादशमी की शुभकामनाएँ','दशहरा आपके जीवन में सत्य, साहस और अच्छाई की विजय का संदेश लेकर आए।'],
+ '10-18':['🌙 करवा चौथ की शुभकामनाएँ','करवा चौथ के पावन अवसर पर प्रेम, विश्वास और खुशियों की शुभकामनाएँ।'],
+ '10-29':['🪔 दीपावली की हार्दिक शुभकामनाएँ','दीपों का यह पावन पर्व आपके घर-परिवार में सुख, शांति, स्वास्थ्य और समृद्धि का उजाला फैलाए।'],
+ '10-30':['🌼 गोवर्धन पूजा की शुभकामनाएँ','गोवर्धन पूजा पर प्रकृति, सेवा और कृतज्ञता का भाव हमारे जीवन में बना रहे।'],
+ '10-31':['💐 भाई दूज की शुभकामनाएँ','भाई दूज का पर्व भाई-बहन के रिश्ते में प्रेम और विश्वास को और गहरा करे।'],
+ '11-04':['☀️ छठ पूजा की हार्दिक शुभकामनाएँ','छठी मैया और सूर्यदेव की कृपा आप सभी पर बनी रहे। परिवार में स्वास्थ्य, सुख और समृद्धि आए।'],
+ '11-14':['🙏 गुरु नानक जयंती की शुभकामनाएँ','गुरु नानक देव जी के सेवा, समानता और मानवता के संदेश को अपनाएँ।'],
+ '12-25':['🎄 Merry Christmas!','ANVIKA परिवार की ओर से आपको और आपके परिवार को क्रिसमस की हार्दिक शुभकामनाएँ। आपके जीवन में प्रेम, शांति और खुशियाँ बनी रहें।']
+};
+const festivalCalendarByYear={
+ '2027':{
+  '01-01':['✨ Happy New Year!','ANVIKA परिवार की ओर से आपको नववर्ष की हार्दिक शुभकामनाएँ। नया साल आपके जीवन में नई उम्मीदें, सफलता और समृद्धि लेकर आए।'],
+  '01-14':['🔥 लोहड़ी की शुभकामनाएँ','लोहड़ी की हार्दिक शुभकामनाएँ। आपके जीवन में सुख, समृद्धि और खुशहाली की नई फसल आए।'],
+  '01-15':['🪁 मकर संक्रांति एवं पोंगल की शुभकामनाएँ','मकर संक्रांति और पोंगल की हार्दिक शुभकामनाएँ। आपके घर में सुख, शांति, स्वास्थ्य और समृद्धि बनी रहे।'],
+  '01-26':['🇮🇳 गणतंत्र दिवस की शुभकामनाएँ','आइए, एक मजबूत, स्वच्छ और समृद्ध भारत के निर्माण का संकल्प लें। जय हिंद!'],
+  '02-11':['🌼 बसंत पंचमी की शुभकामनाएँ','माँ सरस्वती की कृपा से आपके जीवन में ज्ञान, विवेक और सफलता का प्रकाश फैले।'],
+  '03-06':['🔱 महाशिवरात्रि की शुभकामनाएँ','महादेव आप सभी पर अपनी कृपा बनाए रखें। आपके जीवन में सुख, शांति और सकारात्मकता आए।'],
+  '03-10':['🌙 ईद मुबारक!','ईद की दिली मुबारकबाद। आपके घर में अमन, खुशहाली और बरकत बनी रहे।'],
+  '03-21':['🔥 होलिका दहन की शुभकामनाएँ','बुराई पर अच्छाई की जीत का यह पर्व आपके जीवन से सभी नकारात्मकताओं को दूर करे।'],
+  '03-22':['🎨 होली की हार्दिक शुभकामनाएँ','रंगों का यह त्योहार आपके जीवन को खुशियों, प्रेम और उमंग के रंगों से भर दे।'],
+  '03-26':['✝️ Good Friday','प्रेम, करुणा, क्षमा और मानवता का संदेश हमारे जीवन में बना रहे।'],
+  '04-07':['🌿 गुड़ी पड़वा एवं उगादी की शुभकामनाएँ','नववर्ष आपके जीवन में नई शुरुआत, स्वास्थ्य और समृद्धि लेकर आए।'],
+  '04-14':['🌾 बैसाखी की शुभकामनाएँ','बैसाखी का पर्व आपके जीवन में खुशहाली और समृद्धि लेकर आए।'],
+  '04-15':['🏹 राम नवमी की शुभकामनाएँ','प्रभु श्रीराम का आदर्श और आशीर्वाद आपके जीवन में सत्य, साहस और सद्भाव बनाए रखे।'],
+  '04-19':['🙏 महावीर जयंती की शुभकामनाएँ','भगवान महावीर के अहिंसा, सत्य और करुणा के संदेश को अपनाएँ।'],
+  '05-17':['🌙 ईद-अल-अजहा मुबारक!','त्याग, दया और भाईचारे की भावना सभी के जीवन में बनी रहे।'],
+  '05-20':['☸️ बुद्ध पूर्णिमा की शुभकामनाएँ','भगवान बुद्ध के शांति, करुणा और मध्यम मार्ग के संदेश से जीवन प्रकाशित हो।'],
+  '06-16':['🌙 मुहर्रम की शुभकामनाएँ','शांति, धैर्य, इंसाफ और मानवता का संदेश सभी तक पहुँचे।'],
+  '07-05':['🚩 जगन्नाथ रथ यात्रा की शुभकामनाएँ','महाप्रभु जगन्नाथ की कृपा आप सभी पर बनी रहे। जय जगन्नाथ!'],
+  '08-15':['🇮🇳 स्वतंत्रता दिवस की शुभकामनाएँ','देश की एकता, अखंडता और प्रगति के लिए मिलकर आगे बढ़ें। जय हिंद!'],
+  '08-17':['❤️ रक्षाबंधन की शुभकामनाएँ','रक्षाबंधन का पावन पर्व रिश्तों में प्रेम, विश्वास और अपनापन मजबूत करे।'],
+  '08-25':['🦚 श्रीकृष्ण जन्माष्टमी की शुभकामनाएँ','नंदलाल की कृपा से आपके जीवन में प्रेम, आनंद और धर्म का प्रकाश बना रहे।'],
+  '09-04':['🐘 गणेश चतुर्थी की शुभकामनाएँ','विघ्नहर्ता श्री गणेश आपके सभी कार्यों को सफल करें और सुख-समृद्धि प्रदान करें।'],
+  '09-12':['🌼 ओणम की शुभकामनाएँ','ओणम का पर्व आपके परिवार में खुशहाली, एकता और समृद्धि लेकर आए।'],
+  '10-02':['🇮🇳 गांधी जयंती की शुभकामनाएँ','सत्य और अहिंसा के आदर्श हमें बेहतर समाज बनाने की प्रेरणा दें।'],
+  '10-09':['🏹 विजयादशमी की शुभकामनाएँ','दशहरा आपके जीवन में सत्य, साहस और अच्छाई की विजय का संदेश लेकर आए।'],
+  '10-18':['🌙 करवा चौथ की शुभकामनाएँ','प्रेम, विश्वास और खुशियों की हार्दिक शुभकामनाएँ।'],
+  '10-29':['🪔 दीपावली की हार्दिक शुभकामनाएँ','दीपों का यह पावन पर्व आपके घर-परिवार में सुख, शांति, स्वास्थ्य और समृद्धि का उजाला फैलाए।'],
+  '10-30':['🌼 गोवर्धन पूजा की शुभकामनाएँ','प्रकृति, सेवा और कृतज्ञता का भाव हमारे जीवन में बना रहे।'],
+  '10-31':['💐 भाई दूज की शुभकामनाएँ','भाई दूज का पर्व भाई-बहन के रिश्ते में प्रेम और विश्वास को और गहरा करे।'],
+  '11-04':['☀️ छठ पूजा की हार्दिक शुभकामनाएँ','छठी मैया और सूर्यदेव की कृपा आप सभी पर बनी रहे। परिवार में स्वास्थ्य, सुख और समृद्धि आए।'],
+  '11-14':['🙏 गुरु नानक जयंती की शुभकामनाएँ','सेवा, समानता और मानवता के संदेश को अपनाएँ।'],
+  '12-25':['🎄 Merry Christmas!','ANVIKA परिवार की ओर से आपको और आपके परिवार को क्रिसमस की हार्दिक शुभकामनाएँ।']
+ }
+};
+function renderNewYearWish(settings={}){
+ const enabled=settings.newYearEnabled===undefined?true:settings.newYearEnabled===true||settings.newYearEnabled==='true';
+ const section=document.getElementById('newyear-wish');if(!section)return;
+ const now=new Date(),dateKey=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).format(now);
+ const key=dateKey.slice(5),year=dateKey.slice(0,4);
+ const festival=(festivalCalendarByYear[year]&&festivalCalendarByYear[year][key])||festivalCalendar[key]||['✨ ANVIKA Daily Special!','हर दिन एक नई शुरुआत है। ANVIKA परिवार की ओर से आपको खुशियों, अच्छे स्वास्थ्य और सफलता से भरे दिन की शुभकामनाएँ।'];
+ const indiaMidnight=new Date(dateKey+'T00:00:00+05:30').getTime();
+ const untilNextMidnight=Math.max(1000,indiaMidnight+86400000-Date.now());
+ window.clearTimeout(window.__anvikaFestivalMidnightTimer);
+ window.__anvikaFestivalMidnightTimer=window.setTimeout(()=>renderNewYearWish(settings),untilNextMidnight+250);
+ section.hidden=false;
+ // Daily wish remains visible for the complete India calendar day, even if admin settings are unavailable.
+ const [headline,message]=festival;
+ document.querySelector('.newyear-kicker').textContent='ANVIKA की ओर से त्योहार की हार्दिक शुभकामनाएँ';
+ document.getElementById('newyear-title').textContent=headline;
+ document.getElementById('newyear-message').textContent=message;
+ const art=document.getElementById('newyear-art'),image=String(settings.newYearImageUrl||'').trim();
+ const emojiArt={
+  '12-25':'🎄 🎅 🎁 ✨','01-01':'🎆 🥳 🎉 ✨','01-13':'🔥 🪘 🌾 🎉','01-14':'🪁 ☀️ 🌾 🙏','01-15':'🌸 🍚 🌞 🌾',
+  '01-26':'🇮🇳 🫡 🎖️ ✨','02-11':'📚 🎼 🌼 🙏','03-06':'🔱 🕉️ 🌙 🙏','03-10':'🌙 🤲 🕌 ✨','03-22':'🔥 🪔 🌺 ✨',
+  '03-23':'🎨 🌈 💦 🥳','03-26':'✝️ 🕊️ 🤍 🙏','04-07':'🌿 🪔 🌼 🎉','04-14':'🌾 🥁 🎉 🌞','04-15':'🏹 🚩 🙏 🌸',
+  '04-19':'🙏 🕊️ 🌼 🤍','05-17':'🌙 🤲 🕌 💚','05-20':'☸️ 🪷 🕯️ 🙏','06-16':'🌙 🕊️ 🤲 🤍','07-05':'🚩 🛕 🌼 🙏',
+  '08-15':'🇮🇳 🫡 🎉 🕊️','08-17':'🧵 🎀 ❤️ 💐','08-25':'🦚 🪈 🦚 🪔','09-04':'🐘 🙏 🪔 🌺',
+  '09-12':'🌼 🌺 🍃 🎉','10-02':'🇮🇳 🕊️ 🤍 🙏','10-09':'🏹 🔥 🪔 🎉','10-18':'🌙 ❤️ 🌹 ✨',
+  '10-29':'🪔 🪷 🎆 ✨','10-30':'🐄 🌿 🙏 🌼','10-31':'💐 🎁 ❤️ 🌸','11-04':'☀️ 🙏 🌊 🪔',
+  '11-14':'🙏 🪯 🌼 🕊️'
+ };
+ art.innerHTML='';
+ if(/^https:\/\//i.test(image)){const img=document.createElement('img');img.src=image;img.alt='Festival celebration';img.referrerPolicy='no-referrer';art.append(img)}
+ else {
+  const dailyPoster=document.createElement('img');dailyPoster.src='/daily-poster.svg?date='+encodeURIComponent(dateKey);dailyPoster.alt=headline+' ANVIKA daily greeting poster';dailyPoster.style.cssText='width:100%;max-height:300px;object-fit:contain;border-radius:14px';dailyPoster.onerror=()=>{dailyPoster.remove();art.textContent=emojiArt[key]||'🎉 ✨ 🌸 🙏'};art.append(dailyPoster);
+  const canvas=document.createElement('canvas');canvas.width=1200;canvas.height=760;canvas.setAttribute('role','img');canvas.setAttribute('aria-label',headline+' — ANVIKA');
+  const ctx=canvas.getContext('2d'),g=ctx.createLinearGradient(0,0,1200,760);g.addColorStop(0,'#102344');g.addColorStop(.55,'#244b70');g.addColorStop(1,'#8b6535');ctx.fillStyle=g;ctx.fillRect(0,0,1200,760);
+  ctx.strokeStyle='rgba(255,225,160,.55)';ctx.lineWidth=5;ctx.strokeRect(28,28,1144,704);ctx.strokeStyle='rgba(255,255,255,.22)';ctx.lineWidth=2;ctx.strokeRect(48,48,1104,664);
+  for(let i=0;i<90;i++){const x=(i*137)%1200,y=(i*83)%760;ctx.fillStyle=i%2?'rgba(255,220,145,.8)':'rgba(255,255,255,.65)';ctx.beginPath();ctx.arc(x,y,2+(i%4),0,Math.PI*2);ctx.fill()}
+  ctx.textAlign='center';ctx.shadowColor='rgba(0,0,0,.35)';ctx.shadowBlur=16;ctx.fillStyle='#f6d99b';ctx.font='800 34px Arial';ctx.fillText('ANVIKA INTEGRATED FACILITY MANAGEMENT',600,135);
+  ctx.fillStyle='#fff';ctx.font='800 66px Arial';let title=headline;if(title.length>26)title=title.slice(0,25)+'…';ctx.fillText(title,600,250);
+  ctx.font='100px "Apple Color Emoji","Segoe UI Emoji",sans-serif';ctx.fillText(emojiArt[key]||'🎉 ✨ 🌸 🙏',600,405);
+  ctx.font='34px Arial';ctx.fillStyle='#fff';const words=message.match(/.{1,42}(?:\\s|$)/g)||[message];words.slice(0,3).forEach((line,i)=>ctx.fillText(line.trim(),600,500+i*52));
+  ctx.fillStyle='#f6d99b';ctx.font='bold 30px Arial';ctx.fillText('WISHING YOU JOY, PEACE & PROSPERITY',600,680);ctx.shadowBlur=0;
+  const img=document.createElement('img');img.src=canvas.toDataURL('image/png');img.alt=headline+' ANVIKA festival greeting poster';img.style.cssText='display:none;width:100%;max-height:300px;object-fit:contain;border-radius:14px';img.onerror=()=>{};art.append(img);
+ }
+
+ // Festival wish pop-up: repeat every 15 seconds while the visitor stays on the site.
+ window.clearInterval(window.__anvikaWishPopupInterval);
+ let popup=document.getElementById('anvika-wish-popup');
+ if(!popup){
+  popup=document.createElement('aside');popup.id='anvika-wish-popup';popup.className='anvika-wish-popup';popup.setAttribute('role','status');popup.setAttribute('aria-live','polite');
+  popup.innerHTML='<button class="anvika-wish-close" type="button" aria-label="Close greeting">×</button><div class="anvika-wish-sparkles" aria-hidden="true">✨ 🎉 ✨</div><div class="anvika-wish-popup-brand">ANVIKA WISHES YOU</div><h3 class="anvika-wish-popup-title"></h3><div class="anvika-wish-popup-emoji"></div><p class="anvika-wish-popup-message"></p><div class="anvika-wish-popup-footer">With warm wishes · ANVIKA</div>';
+  document.body.append(popup);
+  popup.querySelector('.anvika-wish-close').addEventListener('click',()=>{popup.classList.remove('is-visible');});
+ }
+ const popupEmoji=emojiArt[key]||'🎉 ✨ 🌸 🙏';
+ popup.querySelector('.anvika-wish-popup-title').textContent=headline;
+ popup.querySelector('.anvika-wish-popup-emoji').textContent=popupEmoji;
+ popup.querySelector('.anvika-wish-popup-message').textContent=message;
+ const showWishPopup=()=>{
+  popup.classList.remove('is-visible');void popup.offsetWidth;popup.classList.add('is-visible');
+  window.clearTimeout(window.__anvikaWishPopupHideTimer);
+  window.__anvikaWishPopupHideTimer=window.setTimeout(()=>popup.classList.remove('is-visible'),6500);
+ };
+ window.__anvikaWishPopupInterval=window.setInterval(showWishPopup,15000);
+ // The banner automatically switches at midnight India time; no manual refresh is needed.
+ if(document.getElementById('newyear-confetti'))return;
+ const pieces=document.createElement('div');pieces.id='newyear-confetti';pieces.setAttribute('aria-hidden','true');document.body.append(pieces);
+ const colors=['#f7d889','#ffffff','#7ed6ff','#ff8fa3','#b9f2c5','#d9a7ff'];
+ for(let i=0;i<72;i++){const bit=document.createElement('i');bit.className='ny-piece';bit.style.left=(Math.random()*100)+'%';bit.style.background=colors[i%colors.length];bit.style.setProperty('--fall',(2.4+Math.random()*3.2)+'s');bit.style.setProperty('--drift',((Math.random()-.5)*220)+'px');bit.style.setProperty('--rot',(Math.random()*360)+'deg');bit.style.animationDelay=(Math.random()*.8)+'s';pieces.append(bit)}
+ window.setTimeout(()=>pieces.remove(),15000);
+}
+
+renderNewYearWish({});
 const enquiryForm=document.getElementById('enquiry-form');
 if(enquiryForm){
  enquiryForm.addEventListener('submit',async event=>{
@@ -207,7 +383,7 @@ if(enquiryForm){
 (async()=>{
  try{
   const {data,error}=await supabase.from('site_settings').select('data').eq('id','main').single();
-  if(!error&&data?.data){const s=data.data;const set=(id,v)=>{const el=document.getElementById(id);if(el&&v!==undefined&&v!==null)el.textContent=v};
+  if(!error&&data?.data){const s=data.data;renderNewYearWish(s);const set=(id,v)=>{const el=document.getElementById(id);if(el&&v!==undefined&&v!==null)el.textContent=v};
    set('site-hero-eyebrow',s.heroEyebrow);set('site-hero-title',s.heroTitle);set('site-hero-text',s.heroText);set('site-about-text',s.aboutText);set('site-cta-title',s.ctaTitle);set('site-cta-text',s.ctaText);set('site-business-name',s.businessName);set('site-footer-name',s.businessName);set('site-address',s.address);set('site-footer-address',s.address);
    const phone=document.getElementById('site-phone');if(phone&&s.phone){phone.textContent=s.phone;phone.href='tel:'+s.phone.replace(/[^+\d]/g,'')}
    const email=document.getElementById('site-email');if(email&&s.email){email.textContent=s.email;email.href='mailto:'+s.email}
@@ -227,105 +403,5 @@ if(enquiryForm){
   });
  }catch(e){console.error('ANVIKA content load failed',e)}
 })();
-(async()=>{
- const fixed=[
- {m:0,d:1,icon:'🎆',title:'Happy New Year!',message:'May the year ahead bring fresh beginnings, good health and happiness.'},
- {m:0,d:12,icon:'🪁',title:'National Youth Day',message:'Celebrating the energy, ideas and dreams of India’s young people.'},
- {m:0,d:26,icon:'🇮🇳',title:'Happy Republic Day!',message:'Celebrating the Constitution, unity and spirit of our incredible India.'},
- {m:2,d:8,icon:'🌷',title:'Happy International Women’s Day!',message:'Celebrating the strength, achievements and contributions of women.'},
- {m:3,d:14,icon:'🇮🇳',title:'Happy Ambedkar Jayanti!',message:'Remembering Dr. B. R. Ambedkar and his contribution to our nation.'},
- {m:4,d:1,icon:'🤝',title:'Happy Labour Day!',message:'Honouring every worker whose dedication keeps our communities moving.'},
- {m:5,d:5,icon:'🌿',title:'World Environment Day',message:'Let’s care for our planet and build a cleaner, greener tomorrow.'},
- {m:5,d:21,icon:'🧘',title:'Happy International Yoga Day!',message:'Wishing everyone balance, wellness and harmony.'},
- {m:7,d:15,icon:'🇮🇳',title:'Happy Independence Day!',message:'Celebrating freedom, courage and the unity of India.'},
- {m:8,d:5,icon:'👩‍🏫',title:'Happy Teachers’ Day!',message:'A heartfelt thank you to the teachers who inspire and guide us.'},
- {m:9,d:2,icon:'🕊️',title:'Gandhi Jayanti',message:'Remembering the message of truth, peace and non-violence.'},
- {m:10,d:14,icon:'🧒',title:'Happy Children’s Day!',message:'Celebrating every child’s curiosity, dreams and bright future.'},
- {m:11,d:25,icon:'🎄',title:'Merry Christmas!',message:'May your home be filled with peace, love, joy and beautiful moments.'},
- {m:11,d:31,icon:'🥳',title:'Happy New Year’s Eve!',message:'Wishing you a joyful farewell to the year and a wonderful year ahead.'}
- ];
- const greetings=[
- [/holi|dolyatra|dol jatra/i,['🎨','Happy Holi!','May your life be filled with vibrant colours, happiness and togetherness.']],
- [/diwali|deepavali|deepawali/i,['🪔','Happy Diwali!','May the festival of lights bring prosperity, peace and happiness.']],
- [/chhath/i,['🌅','Chhath Puja ki hardik shubhkamnayein!','May Surya Dev bless every family with health, strength and prosperity.']],
- [/raksha bandhan|rakhi/i,['🧵','Happy Raksha Bandhan!','Celebrating the bond of love, care and togetherness.']],
- [/janmashtami|krishna ashtami/i,['🦚','Happy Krishna Janmashtami!','May love, wisdom and positivity fill every heart.']],
- [/ganesh|vinayaka chaturthi/i,['🐘','Happy Ganesh Chaturthi!','May Lord Ganesha remove obstacles and bring success and happiness.']],
- [/dussehra|vijaya dashami|vijayadashami/i,['🏹','Happy Dussehra!','May goodness, courage and truth always triumph.']],
- [/ram navmi|rama navami/i,['🏹','Happy Ram Navami!','May Lord Ram inspire truth, courage and compassion.']],
- [/maha.?shivratri|shivaratri/i,['🔱','Maha Shivratri ki hardik shubhkamnayein!','May Lord Shiva bless everyone with peace, strength and wisdom.']],
- [/eid|id-ul-fitr|ramzan|ramadan/i,['🌙','Eid Mubarak!','May this special day bring peace, kindness and blessings to all.']],
- [/bakrid|id-ul-zuha|eid al-adha/i,['🌙','Eid al-Adha Mubarak!','Wishing you and your loved ones peace, generosity and blessings.']],
- [/muharram|ashura/i,['🌙','Warm wishes on Muharram','May this day bring reflection, peace and compassion.']],
- [/milad|mawlid|eid-e-milad/i,['🌙','Eid-e-Milad Mubarak!','Wishing everyone peace, kindness and blessings.']],
- [/guru nanak|gurpurab/i,['🙏','Happy Guru Nanak Jayanti!','May the message of equality, service and kindness guide us.']],
- [/guru gobind/i,['🙏','Guru Gobind Singh Jayanti','May courage, service and compassion inspire us all.']],
- [/christmas/i,['🎄','Merry Christmas!','May your home be filled with peace, love, joy and beautiful moments.']],
- [/republic day/i,['🇮🇳','Happy Republic Day!','Celebrating the Constitution, unity and spirit of our incredible India.']],
- [/independence day/i,['🇮🇳','Happy Independence Day!','Celebrating freedom, courage and the unity of India.']],
- [/gandhi/i,['🕊️','Gandhi Jayanti','Remembering the message of truth, peace and non-violence.']],
- [/makar sankranti|pongal|magh bihu|lohri/i,['🪁','Happy harvest festival!','May this season bring prosperity, warmth and new hope.']],
- [/buddha purnima|vesak/i,['🌕','Buddha Purnima','May the teachings of compassion, wisdom and peace inspire us.']],
- [/mahavir jayanti/i,['🙏','Mahavir Jayanti','May the values of peace, truth and non-violence guide us all.']],
- [/good friday|maundy thursday/i,['✝️','Good Friday','Wishing everyone a day of reflection, compassion and peace.']],
- [/easter/i,['🐣','Happy Easter!','May this day bring hope, renewal and joy to every home.']],
- [/onam|thiruvonam/i,['🌼','Happy Onam!','Wishing you a joyful Onam filled with harmony and prosperity.']],
- [/rath yatra|jagannath/i,['🛕','Happy Rath Yatra!','May Lord Jagannath bless everyone with happiness and well-being.']],
- [/basant|vasant panchami|sri panchami/i,['🌼','Basant Panchami ki hardik shubhkamnayein!','May knowledge, creativity and new beginnings brighten your life.']],
- [/ugadi|gudi padwa|chaitra suk|cheti chand/i,['🌸','Happy Ugadi & Gudi Padwa!','Wishing you a prosperous and joyful new beginning.']],
- [/shivaji jayanti/i,['🚩','Shivaji Jayanti','Remembering the courage and leadership of Chhatrapati Shivaji Maharaj.']],
- [/ravidas/i,['🙏','Guru Ravidas Jayanti','May equality, compassion and humanity guide us all.']],
- [/ambedkar/i,['🇮🇳','Ambedkar Jayanti','Remembering the architect of the Indian Constitution.']],
- [/vaisakhi|baisakhi|vishu|tamil new year/i,['🌾','Happy regional New Year & harvest festival!','Wishing you prosperity, happiness and new beginnings.']],
- [/navroz|parsi new year/i,['✨','Navroz Mubarak!','May the New Year bring peace, prosperity and happiness.']],
- [/hazrat ali|shab.?e.?barat|jamat-ul-vida/i,['🌙','Warm wishes on this special occasion','May the day bring peace, kindness and blessings.']],
- [/rabindranath tagore/i,['📚','Remembering Rabindranath Tagore','Celebrating literature, learning and creativity.']],
- [/children.?s day/i,['🧒','Happy Children’s Day!','Celebrating every child’s curiosity, dreams and bright future.']],
- [/teachers.?day/i,['👩‍🏫','Happy Teachers’ Day!','Thank you to the teachers who inspire and guide us.']]
- ];
- const now=new Date();
- const dateKey=[now.getFullYear(),String(now.getMonth()+1).padStart(2,'0'),String(now.getDate()).padStart(2,'0')].join('-');
- const events=[];
- const fixedToday=fixed.find(x=>x.m===now.getMonth()&&x.d===now.getDate());
- if(fixedToday)events.push({name:fixedToday.title,icon:fixedToday.icon,message:fixedToday.message});
- const addEvent=name=>{if(name&&!events.some(e=>e.name.toLowerCase()===name.toLowerCase()))events.push({name});};
- // National public-holiday data; automatically requests the current year.
- try{
-  const response=await fetch('https://nagerholidays.com/api/v4/Holidays/IN/'+now.getFullYear(),{headers:{Accept:'application/json'},cache:'no-store',signal:AbortSignal.timeout(2500)});
-  if(response.ok){const list=await response.json();(Array.isArray(list)?list:[]).filter(h=>h.date===dateKey).forEach(h=>addEvent(h.localName||h.name));}
- }catch(err){console.info('National holiday feed unavailable',err)}
- // Festival + gazetted/restricted holiday calendar feed (updated by its publisher).
- try{
-  const response=await fetch('https://freepanchang.org/calendar/free-panchang.ics',{cache:'no-store',signal:AbortSignal.timeout(2500)});
-  if(response.ok){
-   const raw=(await response.text()).replace(/\r?\n[ \t]/g,'');
-   const blocks=raw.split('BEGIN:VEVENT');
-   for(const block of blocks){
-    const dateMatch=block.match(/DTSTART(?:;[^:]*)?:(\d{4})(\d{2})(\d{2})/);
-    if(!dateMatch||dateMatch[1]+'-'+dateMatch[2]+'-'+dateMatch[3]!==dateKey)continue;
-    const summary=block.match(/SUMMARY(?:;[^:]*)?:(.*)/);
-    if(summary)addEvent(summary[1].replace(/\\,/g,',').replace(/\\;/g,';').replace(/\\n/g,' ').trim());
-   }
-  }
- }catch(err){console.info('Festival calendar feed unavailable',err)}
- const matched=[];
- for(const event of events){
-  if(event.icon){matched.push(event);continue;}
-  const match=greetings.find(([pattern])=>pattern.test(event.name));
-  if(match)matched.push({name:event.name,icon:match[1][0],title:match[1][1],message:match[1][2]});
-  else matched.push({name:event.name,icon:'🎉',title:event.name,message:'Warm wishes to you and your family from ANVIKA.'});
- }
- if(!matched.length)return;
- const unique=[...new Map(matched.map(e=>[e.title||e.name,e])).values()];
- const first=unique[0];
- const box=document.getElementById('festivalGreeting');
- document.getElementById('festivalIcon').textContent=unique.map(e=>e.icon||'🎉').join(' ');
- document.getElementById('festivalTitle').textContent=unique.length===1?first.title||first.name:'Today: '+unique.map(e=>e.title||e.name).join(' • ');
- document.getElementById('festivalMessage').textContent=unique.length===1?first.message:'ANVIKA sends warm wishes to you and your family on all today’s festivals and special occasions.';
- document.getElementById('festivalDate').textContent=now.toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'});
- box.hidden=false;
- document.getElementById('festivalClose').addEventListener('click',()=>{box.hidden=true});
- setTimeout(()=>{box.hidden=true},15000);
-})();;
 </script>
 </body></html>
