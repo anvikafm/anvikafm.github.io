@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 Disallow: /admin/
-Sitemap: https://anvikafm.github.io/sitemap.xml
+Sitemap: https://anvikafm.github.io/anvika-sitemap.xml
