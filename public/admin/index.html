@@ -28,12 +28,12 @@ async function sendAdminSecurityAlert(event,email=''){
   else if(!data?.emailSent)console.warn('Security alert email was not sent. Check RESEND_API_KEY and Resend sender configuration.');
  }catch(err){console.warn('Security alert unavailable:',err?.message||err)}
 }
-securityAlert('admin_page_open');
 
 const $=id=>document.getElementById(id);
 const categories=['Hospital Housekeeping','Office Deep Cleaning','Security Services','Manpower Services','Glass & Floor Cleaning','Hospital Facility Management','Machine & Equipment Maintenance'];
 let settings={},photos=[],currentUser=null,selectedPhotoIds=new Set();
 let adminSessionStartedAt=0,adminSessionStartPerf=0,adminSessionEnded=false,adminTamperObserver=null;
+securityAlert('admin_page_open');
 function securityAlert(event,extra={}){
  const body={event,email:currentUser?.email||$('email')?.value?.trim()||'',...extra};
  const url='https://yffworylbqxlmweujmjs.supabase.co/functions/v1/notify-enquiry';
