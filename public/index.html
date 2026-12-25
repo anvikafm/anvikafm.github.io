@@ -377,8 +377,17 @@ if(enquiryForm){
    thanks.hidden=false;thanks.focus();
   }catch(err){
    console.error('ANVIKA enquiry submission failed:',err);
+   let detail=err?.message||'';
+   try{
+    const context=err?.context;
+    if(context&&typeof context.json==='function'){
+     const body=await context.clone().json();
+     detail=body?.error||body?.message||detail;
+    }
+   }catch(_){}
+   if(!detail&&err?.context?.status)detail='Server returned HTTP '+err.context.status;
    errorBox.hidden=false;
-   errorBox.textContent=(err?.message||'Enquiry could not be submitted. Please call +91 82280 15480 or email info.anvikafm@gmail.com.');
+   errorBox.textContent=detail||'Enquiry could not be submitted. Please call +91 82280 15480 or email info.anvikafm@gmail.com.';
   }finally{
    button.disabled=false;button.textContent='Send enquiry';
   }
