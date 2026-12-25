@@ -328,7 +328,7 @@ function renderNewYearWish(settings={}){
  };
  window.clearInterval(window.__anvikaSprinkleInterval);
  sprinkleBurst();
- window.__anvikaSprinkleInterval=window.setInterval(sprinkleBurst,15000);
+ window.__anvikaSprinkleInterval=window.setInterval(sprinkleBurst,60000);
  // The banner automatically switches at midnight India time; no manual refresh is needed.
  if(document.getElementById('newyear-confetti'))return;
  const pieces=document.createElement('div');pieces.id='newyear-confetti';pieces.setAttribute('aria-hidden','true');document.body.append(pieces);
