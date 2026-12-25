@@ -93,7 +93,7 @@ form .btn{min-height:48px}
 .trust-strip{background:#fff;border-bottom:1px solid #e8edf4}.trust-inner{display:flex;align-items:center;justify-content:center;gap:22px;flex-wrap:wrap;padding:17px 0;color:#334a68;font-size:.88rem;font-weight:800}.trust-inner i{width:5px;height:5px;border-radius:50%;background:#d0ad63}@media(max-width:600px){.trust-inner{gap:9px 14px;padding:14px 0;font-size:.78rem}.trust-inner i{display:none}}
 
 /* ANVIKA New Year celebration */
-.newyear-banner{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(circle at 12% 10%,#294c78 0,transparent 32%),linear-gradient(120deg,#08172d,#142f55 60%,#4b315e);color:#fff;padding:34px 0;border-bottom:3px solid #d9b96f}
+#newyear-wish{display:block!important;visibility:visible!important;position:relative;z-index:2;margin:0!important}#newyear-wish[hidden]{display:block!important}.newyear-banner{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(circle at 12% 10%,#294c78 0,transparent 32%),linear-gradient(120deg,#08172d,#142f55 60%,#4b315e);color:#fff;padding:34px 0;border-bottom:3px solid #d9b96f}
 .newyear-inner{width:min(1120px,92%);margin:auto;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:28px}
 .newyear-kicker{font-size:.76rem;font-weight:900;letter-spacing:.22em;text-transform:uppercase;color:#f2d68f}
 .newyear-banner h2{font-size:clamp(2.2rem,5vw,4.4rem);line-height:1.02;margin:8px 0 12px;letter-spacing:-.045em;color:#fff}
@@ -120,8 +120,8 @@ form .btn{min-height:48px}
 <section class="newyear-banner" id="newyear-wish" aria-label="ANVIKA New Year greeting">
  <div class="newyear-inner">
   <div><div class="newyear-kicker">A fresh beginning · New hopes · New achievements</div>
-   <h2 id="newyear-title">Happy New Year <span>2027!</span></h2>
-   <p id="newyear-message">ANVIKA परिवार की ओर से आपको और आपके परिवार को नववर्ष 2027 की हार्दिक शुभकामनाएँ। नया साल आपके जीवन में खुशियाँ, स्वास्थ्य, सफलता और समृद्धि लेकर आए।</p>
+   <h2 id="newyear-title">✨ ANVIKA Daily Wishes ✨</h2>
+   <p id="newyear-message">ANVIKA परिवार की ओर से आपको हर दिन खुशियों, अच्छे स्वास्थ्य और सफलता की शुभकामनाएँ।</p>
   </div>
   <div class="newyear-art" id="newyear-art"><div><div class="stars">✦ ✧ ✦</div><div class="year">2027</div><div style="font-weight:800;letter-spacing:.16em;color:#fff">WELCOME THE NEW YEAR</div></div></div>
  </div>
@@ -257,8 +257,8 @@ function renderNewYearWish(settings={}){
  const untilNextMidnight=Math.max(1000,indiaMidnight+86400000-Date.now());
  window.clearTimeout(window.__anvikaFestivalMidnightTimer);
  window.__anvikaFestivalMidnightTimer=window.setTimeout(()=>renderNewYearWish(settings),untilNextMidnight+250);
- section.hidden=!enabled||!festival;
- if(!enabled||!festival){document.getElementById('newyear-confetti')?.remove();return}
+ section.hidden=false;
+ // Daily wish remains visible for the complete India calendar day, even if admin settings are unavailable.
  const [headline,message]=festival;
  document.querySelector('.newyear-kicker').textContent='ANVIKA की ओर से त्योहार की हार्दिक शुभकामनाएँ';
  document.getElementById('newyear-title').textContent=headline;
