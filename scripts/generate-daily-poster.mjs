@@ -33,7 +33,14 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" v
 <text x="600" y="132" text-anchor="middle" fill="#f6d99b" font-family="Arial,sans-serif" font-size="30" font-weight="bold" letter-spacing="5">ANVIKA</text>
 <text x="600" y="174" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-size="20" letter-spacing="3">INTEGRATED FACILITY MANAGEMENT</text>
 <text x="600" y="300" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-size="62" font-weight="bold">${esc(title)}</text>
-<text x="600" y="440" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-size="82">${esc(emoji)}</text>
+<g transform="translate(600 405)" stroke="#f6d99b" stroke-width="5" fill="none" opacity=".96">
+<circle r="105" stroke-opacity=".9"/><circle r="82" stroke-opacity=".65"/><circle r="58" stroke-opacity=".85"/>
+<path d="M 112.0 0.0 L 148.0 0.0" stroke-linecap="round"/><path d="M 103.5 42.9 L 136.7 56.6" stroke-linecap="round"/><path d="M 79.2 79.2 L 104.7 104.7" stroke-linecap="round"/><path d="M 42.9 103.5 L 56.6 136.7" stroke-linecap="round"/><path d="M 0.0 112.0 L 0.0 148.0" stroke-linecap="round"/><path d="M -42.9 103.5 L -56.6 136.7" stroke-linecap="round"/><path d="M -79.2 79.2 L -104.7 104.7" stroke-linecap="round"/><path d="M -103.5 42.9 L -136.7 56.6" stroke-linecap="round"/><path d="M -112.0 0.0 L -148.0 0.0" stroke-linecap="round"/><path d="M -103.5 -42.9 L -136.7 -56.6" stroke-linecap="round"/><path d="M -79.2 -79.2 L -104.7 -104.7" stroke-linecap="round"/><path d="M -42.9 -103.5 L -56.6 -136.7" stroke-linecap="round"/><path d="M -0.0 -112.0 L -0.0 -148.0" stroke-linecap="round"/><path d="M 42.9 -103.5 L 56.6 -136.7" stroke-linecap="round"/><path d="M 79.2 -79.2 L 104.7 -104.7" stroke-linecap="round"/><path d="M 103.5 -42.9 L 136.7 -56.6" stroke-linecap="round"/>
+<path d="M0 -72 C-58 -34 -58 34 0 72 C58 34 58 -34 0 -72Z" fill="#f6d99b" fill-opacity=".14"/>
+<path d="M0 -48 C-38 -10 -38 10 0 48 C38 10 38 -10 0 -48Z" fill="#fff" fill-opacity=".12"/>
+<path d="M-185 -68 Q-145 -130 -105 -68 Q-145 -18 -185 -68Z M185 -68 Q145 -130 105 -68 Q145 -18 185 -68Z" fill="#f6d99b" fill-opacity=".12"/>
+<path d="M-205 78 Q-155 22 -105 78 Q-155 132 -205 78Z M205 78 Q155 22 105 78 Q155 132 205 78Z" fill="#fff" fill-opacity=".10"/>
+</g>
 <text x="600" y="520" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-size="34" font-weight="bold">${esc(hindi)}</text>
 <text x="600" y="615" text-anchor="middle" fill="#f6d99b" font-family="Arial,sans-serif" font-size="24">WISHING YOU JOY, GOOD HEALTH &amp; SUCCESS</text>
 <text x="600" y="680" text-anchor="middle" fill="#fff" fill-opacity=".8" font-family="Arial,sans-serif" font-size="20">${esc(dateLabel)} · ANVIKA</text></svg>`;
