@@ -291,12 +291,12 @@ if(enquiryForm){
  const addEvent=name=>{if(name&&!events.some(e=>e.name.toLowerCase()===name.toLowerCase()))events.push({name});};
  // National public-holiday data; automatically requests the current year.
  try{
-  const response=await fetch('https://nagerholidays.com/api/v4/Holidays/IN/'+now.getFullYear(),{headers:{Accept:'application/json'},cache:'no-store'});
+  const response=await fetch('https://nagerholidays.com/api/v4/Holidays/IN/'+now.getFullYear(),{headers:{Accept:'application/json'},cache:'no-store',signal:AbortSignal.timeout(2500)});
   if(response.ok){const list=await response.json();(Array.isArray(list)?list:[]).filter(h=>h.date===dateKey).forEach(h=>addEvent(h.localName||h.name));}
  }catch(err){console.info('National holiday feed unavailable',err)}
  // Festival + gazetted/restricted holiday calendar feed (updated by its publisher).
  try{
-  const response=await fetch('https://freepanchang.org/calendar/free-panchang.ics',{cache:'no-store'});
+  const response=await fetch('https://freepanchang.org/calendar/free-panchang.ics',{cache:'no-store',signal:AbortSignal.timeout(2500)});
   if(response.ok){
    const raw=(await response.text()).replace(/\r?\n[ \t]/g,'');
    const blocks=raw.split('BEGIN:VEVENT');
