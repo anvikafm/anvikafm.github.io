@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://yffworylbqxlmweujmjs.supabase.co; connect-src 'self' https://yffworylbqxlmweujmjs.supabase.co wss://yffworylbqxlmweujmjs.supabase.co; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://yffworylbqxlmweujmjs.supabase.co wss://yffworylbqxlmweujmjs.supabase.co; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -178,19 +178,21 @@ if(menuToggle&&publicNav){
 function renderNewYearWish(settings={}){
  const enabled=settings.newYearEnabled===undefined?true:settings.newYearEnabled===true||settings.newYearEnabled==='true';
  const section=document.getElementById('newyear-wish');if(!section)return;
- section.hidden=!enabled;if(!enabled)return;
+ section.hidden=!enabled;if(!enabled){document.getElementById('newyear-confetti')?.remove();return}
  const title=String(settings.newYearTitle||'Happy New Year 2027!').slice(0,100);
  const message=String(settings.newYearMessage||'ANVIKA परिवार की ओर से आपको और आपके परिवार को नववर्ष 2027 की हार्दिक शुभकामनाएँ। नया साल आपके जीवन में खुशियाँ, स्वास्थ्य, सफलता और समृद्धि लेकर आए।').slice(0,500);
  document.getElementById('newyear-title').textContent=title;
  document.getElementById('newyear-message').textContent=message;
  const art=document.getElementById('newyear-art'),image=String(settings.newYearImageUrl||'').trim();
  if(/^https:\/\//i.test(image)){art.innerHTML='';const img=document.createElement('img');img.src=image;img.alt='ANVIKA New Year celebration';img.referrerPolicy='no-referrer';art.append(img)}
+ if(document.getElementById('newyear-confetti'))return;
  const pieces=document.createElement('div');pieces.id='newyear-confetti';pieces.setAttribute('aria-hidden','true');document.body.append(pieces);
  const colors=['#f7d889','#ffffff','#7ed6ff','#ff8fa3','#b9f2c5','#d9a7ff'];
  for(let i=0;i<72;i++){const bit=document.createElement('i');bit.className='ny-piece';bit.style.left=(Math.random()*100)+'%';bit.style.background=colors[i%colors.length];bit.style.setProperty('--fall',(2.4+Math.random()*3.2)+'s');bit.style.setProperty('--drift',((Math.random()-.5)*220)+'px');bit.style.setProperty('--rot',(Math.random()*360)+'deg');bit.style.animationDelay=(Math.random()*.8)+'s';pieces.append(bit)}
  window.setTimeout(()=>pieces.remove(),15000);
 }
 
+renderNewYearWish({});
 const enquiryForm=document.getElementById('enquiry-form');
 if(enquiryForm){
  enquiryForm.addEventListener('submit',async event=>{
