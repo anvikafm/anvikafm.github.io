@@ -299,7 +299,7 @@ function renderNewYearWish(settings={}){
   ctx.textAlign='center';ctx.shadowColor='rgba(0,0,0,.35)';ctx.shadowBlur=16;ctx.fillStyle='#f6d99b';ctx.font='800 34px Arial';ctx.fillText('ANVIKA INTEGRATED FACILITY MANAGEMENT',600,135);
   ctx.fillStyle='#fff';ctx.font='800 66px Arial';let title=headline;if(title.length>26)title=title.slice(0,25)+'…';ctx.fillText(title,600,250);
   ctx.font='100px "Apple Color Emoji","Segoe UI Emoji",sans-serif';ctx.fillText(emojiArt[key]||'🎉 ✨ 🌸 🙏',600,405);
-  ctx.font='34px Arial';ctx.fillStyle='#fff';const words=message.match(/.{1,42}(?:\\s|$)/g)||[message];words.slice(0,3).forEach((line,i)=>ctx.fillText(line.trim(),600,500+i*52));
+  ctx.font='34px Arial';ctx.fillStyle='#fff';const words=message.match(/.{1,42}(?:\s|$)/g)||[message];words.slice(0,3).forEach((line,i)=>ctx.fillText(line.trim(),600,500+i*52));
   ctx.fillStyle='#f6d99b';ctx.font='bold 30px Arial';ctx.fillText('WISHING YOU JOY, PEACE & PROSPERITY',600,680);ctx.shadowBlur=0;
   const img=document.createElement('img');img.src=canvas.toDataURL('image/png');img.alt=headline+' ANVIKA festival greeting poster';img.style.cssText='display:none;width:100%;max-height:300px;object-fit:contain;border-radius:14px';img.onerror=()=>{};art.append(img);
  }
@@ -354,14 +354,14 @@ if(enquiryForm){
   }
   const payload={
    name:String(fd.get('name')||'').trim(),
-   phone:String(fd.get('phone')||'').replace(/\\D/g,''),
+   phone:String(fd.get('phone')||'').replace(/\D/g,''),
    email:String(fd.get('email')||'').trim().toLowerCase(),
    organisation:String(fd.get('organisation')||'').trim(),
    requirement:String(fd.get('requirement')||'').trim(),
    website
   };
-  const emailOk=/^[A-Z0-9._%+-]+@[A-Z0-9.-]+\\.[A-Z]{2,}$/i.test(payload.email);
-  if(payload.name.length<2||payload.name.length>120||!/^\\d{10}$/.test(payload.phone)||!emailOk||payload.organisation.length<2||payload.organisation.length>180||payload.requirement.length<10||payload.requirement.length>3000){
+  const emailOk=/^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i.test(payload.email);
+  if(payload.name.length<2||payload.name.length>120||!/^\d{10}$/.test(payload.phone)||!emailOk||payload.organisation.length<2||payload.organisation.length>180||payload.requirement.length<10||payload.requirement.length>3000){
    errorBox.hidden=false;
    errorBox.textContent='Please enter a valid name, 10-digit Indian mobile number, valid email address, organisation and requirement (at least 10 characters).';
    button.disabled=false;button.textContent='Send enquiry';return;
