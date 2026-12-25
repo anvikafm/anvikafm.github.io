@@ -98,7 +98,7 @@ form .btn{min-height:48px}
 .newyear-kicker{font-size:.76rem;font-weight:900;letter-spacing:.22em;text-transform:uppercase;color:#f2d68f}
 .newyear-banner h2{font-size:clamp(2.2rem,5vw,4.4rem);line-height:1.02;margin:8px 0 12px;letter-spacing:-.045em;color:#fff}
 .newyear-banner h2 span{color:#f4d78d}
-.newyear-banner p{margin:0;color:#e2eaf5;font-size:1.05rem;max-width:650px}
+.newyear-banner p{margin:0;color:#e2eaf5;font-size:1.05rem;max-width:650px}.newyear-emoji-row{font-size:2.35rem;letter-spacing:.28em;margin-top:18px;filter:drop-shadow(0 5px 12px #0005)}
 .newyear-art{min-height:180px;border:1px solid #ffffff36;border-radius:22px;background:linear-gradient(145deg,#ffffff20,#ffffff08);display:grid;place-items:center;text-align:center;padding:18px;box-shadow:0 18px 45px #020b1d55}
 .newyear-art .year{font-size:clamp(3rem,7vw,5.8rem);font-weight:1000;line-height:1;color:#f6d98e;text-shadow:0 5px 25px #f5c75a66;letter-spacing:.06em}
 .newyear-art .stars{font-size:2rem;letter-spacing:.35em;color:#fff}
@@ -136,7 +136,7 @@ form .btn{min-height:48px}
  <div class="newyear-inner">
   <div><div class="newyear-kicker">A fresh beginning · New hopes · New achievements</div>
    <h2 id="newyear-title">✨ ANVIKA Daily Wishes ✨</h2>
-   <p id="newyear-message">ANVIKA परिवार की ओर से आपको हर दिन खुशियों, अच्छे स्वास्थ्य और सफलता की शुभकामनाएँ।</p>
+   <p id="newyear-message">ANVIKA परिवार की ओर से आपको हर दिन खुशियों, अच्छे स्वास्थ्य और सफलता की शुभकामनाएँ।</p><div class="newyear-emoji-row" id="newyear-emoji-row" aria-label="Festival celebration icons">🎄 🎅 🎁 ✨ ❄️</div>
   </div>
   <div class="newyear-art" id="newyear-art"><div><div class="stars">✦ ✧ ✦</div><div class="year">2027</div><div style="font-weight:800;letter-spacing:.16em;color:#fff">WELCOME THE NEW YEAR</div></div></div>
  </div>
@@ -278,7 +278,7 @@ function renderNewYearWish(settings={}){
  document.querySelector('.newyear-kicker').textContent='ANVIKA की ओर से त्योहार की हार्दिक शुभकामनाएँ';
  document.getElementById('newyear-title').textContent=headline;
  document.getElementById('newyear-message').textContent=message;
- const art=document.getElementById('newyear-art'),image=String(settings.newYearImageUrl||'').trim();
+ const art=document.getElementById('newyear-art');const emojiRow=document.getElementById('newyear-emoji-row');
  const emojiArt={
   '12-25':'🎄 🎅 🎁 ✨','01-01':'🎆 🥳 🎉 ✨','01-13':'🔥 🪘 🌾 🎉','01-14':'🪁 ☀️ 🌾 🙏','01-15':'🌸 🍚 🌞 🌾',
   '01-26':'🇮🇳 🫡 🎖️ ✨','02-11':'📚 🎼 🌼 🙏','03-06':'🔱 🕉️ 🌙 🙏','03-10':'🌙 🤲 🕌 ✨','03-22':'🔥 🪔 🌺 ✨',
@@ -289,10 +289,9 @@ function renderNewYearWish(settings={}){
   '10-29':'🪔 🪷 🎆 ✨','10-30':'🐄 🌿 🙏 🌼','10-31':'💐 🎁 ❤️ 🌸','11-04':'☀️ 🙏 🌊 🪔',
   '11-14':'🙏 🪯 🌼 🕊️'
  };
- art.innerHTML='';
- if(/^https:\/\//i.test(image)){const img=document.createElement('img');img.src=image;img.alt='Festival celebration';img.referrerPolicy='no-referrer';art.append(img)}
- else {
-  const dailyPoster=document.createElement('img');dailyPoster.src='/daily-poster.svg?date='+encodeURIComponent(dateKey)+'&v=20261225-festival-art-2';dailyPoster.alt=headline+' ANVIKA daily greeting poster';dailyPoster.style.cssText='width:100%;max-height:300px;object-fit:contain;border-radius:14px';dailyPoster.onerror=()=>{dailyPoster.remove();art.textContent=emojiArt[key]||'🎉 ✨ 🌸 🙏'};art.append(dailyPoster);
+ art.innerHTML='';if(emojiRow)emojiRow.textContent=emojiArt[key]||'🎉 ✨ 🌸 🙏';
+ {
+  const dailyPoster=document.createElement('img');dailyPoster.src='/christmas-2026.svg?release=20261225b';dailyPoster.alt=headline+' ANVIKA illustrated festival greeting poster';dailyPoster.style.cssText='width:100%;max-height:300px;object-fit:contain;border-radius:14px';dailyPoster.onerror=()=>{dailyPoster.remove();art.textContent=emojiArt[key]||'🎉 ✨ 🌸 🙏'};art.append(dailyPoster);
   const canvas=document.createElement('canvas');canvas.width=1200;canvas.height=760;canvas.setAttribute('role','img');canvas.setAttribute('aria-label',headline+' — ANVIKA');
   const ctx=canvas.getContext('2d'),g=ctx.createLinearGradient(0,0,1200,760);g.addColorStop(0,'#102344');g.addColorStop(.55,'#244b70');g.addColorStop(1,'#8b6535');ctx.fillStyle=g;ctx.fillRect(0,0,1200,760);
   ctx.strokeStyle='rgba(255,225,160,.55)';ctx.lineWidth=5;ctx.strokeRect(28,28,1144,704);ctx.strokeStyle='rgba(255,255,255,.22)';ctx.lineWidth=2;ctx.strokeRect(48,48,1104,664);
