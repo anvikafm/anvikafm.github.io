@@ -252,7 +252,7 @@ function renderNewYearWish(settings={}){
  const section=document.getElementById('newyear-wish');if(!section)return;
  const now=new Date(),dateKey=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).format(now);
  const key=dateKey.slice(5),year=dateKey.slice(0,4);
- const festival=(festivalCalendarByYear[year]&&festivalCalendarByYear[year][key])||festivalCalendar[key];
+ const festival=(festivalCalendarByYear[year]&&festivalCalendarByYear[year][key])||festivalCalendar[key]||['✨ ANVIKA Daily Special!','हर दिन एक नई शुरुआत है। ANVIKA परिवार की ओर से आपको खुशियों, अच्छे स्वास्थ्य और सफलता से भरे दिन की शुभकामनाएँ।'];
  const indiaMidnight=new Date(dateKey+'T00:00:00+05:30').getTime();
  const untilNextMidnight=Math.max(1000,indiaMidnight+86400000-Date.now());
  window.clearTimeout(window.__anvikaFestivalMidnightTimer);
