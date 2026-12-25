@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
 <!-- ANVIKA enquiry validation refresh: 2026-12-25 -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://yffworylbqxlmweujmjs.supabase.co wss://yffworylbqxlmweujmjs.supabase.co; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -360,22 +363,12 @@ if(enquiryForm){
    requirement:String(fd.get('requirement')||'').trim(),
    website
   };
-  const emailOk=/^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i.test(payload.email);
-  if(payload.name.length<2||payload.name.length>120||!/^\d{10}$/.test(payload.phone)||!emailOk||payload.organisation.length<2||payload.organisation.length>180||payload.requirement.length<10||payload.requirement.length>3000){
-   errorBox.hidden=false;
-   const invalid=[];
-   if(payload.name.length<2||payload.name.length>120)invalid.push('name');
-   if(!/^\d{10}$/.test(payload.phone))invalid.push('10-digit mobile number');
-   if(!emailOk)invalid.push('email address');
-   if(payload.organisation.length<2||payload.organisation.length>180)invalid.push('organisation');
-   if(payload.requirement.length<10||payload.requirement.length>3000)invalid.push('requirement');
-   errorBox.textContent='Please check: '+invalid.join(', ')+'.';
-   button.disabled=false;button.textContent='Send enquiry';return;
-  }
+  // Server-side validation is authoritative; avoid rejecting valid enquiries in the browser.
+  payload.phone=payload.phone.replace(/^91(?=\d{10}$)/,'');
   try{
    const {data,error}=await supabase.functions.invoke('notify-enquiry',{body:payload});
    if(error)throw error;
-   if(data?.success!==true)throw new Error('Enquiry service did not confirm receipt.');
+   if(data?.success!==true)throw new Error(data?.error||'Enquiry could not be submitted. Please check the details and try again.');
    enquiryForm.hidden=true;
    const thanks=document.getElementById('enquiry-thanks');
    if(data.emailSent===false){
@@ -385,7 +378,7 @@ if(enquiryForm){
   }catch(err){
    console.error('ANVIKA enquiry submission failed:',err);
    errorBox.hidden=false;
-   errorBox.textContent='Enquiry could not be submitted. Please call +91 82280 15480 or email info.anvikafm@gmail.com.';
+   errorBox.textContent=(err?.message||'Enquiry could not be submitted. Please call +91 82280 15480 or email info.anvikafm@gmail.com.');
   }finally{
    button.disabled=false;button.textContent='Send enquiry';
   }
