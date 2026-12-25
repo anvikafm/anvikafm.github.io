@@ -305,25 +305,31 @@ function renderNewYearWish(settings={}){
   const img=document.createElement('img');img.src=canvas.toDataURL('image/png');img.alt=headline+' ANVIKA festival greeting poster';img.style.cssText='display:none;width:100%;max-height:300px;object-fit:contain;border-radius:14px';img.onerror=()=>{};art.append(img);
  }
 
- // Festival wish pop-up: repeat every 15 seconds while the visitor stays on the site.
+ // Replace the repeating popup with a light festival-sprinkle celebration.
+ // The full festival wish stays visible in the page banner; sprinkles appear briefly every 15 seconds.
  window.clearInterval(window.__anvikaWishPopupInterval);
- let popup=document.getElementById('anvika-wish-popup');
- if(!popup){
-  popup=document.createElement('aside');popup.id='anvika-wish-popup';popup.className='anvika-wish-popup';popup.setAttribute('role','status');popup.setAttribute('aria-live','polite');
-  popup.innerHTML='<button class="anvika-wish-close" type="button" aria-label="Close greeting">×</button><div class="anvika-wish-sparkles" aria-hidden="true">✨ 🎉 ✨</div><div class="anvika-wish-popup-brand">ANVIKA WISHES YOU</div><h3 class="anvika-wish-popup-title"></h3><div class="anvika-wish-popup-emoji"></div><p class="anvika-wish-popup-message"></p><div class="anvika-wish-popup-footer">With warm wishes · ANVIKA</div>';
-  document.body.append(popup);
-  popup.querySelector('.anvika-wish-close').addEventListener('click',()=>{popup.classList.remove('is-visible');});
- }
- const popupEmoji=emojiArt[key]||'🎉 ✨ 🌸 🙏';
- popup.querySelector('.anvika-wish-popup-title').textContent=headline;
- popup.querySelector('.anvika-wish-popup-emoji').textContent=popupEmoji;
- popup.querySelector('.anvika-wish-popup-message').textContent=message;
- const showWishPopup=()=>{
-  popup.classList.remove('is-visible');void popup.offsetWidth;popup.classList.add('is-visible');
-  window.clearTimeout(window.__anvikaWishPopupHideTimer);
-  window.__anvikaWishPopupHideTimer=window.setTimeout(()=>popup.classList.remove('is-visible'),6500);
+ window.clearTimeout(window.__anvikaWishPopupHideTimer);
+ const sprinkleColors=['#f7d889','#ffffff','#7ed6ff','#ff8fa3','#b9f2c5','#d9a7ff','#ffb86b'];
+ const sprinkleBurst=()=>{
+  let layer=document.getElementById('newyear-confetti');
+  if(!layer){layer=document.createElement('div');layer.id='newyear-confetti';layer.setAttribute('aria-hidden','true');document.body.append(layer);}
+  for(let i=0;i<42;i++){
+   const bit=document.createElement('i');bit.className='ny-piece';
+   bit.style.left=(Math.random()*100)+'%';
+   bit.style.background=sprinkleColors[Math.floor(Math.random()*sprinkleColors.length)];
+   bit.style.width=(4+Math.random()*6)+'px';bit.style.height=(5+Math.random()*10)+'px';
+   bit.style.setProperty('--fall',(2.1+Math.random()*2.2)+'s');
+   bit.style.setProperty('--drift',((Math.random()-.5)*180)+'px');
+   bit.style.setProperty('--rot',(Math.random()*360)+'deg');
+   bit.style.animationDelay=(Math.random()*.35)+'s';
+   layer.append(bit);
+  }
+  window.clearTimeout(window.__anvikaSprinkleCleanup);
+  window.__anvikaSprinkleCleanup=window.setTimeout(()=>{layer.replaceChildren();},5200);
  };
- window.__anvikaWishPopupInterval=window.setInterval(showWishPopup,15000);
+ window.clearInterval(window.__anvikaSprinkleInterval);
+ sprinkleBurst();
+ window.__anvikaSprinkleInterval=window.setInterval(sprinkleBurst,15000);
  // The banner automatically switches at midnight India time; no manual refresh is needed.
  if(document.getElementById('newyear-confetti'))return;
  const pieces=document.createElement('div');pieces.id='newyear-confetti';pieces.setAttribute('aria-hidden','true');document.body.append(pieces);
