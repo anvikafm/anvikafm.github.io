@@ -486,6 +486,23 @@ main>section:nth-of-type(even):not(.hero):not(.services):not(.cta):not(.newyear-
 .card .icon{background:#ffffff18!important;color:#f0d48e!important;border:1px solid #ffffff24}
 .card:before{background:linear-gradient(90deg,#d8b66f,#f0d48e)!important;opacity:1!important}
 
+
+/* Visibility fix: keep the daily festival greeting readable on every theme */
+#newyear-wish.newyear-banner{
+  display:block!important;
+  background-color:#0b1d36!important;
+  background-image:radial-gradient(ellipse at 88% 12%,#315b88 0,transparent 42%),linear-gradient(120deg,#08172d 0%,#142f55 62%,#263f63 100%)!important;
+  color:#ffffff!important;
+  padding:34px 0!important;
+  min-height:260px;
+}
+#newyear-wish .newyear-kicker{color:#f2d68f!important}
+#newyear-wish h2,#newyear-wish #newyear-title{color:#ffffff!important;text-shadow:0 2px 14px #0008!important}
+#newyear-wish p,#newyear-wish #newyear-message{color:#f1f5fb!important;text-shadow:0 1px 8px #0008!important}
+#newyear-wish .newyear-emoji-row{color:#ffffff!important}
+#newyear-wish .newyear-art{background:transparent!important}
+@media(max-width:700px){#newyear-wish.newyear-banner{padding:22px 0!important}}
+
 </style>
 </head>
 <body>
