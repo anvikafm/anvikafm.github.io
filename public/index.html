@@ -979,13 +979,13 @@ if(enquiryForm){
 
 /* ANVIKA public feedback: submissions remain pending until admin approval */
 (function(){
- const form=document.getElementById('publicFeedbackForm');if(!form||!window.supabase)return;
+ const form=document.getElementById('publicFeedbackForm');if(!form)return;
  let rating=0;const stars=[...document.querySelectorAll('#feedbackStars [data-rating]')];
  function paint(){stars.forEach((b,i)=>{b.textContent=i<rating?'★':'☆';b.setAttribute('aria-checked',String(i+1===rating));b.tabIndex=i+1===rating?0:-1})}
  stars.forEach(b=>b.addEventListener('click',()=>{rating=Number(b.dataset.rating);document.getElementById('feedbackRating').value=rating;paint()}));
  async function showApproved(){
   const root=document.getElementById('approvedFeedbackGrid'),wrap=document.getElementById('approvedFeedback');if(!root||!wrap)return;
-  try{const {data,error}=await window.supabase.from('client_feedback').select('name,organisation,rating,feedback,created_at').eq('status','approved').order('created_at',{ascending:false}).limit(30);if(error)throw error;
+  try{const {data,error}=await supabase.from('client_feedback').select('name,organisation,rating,feedback,created_at').eq('status','approved').order('created_at',{ascending:false}).limit(30);if(error)throw error;
    root.innerHTML='';(data||[]).forEach(item=>{const card=document.createElement('article');card.className='card';const stars=document.createElement('div');stars.textContent='★'.repeat(item.rating)+'☆'.repeat(5-item.rating);stars.style.cssText='color:#c49a3a;font-size:1.2rem;letter-spacing:2px';const quote=document.createElement('p');quote.textContent='“'+item.feedback+'”';quote.style.margin='12px 0';const name=document.createElement('strong');name.textContent=item.name;name.style.color='var(--navy)';const org=document.createElement('small');org.textContent=item.organisation||'';org.style.display='block';org.style.color='var(--muted)';card.append(stars,quote,name,org);root.append(card)});wrap.hidden=!(data||[]).length;
   }catch(e){console.warn('Approved feedback could not load',e)}
  }
