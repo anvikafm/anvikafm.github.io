@@ -543,6 +543,8 @@ header .links a{
   header .links a{font-size:1.05rem!important;font-weight:800!important}
 }
 
+
+@media(max-width:800px){#client-feedback .contact-grid{grid-template-columns:1fr!important}#client-feedback .contact-grid>.card{padding:25px!important}}
 </style>
 <style>
 #managed-careers .career-application-panel,#managed-careers #career-application-panel{background:#fffdf9;border:1px solid #ddd4c4;box-shadow:0 16px 40px #172b4510}
@@ -627,9 +629,17 @@ header .links a{
 
 <section id="client-feedback" style="background:#f7f8fb">
  <div class="wrap">
-  <div class="section-head"><div class="eyebrow">YOUR EXPERIENCE MATTERS</div><h2>Rate ANVIKA & Share Your Feedback</h2><p>We value your experience. Share your rating and feedback with our team. Reviews appear publicly only after our approval.</p></div>
-  <div class="contact-grid" style="display:block;max-width:760px;margin:auto">
-   <form id="publicFeedbackForm" class="contact-info" style="display:grid;gap:12px">
+  <div class="section-head"><div class="eyebrow">YOUR WORDS MAKE A DIFFERENCE</div><h2>How Was Your Experience with ANVIKA?</h2><p>Your feedback inspires us to deliver better service, every day.</p></div>
+  <div class="contact-grid" style="grid-template-columns:.9fr 1.1fr;gap:22px;max-width:1000px;margin:auto;align-items:stretch">
+   <div class="card" style="padding:30px;background:linear-gradient(145deg,#10213d,#24466e);color:#fff;border:0;box-shadow:0 18px 40px #10213a24;display:flex;flex-direction:column;justify-content:center">
+    <div style="font-size:2.4rem;letter-spacing:5px;color:#f0cc78;margin-bottom:12px" aria-hidden="true">★★★★★</div>
+    <div style="font-size:.76rem;font-weight:900;letter-spacing:.16em;color:#f0d99e;text-transform:uppercase">A little feedback, a big difference</div>
+    <h3 style="font-size:1.8rem;line-height:1.2;color:#fff;margin:12px 0">Your Experience Matters to Us!</h3>
+    <p style="color:#e2eaf5;margin:0 0 16px">Aapka bharosa hi hamari sabse badi pehchaan hai. Tell us what you liked and where we can do even better.</p>
+    <div style="border-top:1px solid #ffffff35;padding-top:16px;color:#fff;font-weight:750">⭐ Share a rating. 💬 Share a thought. 🤝 Help us grow.</div>
+    <p style="font-size:.88rem;color:#d5e0ef;margin:14px 0 0">Thank you for taking a moment to help ANVIKA serve you better.</p>
+   </div>
+   <form id="publicFeedbackForm" class="contact-info" style="display:grid;gap:12px;background:#fff">
     <label for="feedbackName"><b>Your name *</b></label><input id="feedbackName" name="name" required minlength="2" maxlength="100" placeholder="Enter your name">
     <label for="feedbackOrg"><b>Organisation / Company (optional)</b></label><input id="feedbackOrg" name="organisation" maxlength="120" placeholder="Company or organisation">
     <label><b>Your rating *</b></label><div id="feedbackStars" role="radiogroup" aria-label="Choose a rating" style="display:flex;gap:9px;font-size:2rem;color:#c9a54f"><button type="button" data-rating="1" aria-label="1 star" style="border:0;background:none;color:inherit;font-size:2rem">☆</button><button type="button" data-rating="2" aria-label="2 stars" style="border:0;background:none;color:inherit;font-size:2rem">☆</button><button type="button" data-rating="3" aria-label="3 stars" style="border:0;background:none;color:inherit;font-size:2rem">☆</button><button type="button" data-rating="4" aria-label="4 stars" style="border:0;background:none;color:inherit;font-size:2rem">☆</button><button type="button" data-rating="5" aria-label="5 stars" style="border:0;background:none;color:inherit;font-size:2rem">☆</button></div><input type="hidden" id="feedbackRating" name="rating" value="">
