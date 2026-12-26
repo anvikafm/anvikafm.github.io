@@ -544,7 +544,16 @@ header .links a{
 }
 
 </style>
-</head>
+<style>
+#managed-careers .career-application-panel,#managed-careers #career-application-panel{background:#fffdf9;border:1px solid #ddd4c4;box-shadow:0 16px 40px #172b4510}
+#careerApplicationForm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+#careerApplicationForm>div{min-width:0}
+#careerApplicationForm label{display:block;font-weight:650;margin-bottom:6px}
+#careerApplicationForm input,#careerApplicationForm select,#careerApplicationForm textarea{width:100%;padding:12px;border:1px solid #d8d1c4;border-radius:9px;background:#fff;font:inherit}
+#careerApplicationForm .full{grid-column:1/-1}
+#careerApplicationForm button:disabled{opacity:.65;cursor:wait}
+@media(max-width:650px){#careerApplicationForm{grid-template-columns:1fr}#careerApplicationForm .full{grid-column:auto}}
+</style></head>
 <body>
 <header><div class="wrap nav">
   <a class="brand" href="#home"><span class="mark"><img src="anvika-logo.jpg" alt="ANVIKA logo"></span><span>ANVIKA<small>INTEGRATED FACILITY MANAGEMENT</small></span></a>
