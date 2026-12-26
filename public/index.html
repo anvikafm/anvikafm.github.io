@@ -426,7 +426,7 @@ function renderNewYearWish(settings={}){
    try{const parsed=new URL(configuredUrl,window.location.href);if(parsed.protocol==='https:'||parsed.origin===window.location.origin)safeImageUrl=parsed.href}catch(_){}
   }
   const dailyPoster=document.createElement('img');
-  dailyPoster.src=safeImageUrl||('/daily-poster.svg?date='+encodeURIComponent(dateKey)+'&v=festival-auto-2027');
+  dailyPoster.src=safeImageUrl||('/daily-poster.svg?date='+encodeURIComponent(dateKey)+'&v=veer-bal-diwas-2026-12-26-v2');
   dailyPoster.alt=headline+' ANVIKA festival greeting poster';
   dailyPoster.loading='eager';dailyPoster.decoding='async';
   dailyPoster.style.cssText='display:block;width:100%;height:auto;max-height:none;object-fit:contain;border-radius:18px';
