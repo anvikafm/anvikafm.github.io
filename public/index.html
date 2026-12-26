@@ -427,6 +427,27 @@ input::placeholder,textarea::placeholder{color:#52647c}
   #managed-company-profile .managed-profile-points li{min-height:0!important;padding:18px!important}
 }
 
+
+/* Site-wide canvas refresh: replace plain white page areas, retain white content cards */
+html,body{background:#edf2f8!important}
+main{background:#edf2f8!important}
+main>section:not(.hero):not(.services):not(.cta):not(.newyear-banner){
+  background-color:#edf2f8!important;
+}
+main>section:nth-of-type(even):not(.hero):not(.services):not(.cta):not(.newyear-banner){
+  background-color:#e7edf5!important;
+}
+#about{background:#eaf0f7!important}
+#gallery{background:#edf2f8!important}
+#contact{background:#e7edf5!important}
+#leadership{background:#edf2f8!important}
+#managed-careers{background:#e7edf5!important}
+header{background:rgba(255,255,255,.97)!important}
+.card,.gallery-item,.contact-info,.thanks,
+.managed-profile-intro-panel,.managed-profile-approach{
+  background:#fff!important;
+}
+
 </style>
 </head>
 <body>
