@@ -574,7 +574,7 @@ header .links a{
 <body>
 <header><div class="wrap nav">
   <a class="brand" href="#home"><span class="mark"><img src="anvika-logo.jpg" alt="ANVIKA logo"></span><span>ANVIKA<small>INTEGRATED FACILITY MANAGEMENT</small></span></a>
-  <button class="menu-toggle" id="mobileMenuToggle" type="button" aria-expanded="false" aria-controls="publicNav">Menu ☰</button><nav class="links" id="publicNav"><a href="#home">Home</a><a href="#services">Services</a><a href="#service-areas">Service Areas</a><a href="#about">About</a><a href="#gallery">Gallery</a><a href="#managed-careers">Careers</a><a href="#contact">Contact</a></nav>
+  <button class="menu-toggle" id="mobileMenuToggle" type="button" aria-expanded="false" aria-controls="publicNav">Menu ☰</button><nav class="links" id="publicNav"><a href="#home">Home</a><a href="#services">Services</a><a href="#service-areas">Service Areas</a><a href="#about">About</a><a href="#gallery">Gallery</a><a href="#managed-careers">Careers</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav>
   <div style="display:flex;align-items:center;gap:10px"><a class="btn" href="admin/">Admin Login</a></div>
 </div></header>
 
@@ -627,6 +627,7 @@ header .links a{
 <a class="email-float" href="mailto:info.anvikafm@gmail.com?subject=Enquiry%20for%20ANVIKA%20Services" aria-label="Email ANVIKA"><span aria-hidden="true">✉</span><span class="email-label">Email Us</span></a>
 <a class="whatsapp-float" href="https://wa.me/918228015480?text=Hello%20ANVIKA%2C%20I%20would%20like%20to%20enquire%20about%20your%20services." target="_blank" rel="noopener noreferrer" aria-label="Chat with ANVIKA on WhatsApp"><span>◉</span><span class="wa-label">WhatsApp Us</span></a>
 
+<section id="faq" style="background:#fff"><div class="wrap"><div class="section-head"><div class="eyebrow">HELP & INFORMATION</div><h2>Frequently Asked Questions</h2><p>Quick answers about ANVIKA services and support.</p></div><div id="publicFaqList" style="max-width:900px;margin:0 auto;display:grid;gap:12px"></div></div></section>
 <section id="client-feedback" style="background:#f7f8fb">
  <div class="wrap">
   <div class="section-head"><div class="eyebrow">YOUR WORDS MAKE A DIFFERENCE</div><h2>How Was Your Experience with ANVIKA?</h2><p>Your feedback inspires us to deliver better service, every day.</p></div>
@@ -944,6 +945,8 @@ if(enquiryForm){
     renderProfileCopy(document.getElementById('managed-profile-intro'),profileIntro,'intro');
     renderProfileCopy(document.getElementById('managed-profile-approach'),profileApproach,'approach');
    }
+   const faqRoot=document.getElementById('publicFaqList');
+   if(faqRoot){const rawFaq=String(s.faqItems||'').trim();const faqRows=(rawFaq?rawFaq.split(/\\r?\\n/):"Which services does ANVIKA provide? | ANVIKA provides integrated facility management, housekeeping, deep cleaning and trained manpower support for hospitals, offices and commercial facilities.\nWhich locations does ANVIKA serve? | We serve clients in Chas and Bokaro, Jharkhand. For nearby locations, please contact our team to confirm availability.\nCan I request housekeeping services for a hospital or office? | Yes. Share your facility type, location and service requirements with us. Our team will review the scope and discuss a suitable service plan.\nHow can I request a quotation? | Call +91 82280 15480 or submit the enquiry form on our website. Please include your location and the services you need.\nCan ANVIKA provide trained manpower? | Yes. Manpower requirements are assessed according to the role, number of staff, site needs and project schedule.\nHow can I contact ANVIKA? | Call +91 82280 15480, email info.anvikafm@gmail.com or use the website enquiry form.".split(/\\r?\\n/)).map(line=>{const pos=line.indexOf('|');return pos>0?{q:line.slice(0,pos).trim(),a:line.slice(pos+1).trim()}:null}).filter(x=>x&&x.q&&x.a);faqRoot.innerHTML='';faqRows.forEach((item,index)=>{const details=document.createElement('details');details.style.cssText='padding:18px 20px;border:1px solid #e3e9f1;border-radius:12px;background:#fff;box-shadow:0 6px 18px #14213a08';if(index===0)details.open=false;const summary=document.createElement('summary');summary.textContent=item.q;summary.style.cssText='cursor:pointer;font-weight:800;color:#142b4a';const answer=document.createElement('p');answer.textContent=item.a;answer.style.cssText='margin:12px 0 0;color:#64748b;line-height:1.75';details.append(summary,answer);faqRoot.append(details)});}
    const testimonialRoot=document.getElementById('managed-testimonial-list');
    const testimonialWrap=document.getElementById('managed-testimonials');
    const testimonials=String(s.managedTestimonials||'').split(/\\r?\\n/).map(line=>line.split('|').map(x=>x.trim())).filter(parts=>parts.length>=3&&parts[2]);
