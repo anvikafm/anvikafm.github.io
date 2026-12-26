@@ -675,6 +675,18 @@ function renderNewYearWish(settings={}){
   return;
  }
  section.hidden=false;
+ // Enforce readable festival banner styling at runtime, overriding any inherited/legacy theme rules.
+ section.style.setProperty('display','block','important');
+ section.style.setProperty('visibility','visible','important');
+ section.style.setProperty('background','radial-gradient(ellipse at 88% 12%,#315b88 0,transparent 42%),linear-gradient(120deg,#08172d 0%,#142f55 62%,#263f63 100%)','important');
+ section.style.setProperty('color','#ffffff','important');
+ section.style.setProperty('padding','34px 0','important');
+ const wishTitle=document.getElementById('newyear-title');
+ const wishMessage=document.getElementById('newyear-message');
+ if(wishTitle){wishTitle.style.setProperty('color','#ffffff','important');wishTitle.style.setProperty('text-shadow','0 2px 14px #0008','important');}
+ if(wishMessage){wishMessage.style.setProperty('color','#f1f5fb','important');wishMessage.style.setProperty('text-shadow','0 1px 8px #0008','important');}
+ const wishKicker=section.querySelector('.newyear-kicker');
+ if(wishKicker)wishKicker.style.setProperty('color','#f2d68f','important');
  // Daily wish remains visible for the complete India calendar day, even if admin settings are unavailable.
  const headline=useCustomWish&&customTitle?customTitle:festival[0];
   const message=useCustomWish&&customMessage?customMessage:festival[1];
