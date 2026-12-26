@@ -998,10 +998,10 @@ if(enquiryForm){
    root.innerHTML='';(data||[]).forEach(item=>{const card=document.createElement('article');card.className='card';const stars=document.createElement('div');stars.textContent='★'.repeat(item.rating)+'☆'.repeat(5-item.rating);stars.style.cssText='color:#c49a3a;font-size:1.2rem;letter-spacing:2px';const quote=document.createElement('p');quote.textContent='“'+item.feedback+'”';quote.style.margin='12px 0';const name=document.createElement('strong');name.textContent=item.name;name.style.color='var(--navy)';const org=document.createElement('small');org.textContent=item.organisation||'';org.style.display='block';org.style.color='var(--muted)';card.append(stars,quote,name,org);root.append(card)});wrap.hidden=!(data||[]).length;
   }catch(e){console.warn('Approved feedback could not load',e)}
  }
- form.addEventListener('submit',async e=>{e.preventDefault();const status=document.getElementById('feedbackStatus'),button=form.querySelector('button[type=submit]');if(form.elements.website.value)return;if(!rating){status.textContent='Please select a star rating.';return}
+ form.addEventListener('submit',async e=>{e.preventDefault();const status=document.getElementById('feedbackStatus'),button=form.querySelector('button[type=submit]');if(String(form.elements.namedItem('website')?.value||'').trim())return;if(!rating){status.textContent='Please select a star rating.';return}
   button.disabled=true;button.textContent='Submitting…';status.textContent='';
   try{const payload={name:form.elements.name.value.trim(),organisation:form.elements.organisation.value.trim(),rating,feedback:form.elements.feedback.value.trim(),status:'pending'};
-   const {error}=await window.supabase.from('client_feedback').insert(payload);if(error)throw error;
+   const {error}=await supabase.from('client_feedback').insert(payload);if(error)throw error;
    form.reset();rating=0;paint();status.textContent='Thank you! Your feedback has been received and will be published only after ANVIKA admin approval.';
   }catch(err){status.textContent='Feedback could not be submitted. Please try again later.';console.error(err)}
   finally{button.disabled=false;button.textContent='Submit Feedback'}
