@@ -114,6 +114,54 @@ label{color:#30425c;font-size:.86rem;letter-spacing:.01em}
 #tab-content>.main-card:nth-of-type(2){border-top:3px solid #d4b875}
 #tab-content>.main-card:nth-of-type(2) h2{font-size:1.16rem}
 @media(max-width:800px){.content-intro{padding:15px;gap:12px}#contentForm>div.full:last-child{position:static;margin:18px 0 0}}
+
+/* Consistent, easy-to-use layout across every Admin section */
+.layout .main{min-width:0}
+.layout .main>.section{max-width:1180px;margin:0 auto}
+.layout .section>.main-card{padding:clamp(18px,2.2vw,26px);margin:0 0 20px;border:1px solid #e5eaf1;border-radius:16px;background:#fff;box-shadow:0 7px 24px rgba(16,33,61,.045)}
+.layout .section>.main-card>h2{font-size:1.16rem;line-height:1.35;letter-spacing:-.025em;color:#142b4a;margin:0 0 7px}
+.layout .section>.main-card>p.help,.layout .section>.main-card>.help{max-width:850px;line-height:1.65;color:#718096;margin:5px 0 18px}
+.layout .section .form-grid{gap:16px 20px}
+.layout .section .form-grid>div{min-width:0}
+.layout .section label{display:block;margin:5px 0 7px;font-size:.86rem;font-weight:700;color:#30425c}
+.layout .section input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),.layout .section textarea,.layout .section select{width:100%;max-width:100%;min-height:44px;padding:11px 13px;border:1px solid #dce3ec;border-radius:10px;background:#fff;color:#26364d;font:inherit;line-height:1.5}
+.layout .section textarea{min-height:100px;resize:vertical}
+.layout .section input:focus,.layout .section textarea:focus,.layout .section select:focus{border-color:#c4a45d;box-shadow:0 0 0 3px rgba(201,172,107,.16);outline:none}
+.layout .section input[type=file]{max-width:100%;padding:9px;border:1px dashed #cbd5e1;border-radius:10px;background:#f8fafc}
+.layout .section input[type=checkbox],.layout .section input[type=radio]{accent-color:#b8944e}
+.layout .section hr{border:0;border-top:1px solid #e8edf3;margin:16px 0}
+.layout .section h3{color:#172f50;letter-spacing:-.015em}
+.layout .section .linkcard,.layout .section .service-row,.layout .section .uploadbox{padding:15px;margin-top:12px;border:1px solid #e5eaf1;border-radius:12px;background:#fbfcfe}
+.layout .section .row{row-gap:10px}
+.layout .section .btn{min-height:42px}
+.layout .section .btn:focus-visible,.layout .navbtn:focus-visible{outline:3px solid rgba(201,172,107,.45);outline-offset:2px}
+.layout .section .status{padding:12px 15px;margin:12px 0}
+.layout .section .grid{gap:14px}
+.layout .section .full{min-width:0}
+.layout .section .help,.layout .section small{line-height:1.55}
+#tab-overview .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+#tab-overview .stat{border:1px solid #e5eaf1;border-radius:14px;background:linear-gradient(145deg,#fff,#fafbfd)}
+#tab-enquiries .main-card>.row:first-child{align-items:flex-start}
+#tab-enquiries #enquiriesList{margin-top:16px}
+#tab-gallery .uploadbox{padding:16px}
+#tab-gallery .preview-grid,#tab-gallery #photosGrid{margin-top:16px}
+#tab-services #servicesEditor{display:grid;gap:12px}
+#tab-services .service-row{padding:16px}
+#tab-leadership .main-card form>div.full:has(>hr){padding-top:8px}
+#tab-contact .form-grid>div.full:has(>hr){padding-top:8px}
+#tab-content .main-card+.main-card{margin-top:20px}
+@media(max-width:900px){
+ #tab-overview .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .layout .section .form-grid{gap:12px}
+}
+@media(max-width:560px){
+ .layout .section>.main-card{padding:16px;margin-bottom:14px;border-radius:13px}
+ #tab-overview .stats{grid-template-columns:1fr 1fr;gap:10px}
+ #tab-overview .stat{padding:14px}
+ .layout .section .row{align-items:stretch}
+ .layout .section .row>.btn{flex:1 1 auto}
+ #tab-enquiries .main-card>.row:first-child{display:flex;flex-direction:column}
+}
 </style></head><body>
 <div id="loginView" class="login-wrap"><div class="login-card"><div class="brand"><img src="../anvika-logo.jpg" alt="ANVIKA"><span>ADMIN PORTAL</span></div><h1>Welcome back</h1><p class="muted">Sign in to manage your ANVIKA website.</p><form id="loginForm"><label for="email">Admin email</label><input id="email" type="email" autocomplete="username" required><label for="password">Admin password</label><input id="password" type="password" autocomplete="current-password" required><p><button class="btn" type="submit">Secure Login</button> <button class="btn secondary" id="forgotPassword" type="button">Forgot password?</button> <a class="btn secondary" href="recover.html" style="display:inline-block;text-decoration:none">Admin recovery</a></p></form><form id="resetForm" class="hidden"><label for="newPassword">New password</label><input id="newPassword" type="password" minlength="12" autocomplete="new-password" required><label for="confirmPassword">Confirm new password</label><input id="confirmPassword" type="password" minlength="12" autocomplete="new-password" required><p><button class="btn" type="submit">Update password</button></p></form><div id="loginMessage" class="status hidden" role="status"></div></div></div>
 <div id="app" class="layout hidden"><aside class="sidebar"><div class="brand"><img src="../anvika-logo.jpg" alt="ANVIKA"><span>ADMIN</span></div><nav>
