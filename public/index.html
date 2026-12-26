@@ -557,7 +557,7 @@ header .links a{
 <body>
 <header><div class="wrap nav">
   <a class="brand" href="#home"><span class="mark"><img src="anvika-logo.jpg" alt="ANVIKA logo"></span><span>ANVIKA<small>INTEGRATED FACILITY MANAGEMENT</small></span></a>
-  <button class="menu-toggle" id="mobileMenuToggle" type="button" aria-expanded="false" aria-controls="publicNav">Menu ☰</button><nav class="links" id="publicNav"><a href="#home">Home</a><a href="#services">Services</a><a href="#service-areas">Service Areas</a><a href="#about">About</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a></nav>
+  <button class="menu-toggle" id="mobileMenuToggle" type="button" aria-expanded="false" aria-controls="publicNav">Menu ☰</button><nav class="links" id="publicNav"><a href="#home">Home</a><a href="#services">Services</a><a href="#service-areas">Service Areas</a><a href="#about">About</a><a href="#gallery">Gallery</a><a href="#managed-careers">Careers</a><a href="#contact">Contact</a></nav>
   <div style="display:flex;align-items:center;gap:10px"><a class="btn" href="admin/">Admin Login</a></div>
 </div></header>
 
@@ -901,12 +901,13 @@ if(enquiryForm){
    }
    const careers=document.getElementById('managed-careers');
    if(careers&&String(s.careersEnabled)==='true'){
-    const positions=String(s.careerPositions||'').split(/\\r?\\n/).map(x=>x.trim()).filter(Boolean);
-    const jobs=positions.map(line=>{const parts=line.split('|').map(x=>x.trim());return {title:parts[0],department:parts[1]||'',vacancies:parts[2]||'',location:parts[3]||'',salary:parts[4]||'',qualification:parts[5]||'',experience:parts[6]||'',type:parts[7]||'',deadline:parts[8]||'',description:parts.slice(9).join(' | ')||'Contact ANVIKA to enquire about this opportunity.'}});
+    const positions=String(s.careerPositions||'').split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+    const jobs=(positions.length?positions:['General Application']).map(line=>{const parts=line.split('|').map(x=>x.trim());return {title:parts[0],department:parts[1]||'',vacancies:parts[2]||'',location:parts[3]||'',salary:parts[4]||'',qualification:parts[5]||'',experience:parts[6]||'',type:parts[7]||'',deadline:parts[8]||'',description:parts.slice(9).join(' | ')||'No specific vacancy is listed right now. Submit your profile and our recruitment team may contact you when a suitable opportunity becomes available.'}});
     const list=document.getElementById('managed-career-list'),choice=document.getElementById('careerJobChoice');
     list.innerHTML='';choice.innerHTML='<option value="">Select a vacancy</option>';
     jobs.forEach(job=>{const card=document.createElement('article');card.className='card';const h=document.createElement('h3');h.textContent=job.title;const p=document.createElement('p');p.textContent=job.description;card.append(h,p);const meta=[['Department',job.department],['Vacancies',job.vacancies],['Location',job.location],['Salary',job.salary],['Qualification',job.qualification],['Experience',job.experience],['Job Type',job.type],['Last Date',job.deadline]].filter(x=>x[1]);if(meta.length){const details=document.createElement('div');details.style.cssText='display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:9px;margin:16px 0;font-size:.9rem';meta.forEach(([k,v])=>{const item=document.createElement('div');item.style.cssText='padding:9px;background:#ffffff18;border-radius:8px';const b=document.createElement('b');b.textContent=k+': ';item.append(b,document.createTextNode(v));details.append(item)});card.append(details)}const btn=document.createElement('button');btn.className='btn';btn.type='button';btn.textContent='Apply Now';btn.onclick=()=>{choice.value=job.title;document.getElementById('career-application-panel').scrollIntoView({behavior:'smooth',block:'start'})};card.append(btn);list.append(card);const opt=document.createElement('option');opt.value=job.title;opt.textContent=job.title;choice.append(opt)});
-    if(jobs.length){careers.hidden=false;const contact=document.getElementById('managed-career-contact');const email=String(s.careerEmail||s.email||'').trim();if(email){const link=document.createElement('a');link.href='mailto:'+email;link.textContent='Recruitment enquiries: '+email;link.className='btn secondary';contact.append(link)}}
+    careers.hidden=false;
+    const contact=document.getElementById('managed-career-contact');contact.innerHTML='';const email=String(s.careerEmail||s.email||'').trim();if(email){const link=document.createElement('a');link.href='mailto:'+email;link.textContent='Recruitment enquiries: '+email;link.className='btn secondary';contact.append(link)}
    }
    const phone=document.getElementById('site-phone');if(phone&&s.phone){phone.textContent=s.phone;phone.href='tel:'+s.phone.replace(/[^+\d]/g,'')}
    const email=document.getElementById('site-email');if(email&&s.email){email.textContent=s.email;email.href='mailto:'+s.email}
