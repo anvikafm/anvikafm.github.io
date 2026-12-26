@@ -392,7 +392,7 @@ function renderNewYearWish(settings={}){
  if(!enabled){section.hidden=true;window.clearInterval(window.__anvikaSprinkleInterval);const oldLayer=document.getElementById('newyear-confetti');if(oldLayer)oldLayer.remove();return;}
  const now=new Date(),dateKey=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).format(now);
  const key=dateKey.slice(5),year=dateKey.slice(0,4);
- const festival=(festivalCalendarByYear[year]&&festivalCalendarByYear[year][key])||festivalCalendar[key]||['✨ ANVIKA Daily Special!','हर दिन एक नई शुरुआत है। ANVIKA परिवार की ओर से आपको खुशियों, अच्छे स्वास्थ्य और सफलता से भरे दिन की शुभकामनाएँ।'];
+ const festival=(festivalCalendarByYear[year]&&festivalCalendarByYear[year][key])||festivalCalendar[key]||null;
   const useCustomWish=settings.newYearMode==='custom'&&settings.newYearDate===dateKey;
   const customTitle=String(settings.newYearTitle||'').trim();
   const customMessage=String(settings.newYearMessage||'').trim();
@@ -400,6 +400,13 @@ function renderNewYearWish(settings={}){
  const untilNextMidnight=Math.max(1000,indiaMidnight+86400000-Date.now());
  window.clearTimeout(window.__anvikaFestivalMidnightTimer);
  window.__anvikaFestivalMidnightTimer=window.setTimeout(()=>renderNewYearWish(settings),untilNextMidnight+250);
+ // No festival or dated custom greeting today: keep the normal website clean.
+ if(!festival && !useCustomWish){
+  section.hidden=true;
+  window.clearInterval(window.__anvikaSprinkleInterval);
+  const oldLayer=document.getElementById('newyear-confetti');if(oldLayer)oldLayer.remove();
+  return;
+ }
  section.hidden=false;
  // Daily wish remains visible for the complete India calendar day, even if admin settings are unavailable.
  const headline=useCustomWish&&customTitle?customTitle:festival[0];
