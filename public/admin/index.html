@@ -162,6 +162,41 @@ label{color:#30425c;font-size:.86rem;letter-spacing:.01em}
  .layout .section .row>.btn{flex:1 1 auto}
  #tab-enquiries .main-card>.row:first-child{display:flex;flex-direction:column}
 }
+
+/* Company Profile PDF — scoped visual refresh */
+#tab-profile{max-width:1050px;margin:0 auto}
+#tab-profile .profile-hero{position:relative;display:flex;align-items:center;gap:22px;overflow:hidden;padding:28px 30px;margin:0 0 20px;border-radius:18px;background:linear-gradient(118deg,#10213d 0%,#1c385d 68%,#28476b 100%);color:#fff;box-shadow:0 14px 32px #10213d20}
+#tab-profile .profile-hero:after{content:"";position:absolute;width:230px;height:230px;right:-55px;top:-105px;border:1px solid #d9c17b55;border-radius:50%;box-shadow:0 0 0 24px #ffffff08,0 0 0 48px #ffffff06}
+#tab-profile .profile-hero-icon{position:relative;z-index:1;display:grid;place-items:center;flex:0 0 72px;width:72px;height:72px;border:1px solid #e6ce8a88;border-radius:20px;background:linear-gradient(145deg,#e0c783,#b9944d);color:#10213d;font-size:2rem;font-weight:900;box-shadow:0 8px 20px #0002}
+#tab-profile .profile-hero-copy{position:relative;z-index:1;max-width:720px}
+#tab-profile .profile-eyebrow{font-size:.7rem;font-weight:850;letter-spacing:.16em;color:#e5cd8d}
+#tab-profile .profile-hero h2{margin:6px 0 5px;font-size:clamp(1.45rem,3vw,2rem);color:#fff}
+#tab-profile .profile-hero p{margin:0;color:#d7e0ed;line-height:1.65;max-width:660px}
+#tab-profile .profile-hero-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}
+#tab-profile .profile-hero-pills span{padding:6px 10px;border:1px solid #ffffff2c;border-radius:30px;background:#ffffff12;color:#f5e9c8;font-size:.75rem;font-weight:700}
+#tab-profile .profile-editor-card{padding:26px;border:1px solid #e0e6ef;box-shadow:0 12px 30px #10213d0b}
+#tab-profile .profile-card-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;padding-bottom:18px;margin-bottom:4px;border-bottom:1px solid #edf0f5}
+#tab-profile .profile-step{display:inline-block;margin-bottom:7px;color:#a7833d;font-size:.68rem;font-weight:900;letter-spacing:.16em}
+#tab-profile .profile-card-heading h2{margin:0;color:#142b4a;font-size:1.25rem}
+#tab-profile .profile-card-heading .help{margin:6px 0 0;line-height:1.55}
+#tab-profile .profile-card-mark{padding:9px 13px;border:1px solid #e7d9b5;border-radius:10px;background:#fbf8ef;color:#8b6b2e;font-size:.72rem;font-weight:950;letter-spacing:.13em}
+#tab-profile .profile-form{gap:0 22px}
+#tab-profile .profile-field{position:relative;padding:17px 18px 15px;margin:13px 0;border:1px solid #e5eaf1;border-radius:13px;background:linear-gradient(180deg,#fff,#fbfcfe)}
+#tab-profile .profile-field label{margin:0 0 5px;color:#1b3454;font-size:.92rem;font-weight:850}
+#tab-profile .profile-field-help{margin:0 0 11px;color:#758197;font-size:.8rem;line-height:1.5}
+#tab-profile .profile-field textarea{min-height:125px;border:1px solid #d8e0eb;border-radius:10px;background:#fff;line-height:1.65;transition:border-color .18s,box-shadow .18s}
+#tab-profile .profile-field textarea:focus{outline:none;border-color:#c5a45b;box-shadow:0 0 0 3px #c9ac6b26}
+#tab-profile .profile-field-limit{display:block;margin-top:6px;color:#929daf;font-size:.72rem;text-align:right}
+#tab-profile .profile-actions{display:flex;flex-wrap:wrap;gap:11px;padding-top:12px}
+#tab-profile .profile-actions .btn{min-height:48px;padding:12px 19px;border-radius:10px;box-shadow:0 5px 13px #10213d10}
+#tab-profile .profile-actions .btn:first-child{background:linear-gradient(110deg,#dfc783,#c9ac6b)}
+#tab-profile .profile-actions .btn.secondary{border:1px solid #dfe5ed;background:#f5f7fa}
+#tab-profile .profile-tip{display:flex;align-items:flex-start;gap:13px;padding:16px 18px;margin-top:15px;border:1px solid #e8dfc9;border-radius:13px;background:linear-gradient(110deg,#fffdf7,#fff)}
+#tab-profile .profile-tip-icon{display:grid;place-items:center;flex:0 0 30px;width:30px;height:30px;border-radius:9px;background:#f3e8c9;color:#92702e;font-weight:900}
+#tab-profile .profile-tip strong{color:#263b59;font-size:.86rem}
+#tab-profile .profile-tip p{margin:4px 0 0;color:#6f7b8d;font-size:.8rem;line-height:1.6}
+@media(max-width:650px){#tab-profile .profile-hero{align-items:flex-start;gap:14px;padding:21px 18px}#tab-profile .profile-hero-icon{flex-basis:52px;width:52px;height:52px;border-radius:14px;font-size:1.5rem}#tab-profile .profile-hero-pills{gap:6px}#tab-profile .profile-hero-pills span{font-size:.68rem}#tab-profile .profile-editor-card{padding:17px}#tab-profile .profile-card-mark{display:none}#tab-profile .profile-actions{flex-direction:column}#tab-profile .profile-actions .btn{width:100%}}
+
 </style></head><body>
 <div id="loginView" class="login-wrap"><div class="login-card"><div class="brand"><img src="../anvika-logo.jpg" alt="ANVIKA"><span>ADMIN PORTAL</span></div><h1>Welcome back</h1><p class="muted">Sign in to manage your ANVIKA website.</p><form id="loginForm"><label for="email">Admin email</label><input id="email" type="email" autocomplete="username" required><label for="password">Admin password</label><input id="password" type="password" autocomplete="current-password" required><p><button class="btn" type="submit">Secure Login</button> <button class="btn secondary" id="forgotPassword" type="button">Forgot password?</button> <a class="btn secondary" href="recover.html" style="display:inline-block;text-decoration:none">Admin recovery</a></p></form><form id="resetForm" class="hidden"><label for="newPassword">New password</label><input id="newPassword" type="password" minlength="12" autocomplete="new-password" required><label for="confirmPassword">Confirm new password</label><input id="confirmPassword" type="password" minlength="12" autocomplete="new-password" required><p><button class="btn" type="submit">Update password</button></p></form><div id="loginMessage" class="status hidden" role="status"></div></div></div>
 <div id="app" class="layout hidden"><aside class="sidebar"><div class="brand"><img src="../anvika-logo.jpg" alt="ANVIKA"><span>ADMIN</span></div><nav>
@@ -190,12 +225,15 @@ label{color:#30425c;font-size:.86rem;letter-spacing:.01em}
 <section id="tab-enquiries" class="section"><div class="main-card"><div class="row" style="justify-content:space-between;flex-wrap:wrap"><div><h2>Customer enquiries / Query management</h2><p class="help">Track every business enquiry from receipt to resolution and closure.</p></div><div class="row" style="flex-wrap:wrap"><input id="enquirySearch" type="search" placeholder="Search name, phone, email…" aria-label="Search enquiries" style="width:min(260px,100%)"><select id="enquiryFilter" aria-label="Filter enquiries by status" style="width:auto;min-width:150px"><option value="all">All queries</option><option value="new">New</option><option value="contacted">Contacted</option><option value="in_progress">In Progress</option><option value="resolved">Resolved</option><option value="closed">Closed</option></select><button class="btn secondary" id="exportExcel" type="button">Excel</button><button class="btn secondary" id="exportWord" type="button">Word</button><button class="btn secondary" id="exportSheets" type="button">Google Sheets</button><button class="btn secondary" id="exportEnquiries" type="button">CSV</button><button class="btn secondary" id="refreshEnquiries" type="button">Refresh</button></div></div><div id="enquiriesList" class="grid">Loading enquiries…</div></div></section>
 
 <section id="tab-profile" class="section">
-<div class="main-card"><h2>Company Profile PDF</h2><p class="help">Edit the public company profile and create a printable company profile PDF. Use your browser's Print dialog and choose Save as PDF.</p>
-<form id="profilePdfForm" class="form-grid">
-<div class="full"><label>Company profile introduction</label><textarea name="profileIntro" maxlength="1200" placeholder="A short introduction about ANVIKA…"></textarea></div>
-<div class="full"><label>Our approach</label><textarea name="profileApproach" maxlength="1200" placeholder="Explain your service approach…"></textarea></div>
-<div class="full"><button class="btn" type="submit">Save Company Profile</button> <button class="btn secondary" type="button" id="downloadCompanyProfile">Download Company Profile PDF</button></div>
-</form></div></section>
+<div class="profile-hero"><div class="profile-hero-icon">▤</div><div class="profile-hero-copy"><span class="profile-eyebrow">ANVIKA · BUSINESS DOCUMENTS</span><h2>Company Profile PDF</h2><p>Create a polished company introduction that presents ANVIKA's services, approach and business identity professionally.</p><div class="profile-hero-pills"><span>✦ Company overview</span><span>✓ Professional PDF</span><span>↗ Ready to share</span></div></div></div>
+<div class="main-card profile-editor-card"><div class="profile-card-heading"><div><span class="profile-step">STEP 01</span><h2>Build your company profile</h2><p class="help">Write a clear introduction and explain how ANVIKA works with its clients.</p></div><div class="profile-card-mark">ANVIKA</div></div>
+<form id="profilePdfForm" class="form-grid profile-form">
+<div class="full profile-field"><label for="profileIntroInput">Company profile introduction</label><p class="profile-field-help">Introduce your company, the services you provide and the customers you support.</p><textarea id="profileIntroInput" name="profileIntro" maxlength="1200" placeholder="A short introduction about ANVIKA…"></textarea><span class="profile-field-limit">Maximum 1,200 characters</span></div>
+<div class="full profile-field"><label for="profileApproachInput">Our approach</label><p class="profile-field-help">Describe your service standards, trained team and approach to quality and reliability.</p><textarea id="profileApproachInput" name="profileApproach" maxlength="1200" placeholder="Explain your service approach…"></textarea><span class="profile-field-limit">Maximum 1,200 characters</span></div>
+<div class="full profile-actions"><button class="btn" type="submit">✓ &nbsp; Save Company Profile</button><button class="btn secondary" type="button" id="downloadCompanyProfile">↓ &nbsp; Download Company Profile PDF</button></div>
+</form></div>
+<div class="profile-tip"><span class="profile-tip-icon">✦</span><div><strong>Make a strong first impression</strong><p>Your saved introduction and approach will appear in the public Company Profile section. For the PDF, choose <b>Save as PDF</b> in the browser's print window.</p></div></div>
+</section>
 <section id="tab-testimonials" class="section">
 <div class="main-card"><h2>Client Testimonials</h2><p class="help">Add only genuine, permission-approved client feedback. One testimonial per line: Client name | Organisation / role | Testimonial. Leave empty to hide client feedback from the public website.</p>
 <form id="testimonialsForm" class="form-grid">
