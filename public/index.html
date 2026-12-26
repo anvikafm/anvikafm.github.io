@@ -290,6 +290,27 @@ form .btn{min-height:48px}
 .managed-profile-logo-panel img{display:block;width:100%;max-width:245px;height:245px;object-fit:contain;border-radius:12px}
 @media(max-width:760px){.managed-profile-brand-panel.managed-profile-logo-panel{min-height:0;padding:12px}.managed-profile-logo-panel img{max-width:220px;height:220px}}
 
+
+/* Readability and contrast refinement: clearer text across the public website */
+:root{--muted:#475569}
+body{color:#172238}
+p{color:#475569}
+.brand small,.section-head p,.card p,.gallery-item small,.contact-line,.managed-profile-copy p,
+#service-areas .section-head p{color:#475569}
+.section-head .eyebrow,#service-areas .section-head .eyebrow{color:#765719}
+.gallery-empty{color:#475569;background:#f1f4f8}
+.pill{color:#263b58;background:#edf1f6}
+.check{color:#12345a}
+.contact-line{color:#334155}
+input::placeholder,textarea::placeholder{color:#64748b;opacity:1}
+input,textarea{color:#172238;background:#fff}
+footer{color:#e2e8f0}
+footer a{color:#f0d38d}
+@media (prefers-contrast:more){
+ body{color:#111827}
+ p,.card p,.section-head p,.gallery-item small,.contact-line{color:#334155}
+}
+
 </style>
 </head>
 <body>
