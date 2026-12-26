@@ -643,7 +643,7 @@ header .links a{
     <label for="feedbackName"><b>Your name *</b></label><input id="feedbackName" name="name" required minlength="2" maxlength="100" placeholder="Enter your name">
     <label for="feedbackOrg"><b>Organisation / Company (optional)</b></label><input id="feedbackOrg" name="organisation" maxlength="120" placeholder="Company or organisation">
     <label><b>Your rating *</b></label><div id="feedbackStars" role="radiogroup" aria-label="Choose a rating" style="display:flex;gap:9px;font-size:2rem;color:#c9a54f"><button type="button" data-rating="1" aria-label="1 star" style="border:0;background:none;color:inherit;font-size:2rem">☆</button><button type="button" data-rating="2" aria-label="2 stars" style="border:0;background:none;color:inherit;font-size:2rem">☆</button><button type="button" data-rating="3" aria-label="3 stars" style="border:0;background:none;color:inherit;font-size:2rem">☆</button><button type="button" data-rating="4" aria-label="4 stars" style="border:0;background:none;color:inherit;font-size:2rem">☆</button><button type="button" data-rating="5" aria-label="5 stars" style="border:0;background:none;color:inherit;font-size:2rem">☆</button></div><input type="hidden" id="feedbackRating" name="rating" value="">
-    <label for="feedbackText"><b>Your feedback *</b></label><textarea id="feedbackText" name="feedback" required minlength="10" maxlength="1500" placeholder="Tell us about your experience..." rows="5"></textarea>
+    <label for="feedbackText"><b>Your feedback *</b></label><textarea id="feedbackText" name="feedback" required placeholder="Tell us about your experience..." rows="5"></textarea>
     <div aria-hidden="true" style="position:absolute;left:-10000px"><label>Leave this field empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
     <button class="btn" type="submit">Submit Feedback</button><p id="feedbackStatus" role="status" aria-live="polite" style="margin:0"></p>
    </form>
@@ -1002,7 +1002,7 @@ if(enquiryForm){
   button.disabled=true;button.textContent='Submitting…';status.textContent='';
   try{const payload={name:form.elements.name.value.trim(),organisation:form.elements.organisation.value.trim(),rating,feedback:form.elements.feedback.value.trim(),status:'pending'};
    const {error}=await supabase.from('client_feedback').insert(payload);if(error)throw error;
-   form.reset();rating=0;paint();status.textContent='Thank you! Your feedback has been received and will be published only after ANVIKA admin approval.';
+   form.reset();rating=0;paint();status.textContent='';
   }catch(err){status.textContent='Feedback could not be submitted. Please try again later.';console.error(err)}
   finally{button.disabled=false;button.textContent='Submit Feedback'}
  });
