@@ -624,6 +624,24 @@ header .links a{
 </main>
 <a class="email-float" href="mailto:info.anvikafm@gmail.com?subject=Enquiry%20for%20ANVIKA%20Services" aria-label="Email ANVIKA"><span aria-hidden="true">✉</span><span class="email-label">Email Us</span></a>
 <a class="whatsapp-float" href="https://wa.me/918228015480?text=Hello%20ANVIKA%2C%20I%20would%20like%20to%20enquire%20about%20your%20services." target="_blank" rel="noopener noreferrer" aria-label="Chat with ANVIKA on WhatsApp"><span>◉</span><span class="wa-label">WhatsApp Us</span></a>
+
+<section id="client-feedback" style="background:#f7f8fb">
+ <div class="wrap">
+  <div class="section-head"><div class="eyebrow">YOUR EXPERIENCE MATTERS</div><h2>Rate ANVIKA & Share Your Feedback</h2><p>We value your experience. Share your rating and feedback with our team. Reviews appear publicly only after our approval.</p></div>
+  <div class="contact-grid" style="max-width:900px;margin:auto">
+   <div class="contact-info"><h3>Help us serve you better</h3><p>Your honest feedback helps us improve our facility management and support services.</p><div class="pill-row"><span class="pill">⭐ 1–5 Star Rating</span><span class="pill">🔒 Reviewed before publishing</span></div><p style="margin-top:20px;font-size:.9rem">Your feedback will first reach the ANVIKA admin team. It will not appear publicly unless approved.</p></div>
+   <form id="publicFeedbackForm" class="contact-info" style="display:grid;gap:12px">
+    <label for="feedbackName"><b>Your name *</b></label><input id="feedbackName" name="name" required minlength="2" maxlength="100" placeholder="Enter your name">
+    <label for="feedbackOrg"><b>Organisation / Company (optional)</b></label><input id="feedbackOrg" name="organisation" maxlength="120" placeholder="Company or organisation">
+    <label><b>Your rating *</b></label><div id="feedbackStars" role="radiogroup" aria-label="Choose a rating" style="display:flex;gap:9px;font-size:2rem;color:#c9a54f"><button type="button" data-rating="1" aria-label="1 star" style="border:0;background:none;color:inherit;font-size:2rem">☆</button><button type="button" data-rating="2" aria-label="2 stars" style="border:0;background:none;color:inherit;font-size:2rem">☆</button><button type="button" data-rating="3" aria-label="3 stars" style="border:0;background:none;color:inherit;font-size:2rem">☆</button><button type="button" data-rating="4" aria-label="4 stars" style="border:0;background:none;color:inherit;font-size:2rem">☆</button><button type="button" data-rating="5" aria-label="5 stars" style="border:0;background:none;color:inherit;font-size:2rem">☆</button></div><input type="hidden" id="feedbackRating" name="rating" value="">
+    <label for="feedbackText"><b>Your feedback *</b></label><textarea id="feedbackText" name="feedback" required minlength="10" maxlength="1500" placeholder="Tell us about your experience..." rows="5"></textarea>
+    <div aria-hidden="true" style="position:absolute;left:-10000px"><label>Leave this field empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
+    <button class="btn" type="submit">Submit Feedback</button><p id="feedbackStatus" role="status" aria-live="polite" style="margin:0"></p>
+   </form>
+  </div>
+  <div id="approvedFeedback" style="max-width:1000px;margin:48px auto 0" hidden><div class="section-head"><h2>What Our Clients Say</h2><p>Feedback approved by the ANVIKA team.</p></div><div id="approvedFeedbackGrid" class="cards"></div></div>
+ </div>
+</section>
 <footer><div class="wrap foot"><div><strong id="site-footer-name">ANVIKA</strong> · Integrated Facility Management</div><div id="site-footer-address">Chas, Bokaro Steel City, Jharkhand – 827013</div><div><a href="privacy.html">Privacy Policy</a> · © <span id="year">2026</span> ANVIKA. All rights reserved.</div></div></footer>
 
 <script type="module">
@@ -958,5 +976,29 @@ if(enquiryForm){
   });
  }catch(e){console.error('ANVIKA content load failed',e)}
 })();
+
+/* ANVIKA public feedback: submissions remain pending until admin approval */
+(function(){
+ const form=document.getElementById('publicFeedbackForm');if(!form||!window.supabase)return;
+ let rating=0;const stars=[...document.querySelectorAll('#feedbackStars [data-rating]')];
+ function paint(){stars.forEach((b,i)=>{b.textContent=i<rating?'★':'☆';b.setAttribute('aria-checked',String(i+1===rating));b.tabIndex=i+1===rating?0:-1})}
+ stars.forEach(b=>b.addEventListener('click',()=>{rating=Number(b.dataset.rating);document.getElementById('feedbackRating').value=rating;paint()}));
+ async function showApproved(){
+  const root=document.getElementById('approvedFeedbackGrid'),wrap=document.getElementById('approvedFeedback');if(!root||!wrap)return;
+  try{const {data,error}=await window.supabase.from('client_feedback').select('name,organisation,rating,feedback,created_at').eq('status','approved').order('created_at',{ascending:false}).limit(30);if(error)throw error;
+   root.innerHTML='';(data||[]).forEach(item=>{const card=document.createElement('article');card.className='card';const stars=document.createElement('div');stars.textContent='★'.repeat(item.rating)+'☆'.repeat(5-item.rating);stars.style.cssText='color:#c49a3a;font-size:1.2rem;letter-spacing:2px';const quote=document.createElement('p');quote.textContent='“'+item.feedback+'”';quote.style.margin='12px 0';const name=document.createElement('strong');name.textContent=item.name;name.style.color='var(--navy)';const org=document.createElement('small');org.textContent=item.organisation||'';org.style.display='block';org.style.color='var(--muted)';card.append(stars,quote,name,org);root.append(card)});wrap.hidden=!(data||[]).length;
+  }catch(e){console.warn('Approved feedback could not load',e)}
+ }
+ form.addEventListener('submit',async e=>{e.preventDefault();const status=document.getElementById('feedbackStatus'),button=form.querySelector('button[type=submit]');if(form.elements.website.value)return;if(!rating){status.textContent='Please select a star rating.';return}
+  button.disabled=true;button.textContent='Submitting…';status.textContent='';
+  try{const payload={name:form.elements.name.value.trim(),organisation:form.elements.organisation.value.trim(),rating,feedback:form.elements.feedback.value.trim(),status:'pending'};
+   const {error}=await window.supabase.from('client_feedback').insert(payload);if(error)throw error;
+   form.reset();rating=0;paint();status.textContent='Thank you! Your feedback has been received and will be published only after ANVIKA admin approval.';
+  }catch(err){status.textContent='Feedback could not be submitted. Please try again later.';console.error(err)}
+  finally{button.disabled=false;button.textContent='Submit Feedback'}
+ });
+ showApproved();
+})();
+
 </script>
 </body></html>
