@@ -311,6 +311,27 @@ footer a{color:#f0d38d}
  p,.card p,.section-head p,.gallery-item small,.contact-line{color:#334155}
 }
 
+
+/* Light-surface contrast and section background refinement */
+body{background:#f3f6fa;color:#14243d}
+main{background:#f3f6fa}
+section:not(.hero):not(.services):not(.cta){background:#f7f9fc}
+section:nth-of-type(even):not(.hero):not(.services):not(.cta){background:#edf2f8}
+.services{background:linear-gradient(180deg,#edf2f8 0%,#e8eef6 100%)}
+.card,.gallery-item,.contact-info,.thanks,.managed-profile-card{
+ background:#fff;
+ border-color:#d5deea;
+ box-shadow:0 10px 26px rgba(20,36,61,.075)
+}
+.section-head h2,.card h3,.contact-info h3,.contact-line b,
+.gallery-item strong{color:#10213b}
+.section-head p,.card p,.gallery-item small,.contact-line,
+.managed-profile-copy p{color:#34445c}
+.pill{background:#e5ebf3;color:#263b58;border:1px solid #d4deea}
+.gallery-empty{background:#e9eff6;color:#34445c;border:1px solid #d5deea}
+input,textarea{background:#fff;color:#14243d;border-color:#b9c6d6}
+input::placeholder,textarea::placeholder{color:#52647c}
+
 </style>
 </head>
 <body>
