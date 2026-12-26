@@ -245,6 +245,27 @@ form .btn{min-height:48px}
   #service-areas .wrap > p:last-child{border-radius:14px;text-align:center;line-height:1.65}
 }
 
+
+/* Public company profile layout: full-width, balanced and readable */
+.managed-profile-section{padding:76px 0;background:linear-gradient(180deg,#fff 0%,#fbfaf7 100%)}
+.managed-profile-section .section-head{max-width:760px;margin:0 auto 38px;text-align:center}
+.managed-profile-section .section-head h2{margin:8px 0 12px;color:var(--navy);font-size:clamp(2rem,4vw,2.8rem)}
+.managed-profile-section .section-head p{margin:0;color:var(--muted);font-size:1rem;line-height:1.7}
+.managed-profile-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:stretch;width:100%}
+.managed-profile-card{position:relative;display:flex;flex-direction:column;min-width:0;padding:32px 30px;border:1px solid #e8e3d7;border-radius:20px;background:#fff;box-shadow:0 12px 32px #152b460c;overflow:hidden}
+.managed-profile-card:before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:linear-gradient(180deg,#d9bd78,#a9843f)}
+.managed-approach-card:before{background:linear-gradient(180deg,#294d76,#152c49)}
+.managed-profile-card-icon{display:grid;place-items:center;width:48px;height:48px;margin-bottom:18px;border-radius:14px;background:#f5efdf;color:#92713a;font-size:1.35rem;font-weight:900}
+.managed-approach-card .managed-profile-card-icon{background:#eaf0f7;color:#1e4168}
+.managed-profile-kicker{margin-bottom:7px;color:#a07c3e;font-size:.7rem;font-weight:900;letter-spacing:.15em}
+.managed-profile-card h3{margin:0 0 15px;color:var(--navy);font-size:1.35rem;line-height:1.35}
+.managed-profile-copy{margin:0;color:#59677a;font-size:1rem;line-height:1.9;white-space:pre-line;overflow-wrap:anywhere}
+.managed-profile-accent{margin-top:auto;padding-top:22px;color:#8d6d34;font-size:.9rem;font-weight:850;line-height:1.5}
+.managed-approach-card .managed-profile-accent{color:#244668}
+.managed-testimonials-panel{margin-top:58px}
+.managed-testimonials-panel .section-head{margin-bottom:24px}
+@media(max-width:760px){.managed-profile-section{padding:54px 0}.managed-profile-grid{grid-template-columns:1fr;gap:16px}.managed-profile-card{padding:25px 22px}.managed-profile-copy{font-size:.95rem;line-height:1.8}}
+
 </style>
 </head>
 <body>
@@ -291,7 +312,7 @@ form .btn{min-height:48px}
   <div class="about-panel"><div class="eyebrow">Our commitment</div><h3>Clean spaces. Coordinated teams. Reliable support.</h3><p>We work with clients to understand their facility requirements and deliver services according to agreed standards, schedules and responsibilities.</p></div>
 </div></section>
 <section id="leadership" hidden><div class="wrap"><div class="section-head"><div class="eyebrow">The people behind ANVIKA</div><h2>Leadership That Takes Responsibility</h2><p>Three perspectives. One shared commitment to cleaner, safer and better-managed spaces.</p></div><div id="owner-profiles" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px;margin-bottom:34px"></div><div class="cards" style="margin-top:20px"><article class="card"><div class="icon">✦</div><h3>Our Vision</h3><p id="owner-vision" style="line-height:1.8"></p></article><article class="card"><div class="icon">◎</div><h3>Our Mission</h3><p id="owner-mission" style="line-height:1.8"></p></article><article class="card"><div class="icon">✓</div><h3>Our Promise</h3><p id="owner-promise" style="line-height:1.8"></p></article></div></div></section>
-<section id="managed-company-profile" hidden style="background:#fff"><div class="wrap"><div class="section-head"><span class="eyebrow">ANVIKA</span><h2>Company Profile</h2></div><div class="about-grid"><div><h3 id="managed-profile-intro" style="color:var(--navy)"></h3><p id="managed-profile-approach" style="color:var(--muted);line-height:1.8"></p></div><div id="managed-testimonials" hidden><h3 style="color:var(--navy)">Client Feedback</h3><div id="managed-testimonial-list" class="cards"></div></div></div></div></section>
+<section id="managed-company-profile" class="managed-profile-section" hidden><div class="wrap"><div class="section-head"><span class="eyebrow">GET TO KNOW US</span><h2>Company Profile</h2><p>Discover who we are and how we support better-managed facilities.</p></div><div class="managed-profile-grid"><article class="managed-profile-card"><div class="managed-profile-card-icon">✦</div><span class="managed-profile-kicker">WHO WE ARE</span><h3>Welcome to ANVIKA</h3><p id="managed-profile-intro" class="managed-profile-copy"></p><div class="managed-profile-accent">ANVIKA – Your Facility, Our Responsibility.</div></article><article class="managed-profile-card managed-approach-card"><div class="managed-profile-card-icon">◎</div><span class="managed-profile-kicker">HOW WE WORK</span><h3>A Professional Approach. A Reliable Partnership.</h3><p id="managed-profile-approach" class="managed-profile-copy"></p><div class="managed-profile-accent">Professional People. Better Managed Facilities.</div></article></div><div id="managed-testimonials" class="managed-testimonials-panel" hidden><div class="section-head"><span class="eyebrow">CLIENT EXPERIENCES</span><h2>Client Feedback</h2></div><div id="managed-testimonial-list" class="cards"></div></div></div></section>
 <section id="managed-careers" hidden style="background:var(--paper)"><div class="wrap"><div class="section-head"><span class="eyebrow">JOIN OUR TEAM</span><h2>Careers at ANVIKA</h2><p>Explore current opportunities with our team.</p></div><div id="managed-career-list" class="cards"></div><p id="managed-career-contact" style="text-align:center;margin-top:22px"></p></div></section>
 <section id="gallery"><div class="wrap"><div class="section-head"><div class="eyebrow">Our work</div><h2>ANVIKA Photo Gallery</h2><p>Explore our facility management, housekeeping and support services.</p></div><div id="public-gallery" class="gallery-grid"><p class="gallery-empty">Loading gallery photos…</p></div></div></section>
 <section class="cta"><div class="wrap cta-box"><div><h2 id="site-cta-title">Looking for dependable facility support?</h2><p id="site-cta-text">Tell us about your facility and the services you need.</p></div><a class="btn" href="#contact">Contact ANVIKA</a></div></section>
