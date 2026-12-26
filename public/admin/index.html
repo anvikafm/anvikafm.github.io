@@ -266,7 +266,7 @@ label{color:#30425c;font-size:.86rem;letter-spacing:.01em}
 </form></div>
 <div class="main-card career-admin" style="margin-top:20px"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><div><h2>Applications Received</h2><p class="help">Review candidate details, update status and export applications to CSV / Excel.</p></div><div><button class="btn secondary" id="refreshCareerApps" type="button">↻ Refresh</button> <button class="btn" id="exportCareerApps" type="button">↓ Export CSV</button></div></div>
 <div id="careerAppStats" class="help" style="margin:12px 0">Applications will appear here.</div>
-<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;min-width:850px"><thead><tr><th style="text-align:left;padding:10px">Candidate</th><th style="text-align:left;padding:10px">Job</th><th style="text-align:left;padding:10px">Contact</th><th style="text-align:left;padding:10px">Experience / Qualification</th><th style="text-align:left;padding:10px">Resume</th><th style="text-align:left;padding:10px">Status</th><th style="text-align:left;padding:10px">Received</th></tr></thead><tbody id="careerAppsBody"><tr><td colspan="7" style="padding:16px">Click Refresh to load applications.</td></tr></tbody></table></div>
+<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;min-width:850px"><thead><tr><th style="text-align:left;padding:10px">Candidate</th><th style="text-align:left;padding:10px">Job</th><th style="text-align:left;padding:10px">Contact</th><th style="text-align:left;padding:10px">Experience / Qualification</th><th style="text-align:left;padding:10px">Resume</th><th style="text-align:left;padding:10px">Status</th><th style="text-align:left;padding:10px">Received</th><th style="text-align:left;padding:10px">Action</th></tr></thead><tbody id="careerAppsBody"><tr><td colspan="8" style="padding:16px">Click Refresh to load applications.</td></tr></tbody></table></div>
 </div></section>
 <section id="tab-logo" class="section">
 <div class="main-card"><h2>Website Logo Manager</h2><p class="help">Yahan se aap jab chahein ANVIKA ka logo badal sakte hain. Naya logo save hote hi public website ke header aur Company Profile panel mein update ho jayega. Baaki website content nahi badlega.</p>
@@ -484,19 +484,23 @@ $('testimonialsForm').onsubmit=async e=>{e.preventDefault();try{await saveSettin
 let careerApplicationsCache=[];
 function csvCell(v){return '"'+String(v??'').replace(/"/g,'""')+'"'}
 async function loadCareerApplications(){
- const body=$('careerAppsBody'),stats=$('careerAppStats');body.innerHTML='<tr><td colspan="7" style="padding:16px">Loading applications…</td></tr>';
+ const body=$('careerAppsBody'),stats=$('careerAppStats');body.innerHTML='<tr><td colspan="8" style="padding:16px">Loading applications…</td></tr>';
  const {data,error}=await supabase.from('career_applications').select('*').order('created_at',{ascending:false});
- if(error){body.innerHTML='<tr><td colspan="7" style="padding:16px">Could not load applications: '+error.message+'</td></tr>';stats.textContent='Please check admin access and database policies.';return}
+ if(error){body.innerHTML='<tr><td colspan="8" style="padding:16px">Could not load applications: '+error.message+'</td></tr>';stats.textContent='Please check admin access and database policies.';return}
  careerApplicationsCache=data||[];stats.textContent=careerApplicationsCache.length+' application(s) received · '+careerApplicationsCache.filter(x=>x.status==='New').length+' new · '+careerApplicationsCache.filter(x=>x.status==='Shortlisted').length+' shortlisted';
  body.innerHTML='';
- if(!careerApplicationsCache.length){body.innerHTML='<tr><td colspan="7" style="padding:18px">No applications received yet.</td></tr>';return}
+ if(!careerApplicationsCache.length){body.innerHTML='<tr><td colspan="8" style="padding:18px">No applications received yet.</td></tr>';return}
  careerApplicationsCache.forEach(app=>{
  const tr=document.createElement('tr');tr.style.borderTop='1px solid #e3e8f0';
  const cells=[app.applicant_name,app.job_title,app.phone+' / '+app.email,(app.experience||'—')+' / '+(app.qualification||'—')];
  cells.forEach(v=>{const td=document.createElement('td');td.style.cssText='padding:11px;vertical-align:top';td.textContent=v||'—';tr.append(td)});
  const resume=document.createElement('td');resume.style.padding='11px';if(app.resume_link){const a=document.createElement('a');a.href='#';a.textContent='Generate secure CV link ↗';a.onclick=async ev=>{ev.preventDefault();const {data,error}=await supabase.storage.from('career-resumes').createSignedUrl(app.resume_link,300);if(error){notify(error.message,'error');return}window.open(data.signedUrl,'_blank','noopener')} ;resume.append(a)}else resume.textContent='—';tr.append(resume);
  const status=document.createElement('td');status.style.padding='11px';const sel=document.createElement('select');['New','Shortlisted','Contacted','Rejected','Hired'].forEach(v=>{const o=document.createElement('option');o.value=v;o.textContent=v;sel.append(o)});sel.value=app.status||'New';sel.onchange=async()=>{sel.disabled=true;const {error}=await supabase.from('career_applications').update({status:sel.value}).eq('id',app.id);sel.disabled=false;if(error){notify(error.message,'error');sel.value=app.status||'New'}else{app.status=sel.value;notify('Application status updated.');loadCareerApplications()}};status.append(sel);tr.append(status);
- const date=document.createElement('td');date.style.padding='11px';date.textContent=app.created_at?new Date(app.created_at).toLocaleDateString('en-IN'):'—';tr.append(date);body.append(tr);
+ const date=document.createElement('td');date.style.padding='11px';date.textContent=app.created_at?new Date(app.created_at).toLocaleDateString('en-IN'):'—';tr.append(date);
+ const action=document.createElement('td');action.style.cssText='padding:11px;vertical-align:top';
+ const del=document.createElement('button');del.type='button';del.className='btn secondary';del.textContent='Delete';del.style.cssText='padding:7px 11px;color:#b42318;border-color:#efc2bd';
+ del.onclick=async()=>{if(!confirm('Delete application of '+(app.applicant_name||'this candidate')+'? This cannot be undone.'))return;del.disabled=true;del.textContent='Deleting…';const {error:deleteError}=await supabase.from('career_applications').delete().eq('id',app.id);if(deleteError){del.disabled=false;del.textContent='Delete';notify('Delete failed: '+deleteError.message,'error');return}if(app.resume_link){const {error:storageError}=await supabase.storage.from('career-resumes').remove([app.resume_link]);if(storageError)notify('Application deleted, but resume file cleanup failed: '+storageError.message,'error');else notify('Application and resume deleted.')}else notify('Application deleted.');await loadCareerApplications()};
+ action.append(del);tr.append(action);body.append(tr);
  });
 }
 $('refreshCareerApps').onclick=loadCareerApplications;
