@@ -568,7 +568,7 @@ if(enquiryForm){
     profileSection.hidden=false;
     const renderProfileCopy=(root,raw,kind)=>{
      root.replaceChildren();
-     const lines=String(raw||'').split(/\\r?\\n/).map(line=>line.trim()).filter(Boolean);
+     const lines=String(raw||'').split(/\r?\n/).map(line=>line.trim()).filter(Boolean);
      const listItems=[];
      const flushList=()=>{
       if(!listItems.length)return;
@@ -579,7 +579,7 @@ if(enquiryForm){
      lines.forEach((line,index)=>{
       if(index===0&&((kind==='intro'&&/^welcome to anvika/i.test(line))||(kind==='approach'&&/^a professional approach/i.test(line))))return;
       if(kind==='approach'&&/^our approach is built around five key principles:?$/i.test(line)){flushList();const p=document.createElement('p');p.className='managed-profile-lead';p.textContent='Our approach is guided by five key principles:';root.append(p);return;}
-      if(kind==='approach'&&/^[-•]/.test(line)){listItems.push(line.replace(/^[-•]\\s*/,''));return;}
+      if(kind==='approach'&&/^[-•]/.test(line)){listItems.push(line.replace(/^[-•]\s*/,''));return;}
       flushList();
       const p=document.createElement('p');p.textContent=line;root.append(p);
      });
