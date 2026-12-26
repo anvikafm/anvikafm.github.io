@@ -1002,7 +1002,7 @@ if(enquiryForm){
   button.disabled=true;button.textContent='Submitting…';status.textContent='';
   try{const payload={name:form.elements.name.value.trim(),organisation:form.elements.organisation.value.trim(),rating,feedback:form.elements.feedback.value.trim(),status:'pending'};
    const {error}=await supabase.from('client_feedback').insert(payload);if(error)throw error;
-   form.reset();rating=0;paint();status.textContent='';
+   form.reset();rating=0;paint();status.textContent='Thank you for sharing your feedback!';status.style.color='#176b45';
   }catch(err){status.textContent='Feedback could not be submitted. Please try again later.';console.error(err)}
   finally{button.disabled=false;button.textContent='Submit Feedback'}
  });
