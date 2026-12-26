@@ -391,6 +391,42 @@ input::placeholder,textarea::placeholder{color:#52647c}
   color:#fff!important;
 }
 
+
+/* Premium high-contrast treatment for the five Company Profile principles only */
+#managed-company-profile .managed-profile-points li{
+  position:relative!important;
+  display:flex!important;
+  flex-direction:column!important;
+  justify-content:flex-start!important;
+  min-height:190px!important;
+  padding:20px 17px 18px!important;
+  border:1px solid #294b70!important;
+  border-top:4px solid #d6b66f!important;
+  border-radius:16px!important;
+  background:linear-gradient(155deg,#173858 0%,#102945 58%,#0c2038 100%)!important;
+  color:#ffffff!important;
+  font-size:.88rem!important;
+  font-weight:600!important;
+  line-height:1.75!important;
+  box-shadow:0 12px 26px rgba(10,31,55,.18)!important;
+}
+#managed-company-profile .managed-profile-points li:before{
+  display:grid!important;
+  place-items:center!important;
+  width:31px!important;
+  height:31px!important;
+  margin:0 0 15px!important;
+  border:1px solid #f1d99b!important;
+  border-radius:10px!important;
+  background:linear-gradient(145deg,#f3dda0,#d2ad5d)!important;
+  color:#102945!important;
+  font-size:.95rem!important;
+  box-shadow:0 4px 10px rgba(0,0,0,.16)!important;
+}
+@media(max-width:800px){
+  #managed-company-profile .managed-profile-points li{min-height:0!important;padding:18px!important}
+}
+
 </style>
 </head>
 <body>
