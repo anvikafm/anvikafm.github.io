@@ -246,25 +246,30 @@ form .btn{min-height:48px}
 }
 
 
-/* Public company profile layout: full-width, balanced and readable */
-.managed-profile-section{padding:76px 0;background:linear-gradient(180deg,#fff 0%,#fbfaf7 100%)}
-.managed-profile-section .section-head{max-width:760px;margin:0 auto 38px;text-align:center}
-.managed-profile-section .section-head h2{margin:8px 0 12px;color:var(--navy);font-size:clamp(2rem,4vw,2.8rem)}
-.managed-profile-section .section-head p{margin:0;color:var(--muted);font-size:1rem;line-height:1.7}
-.managed-profile-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:stretch;width:100%}
-.managed-profile-card{position:relative;display:flex;flex-direction:column;min-width:0;padding:32px 30px;border:1px solid #e8e3d7;border-radius:20px;background:#fff;box-shadow:0 12px 32px #152b460c;overflow:hidden}
-.managed-profile-card:before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:linear-gradient(180deg,#d9bd78,#a9843f)}
-.managed-approach-card:before{background:linear-gradient(180deg,#294d76,#152c49)}
-.managed-profile-card-icon{display:grid;place-items:center;width:48px;height:48px;margin-bottom:18px;border-radius:14px;background:#f5efdf;color:#92713a;font-size:1.35rem;font-weight:900}
-.managed-approach-card .managed-profile-card-icon{background:#eaf0f7;color:#1e4168}
-.managed-profile-kicker{margin-bottom:7px;color:#a07c3e;font-size:.7rem;font-weight:900;letter-spacing:.15em}
-.managed-profile-card h3{margin:0 0 15px;color:var(--navy);font-size:1.35rem;line-height:1.35}
-.managed-profile-copy{margin:0;color:#59677a;font-size:1rem;line-height:1.9;white-space:pre-line;overflow-wrap:anywhere}
-.managed-profile-accent{margin-top:auto;padding-top:22px;color:#8d6d34;font-size:.9rem;font-weight:850;line-height:1.5}
-.managed-approach-card .managed-profile-accent{color:#244668}
-.managed-testimonials-panel{margin-top:58px}
-.managed-testimonials-panel .section-head{margin-bottom:24px}
-@media(max-width:760px){.managed-profile-section{padding:54px 0}.managed-profile-grid{grid-template-columns:1fr;gap:16px}.managed-profile-card{padding:25px 22px}.managed-profile-copy{font-size:.95rem;line-height:1.8}}
+
+/* Refined editorial presentation for ANVIKA company profile */
+.managed-profile-section{padding:82px 0;background:radial-gradient(ellipse at 50% 0%,#f6f1e5 0%,#fff 48%,#f7f9fc 100%)}
+.managed-profile-section .section-head{max-width:780px;margin:0 auto 42px;text-align:center}
+.managed-profile-section .section-head .eyebrow{display:inline-block;padding:7px 13px;border:1px solid #e9dfc7;border-radius:30px;background:#fff;color:#9a7839}
+.managed-profile-section .section-head h2{margin:13px 0 10px;font-size:clamp(2.1rem,4vw,3rem);letter-spacing:-.035em}
+.managed-profile-section .section-head p{max-width:620px;margin:0 auto;color:#758197;font-size:1rem;line-height:1.75}
+.managed-profile-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;align-items:start;width:100%;max-width:1160px;margin:0 auto}
+.managed-profile-card{position:relative;display:flex;flex-direction:column;min-width:0;padding:34px 34px 29px;border:1px solid #e8e6df;border-radius:22px;background:rgba(255,255,255,.96);box-shadow:0 18px 48px #1b2e480d;overflow:hidden;transition:transform .22s ease,box-shadow .22s ease}
+.managed-profile-card:hover{transform:translateY(-4px);box-shadow:0 24px 55px #1b2e4815}
+.managed-profile-card:before{content:"";position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,#d9bd78,#a9843f)}
+.managed-approach-card:before{background:linear-gradient(90deg,#294d76,#152c49)}
+.managed-profile-card-icon{width:52px;height:52px;margin-bottom:21px;border-radius:16px;box-shadow:0 7px 18px #b8974a1c}
+.managed-profile-kicker{margin-bottom:8px;font-size:.68rem;letter-spacing:.18em}
+.managed-profile-card h3{margin:0 0 18px;font-size:1.48rem;line-height:1.3;letter-spacing:-.02em}
+.managed-profile-copy{display:flex;flex-direction:column;gap:15px;margin:0;color:#5c6879;font-size:.96rem;line-height:1.85;overflow-wrap:anywhere}
+.managed-profile-copy p{margin:0;color:inherit;font-size:inherit;line-height:inherit}
+.managed-profile-copy .managed-profile-lead{color:#263d5a;font-weight:750}
+.managed-profile-points{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.managed-profile-points li{position:relative;padding:10px 12px 10px 38px;border:1px solid #edf0f4;border-radius:11px;background:#fafbfd;color:#536176;font-size:.9rem;line-height:1.6}
+.managed-profile-points li:before{content:"✓";position:absolute;left:12px;top:10px;display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#eaf1f8;color:#24496e;font-size:.7rem;font-weight:900}
+.managed-profile-accent{margin-top:23px;padding:13px 14px;border:1px solid #eee5d1;border-radius:11px;background:linear-gradient(100deg,#fcf8ed,#fff);color:#8d6d34;font-size:.84rem;font-weight:850;line-height:1.5}
+.managed-approach-card .managed-profile-accent{border-color:#e2eaf2;background:linear-gradient(100deg,#f1f5f9,#fff);color:#244668}
+@media(max-width:760px){.managed-profile-section{padding:58px 0}.managed-profile-grid{grid-template-columns:1fr;gap:18px}.managed-profile-card{padding:27px 23px;border-radius:18px}.managed-profile-card h3{font-size:1.3rem}.managed-profile-copy{font-size:.93rem;line-height:1.8}.managed-profile-points li{font-size:.88rem}}
 
 </style>
 </head>
@@ -312,7 +317,7 @@ form .btn{min-height:48px}
   <div class="about-panel"><div class="eyebrow">Our commitment</div><h3>Clean spaces. Coordinated teams. Reliable support.</h3><p>We work with clients to understand their facility requirements and deliver services according to agreed standards, schedules and responsibilities.</p></div>
 </div></section>
 <section id="leadership" hidden><div class="wrap"><div class="section-head"><div class="eyebrow">The people behind ANVIKA</div><h2>Leadership That Takes Responsibility</h2><p>Three perspectives. One shared commitment to cleaner, safer and better-managed spaces.</p></div><div id="owner-profiles" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px;margin-bottom:34px"></div><div class="cards" style="margin-top:20px"><article class="card"><div class="icon">✦</div><h3>Our Vision</h3><p id="owner-vision" style="line-height:1.8"></p></article><article class="card"><div class="icon">◎</div><h3>Our Mission</h3><p id="owner-mission" style="line-height:1.8"></p></article><article class="card"><div class="icon">✓</div><h3>Our Promise</h3><p id="owner-promise" style="line-height:1.8"></p></article></div></div></section>
-<section id="managed-company-profile" class="managed-profile-section" hidden><div class="wrap"><div class="section-head"><span class="eyebrow">GET TO KNOW US</span><h2>Company Profile</h2><p>Discover who we are and how we support better-managed facilities.</p></div><div class="managed-profile-grid"><article class="managed-profile-card"><div class="managed-profile-card-icon">✦</div><span class="managed-profile-kicker">WHO WE ARE</span><h3>Welcome to ANVIKA</h3><p id="managed-profile-intro" class="managed-profile-copy"></p><div class="managed-profile-accent">ANVIKA – Your Facility, Our Responsibility.</div></article><article class="managed-profile-card managed-approach-card"><div class="managed-profile-card-icon">◎</div><span class="managed-profile-kicker">HOW WE WORK</span><h3>A Professional Approach. A Reliable Partnership.</h3><p id="managed-profile-approach" class="managed-profile-copy"></p><div class="managed-profile-accent">Professional People. Better Managed Facilities.</div></article></div><div id="managed-testimonials" class="managed-testimonials-panel" hidden><div class="section-head"><span class="eyebrow">CLIENT EXPERIENCES</span><h2>Client Feedback</h2></div><div id="managed-testimonial-list" class="cards"></div></div></div></section>
+<section id="managed-company-profile" class="managed-profile-section" hidden><div class="wrap"><div class="section-head"><span class="eyebrow">GET TO KNOW US</span><h2>Company Profile</h2><p>Discover who we are and how we support better-managed facilities.</p></div><div class="managed-profile-grid"><article class="managed-profile-card"><div class="managed-profile-card-icon">✦</div><span class="managed-profile-kicker">WHO WE ARE</span><h3>Welcome to ANVIKA</h3><div id="managed-profile-intro" class="managed-profile-copy"></div><div class="managed-profile-accent">ANVIKA – Your Facility, Our Responsibility.</div></article><article class="managed-profile-card managed-approach-card"><div class="managed-profile-card-icon">◎</div><span class="managed-profile-kicker">HOW WE WORK</span><h3>A Professional Approach. A Reliable Partnership.</h3><div id="managed-profile-approach" class="managed-profile-copy"></div><div class="managed-profile-accent">Professional People. Better Managed Facilities.</div></article></div><div id="managed-testimonials" class="managed-testimonials-panel" hidden><div class="section-head"><span class="eyebrow">CLIENT EXPERIENCES</span><h2>Client Feedback</h2></div><div id="managed-testimonial-list" class="cards"></div></div></div></section>
 <section id="managed-careers" hidden style="background:var(--paper)"><div class="wrap"><div class="section-head"><span class="eyebrow">JOIN OUR TEAM</span><h2>Careers at ANVIKA</h2><p>Explore current opportunities with our team.</p></div><div id="managed-career-list" class="cards"></div><p id="managed-career-contact" style="text-align:center;margin-top:22px"></p></div></section>
 <section id="gallery"><div class="wrap"><div class="section-head"><div class="eyebrow">Our work</div><h2>ANVIKA Photo Gallery</h2><p>Explore our facility management, housekeeping and support services.</p></div><div id="public-gallery" class="gallery-grid"><p class="gallery-empty">Loading gallery photos…</p></div></div></section>
 <section class="cta"><div class="wrap cta-box"><div><h2 id="site-cta-title">Looking for dependable facility support?</h2><p id="site-cta-text">Tell us about your facility and the services you need.</p></div><a class="btn" href="#contact">Contact ANVIKA</a></div></section>
@@ -561,8 +566,27 @@ if(enquiryForm){
    const profileIntro=String(s.profileIntro||'').trim(),profileApproach=String(s.profileApproach||'').trim();
    if(profileSection&&(profileIntro||profileApproach)){
     profileSection.hidden=false;
-    document.getElementById('managed-profile-intro').textContent=profileIntro;
-    document.getElementById('managed-profile-approach').textContent=profileApproach;
+    const renderProfileCopy=(root,raw,kind)=>{
+     root.replaceChildren();
+     const lines=String(raw||'').split(/\\r?\\n/).map(line=>line.trim()).filter(Boolean);
+     const listItems=[];
+     const flushList=()=>{
+      if(!listItems.length)return;
+      const ul=document.createElement('ul');ul.className='managed-profile-points';
+      listItems.splice(0).forEach(text=>{const li=document.createElement('li');li.textContent=text;ul.append(li)});
+      root.append(ul);
+     };
+     lines.forEach((line,index)=>{
+      if(index===0&&((kind==='intro'&&/^welcome to anvika/i.test(line))||(kind==='approach'&&/^a professional approach/i.test(line))))return;
+      if(kind==='approach'&&/^our approach is built around five key principles:?$/i.test(line)){flushList();const p=document.createElement('p');p.className='managed-profile-lead';p.textContent='Our approach is guided by five key principles:';root.append(p);return;}
+      if(kind==='approach'&&/^[-•]/.test(line)){listItems.push(line.replace(/^[-•]\\s*/,''));return;}
+      flushList();
+      const p=document.createElement('p');p.textContent=line;root.append(p);
+     });
+     flushList();
+    };
+    renderProfileCopy(document.getElementById('managed-profile-intro'),profileIntro,'intro');
+    renderProfileCopy(document.getElementById('managed-profile-approach'),profileApproach,'approach');
    }
    const testimonialRoot=document.getElementById('managed-testimonial-list');
    const testimonialWrap=document.getElementById('managed-testimonials');
