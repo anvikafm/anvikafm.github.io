@@ -344,9 +344,10 @@ label{color:#30425c;font-size:.86rem;letter-spacing:.01em}
 <div class="uploadbox"><label for="brandLogoFile">Choose new logo (PNG, JPG, WEBP · max 5 MB)</label><input id="brandLogoFile" type="file" accept="image/png,image/jpeg,image/webp"><div class="owner-upload-preview"><img id="brandLogoPreview" alt="Logo preview" class="hidden" style="object-fit:contain;border-radius:12px"><p class="help" id="brandLogoHint">Current logo preview will appear here. Choose a new image to preview it before saving.</p></div><div id="brandLogoStatus" class="status hidden" role="status"></div><button class="btn" id="saveBrandLogo" type="button" disabled>Save & Publish Logo</button><button class="btn secondary" id="reloadBrandLogo" type="button">Refresh current logo</button></div>
 </div></section>
 </main></div>
-<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js" integrity="sha384-9n6u5jIt0x8b0e0e3Z0x3Y0Jf0eK7L8KQY5r2x5xQ6Y5s6Q5b5j5z5g5g5g5g5g5" crossorigin="anonymous"></script>
-<script type="module">
-import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const { createClient } = window.supabase;
 const supabase=createClient('https://yffworylbqxlmweujmjs.supabase.co','sb_publishable_zFV0IkeO4f1Nj6Jvj3z1yA_v7ct06BX');
 async function sendAdminSecurityAlert(event,email=''){
  try{
