@@ -406,7 +406,7 @@ function watchAdminTampering(){
  adminTamperObserver.observe(document.body,{childList:true,subtree:true});
 }
 
-const titles={overview:'Dashboard',content:'Website Content',services:'Services Manager',leadership:'Owner & Vision',gallery:'Photo Gallery',contact:'Contact & SEO',enquiries:'Customer Enquiries',profile:'Company Profile PDF',testimonials:'Client Testimonials',faq:'FAQ Manager',careers:'Careers / Apply for Job',logo:'Logo Manager'};
+const titles={overview:'Dashboard',content:'Website Content',services:'Services Manager',leadership:'Owner & Vision',gallery:'Photo Gallery',contact:'Contact & SEO',enquiries:'Customer Enquiries',profile:'Company Profile PDF',testimonials:'Client Testimonials',faq:'FAQ Manager',careers:'Careers / Apply for Job',logo:'Logo Manager',export:'Website Export Centre'};
 function notify(t,type='ok'){const e=$('globalMessage');e.textContent=t;e.className='status '+type;window.scrollTo({top:0,behavior:'smooth'})}
 function loginError(t){$('loginMessage').textContent=t;$('loginMessage').className='status error'}
 function enterApp(){ startAdminSecuritySession();watchAdminTampering(); $('loginView').classList.add('hidden');$('app').classList.remove('hidden');loadAll();loadVisitorStats();loadVisitorList();updateAdminClock();setInterval(updateAdminClock,1000); }
