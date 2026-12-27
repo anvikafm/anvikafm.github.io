@@ -259,6 +259,47 @@ label{color:#30425c;font-size:.86rem;letter-spacing:.01em}
 
 </style></head><body>
 <div id="loginView" class="login-wrap"><div class="login-card"><div class="brand"><img src="../anvika-logo.jpg" alt="ANVIKA"><span>ADMIN PORTAL</span></div><h1>Welcome back</h1><p class="muted">Sign in to manage your ANVIKA website.</p><form id="loginForm"><label for="email">Admin email</label><input id="email" type="email" autocomplete="username" required><label for="password">Admin password</label><input id="password" type="password" autocomplete="current-password" required><p><button class="btn" type="submit">Secure Login</button> <button class="btn secondary" id="forgotPassword" type="button">Forgot password?</button> <a class="btn secondary" href="recover.html" style="display:inline-block;text-decoration:none">Admin recovery</a></p></form><form id="resetForm" class="hidden"><label for="newPassword">New password</label><input id="newPassword" type="password" minlength="12" autocomplete="new-password" required><label for="confirmPassword">Confirm new password</label><input id="confirmPassword" type="password" minlength="12" autocomplete="new-password" required><p><button class="btn" type="submit">Update password</button></p></form><div id="loginMessage" class="status hidden" role="status"></div></div></div>
+<script>
+/* ANVIKA_LOGIN_FALLBACK_V1: isolated login handler; does not modify dashboard modules. */
+(function(){
+ const form=document.getElementById('loginForm');
+ if(!form)return;
+ form.addEventListener('submit',async function(event){
+  event.preventDefault();
+  event.stopImmediatePropagation();
+  const button=form.querySelector('button[type="submit"]');
+  const message=document.getElementById('loginMessage');
+  const email=document.getElementById('email').value.trim().toLowerCase();
+  const password=document.getElementById('password').value;
+  const show=(text,ok)=>{message.textContent=text;message.className='status '+(ok?'ok':'error');};
+  if(email!=='info.anvikafm@gmail.com'){show('This email is not authorised for the ANVIKA Admin Portal.',false);return;}
+  button.disabled=true;button.textContent='Signing in…';
+  try{
+   const response=await fetch('https://yffworylbqxlmweujmjs.supabase.co/auth/v1/token?grant_type=password',{
+    method:'POST',
+    headers:{'Content-Type':'application/json','apikey':'sb_publishable_zFV0IkeO4f1Nj6Jvj3z1yA_v7ct06BX'},
+    body:JSON.stringify({email,password})
+   });
+   const result=await response.json();
+   if(!response.ok||!result.access_token||!result.user){
+    show(result.msg||result.message||result.error_description||'Login failed. Check your email and password.',false);
+    button.disabled=false;button.textContent='Secure Login';return;
+   }
+   if(String(result.user.email||'').toLowerCase()!=='info.anvikafm@gmail.com'){
+    show('This account is not authorised for the ANVIKA Admin Portal.',false);
+    button.disabled=false;button.textContent='Secure Login';return;
+   }
+   const session={...result,expires_at:Math.floor(Date.now()/1000)+Number(result.expires_in||3600)};
+   localStorage.setItem('sb-yffworylbqxlmweujmjs-auth-token',JSON.stringify(session));
+   document.getElementById('password').value='';
+   location.reload();
+  }catch(error){
+   show('Secure login could not connect. Please retry. '+(error&&error.message?error.message:''),false);
+   button.disabled=false;button.textContent='Secure Login';
+  }
+ },true);
+})();
+</script>
 <div id="app" class="layout hidden"><aside class="sidebar"><div class="brand"><img src="../anvika-logo.jpg" alt="ANVIKA"><span>ADMIN</span></div><nav>
 <button class="navbtn active" data-tab="overview">▦ &nbsp; Dashboard</button><button class="navbtn" data-tab="content">✎ &nbsp; Website Content</button><button class="navbtn" data-tab="services">⚙ &nbsp; Services</button><button class="navbtn" data-tab="leadership">♙ &nbsp; Owner & Vision</button><button class="navbtn" data-tab="gallery">▧ &nbsp; Photo Gallery</button><button class="navbtn" data-tab="contact">☎ &nbsp; Contact & SEO</button><button class="navbtn" data-tab="enquiries">✉ &nbsp; Enquiries</button><button class="navbtn" data-tab="profile">▤ &nbsp; Company Profile PDF</button><button class="navbtn" data-tab="testimonials">☆ &nbsp; Client Testimonials</button><button class="navbtn" data-tab="faq">❔ &nbsp; FAQ Manager</button><button class="navbtn" data-tab="careers">♙ &nbsp; Careers / Apply for Job</button><button class="navbtn" data-tab="logo">◉ &nbsp; Logo Manager</button><button class="navbtn" data-tab="export">⇩ &nbsp; Website Export</button>
 </nav><div class="side-note">ANVIKA Integrated Facility Management<br>Secure website management</div><button class="btn secondary" id="sidebarLogout" type="button" style="width:calc(100% - 16px);margin:14px 8px">↪ &nbsp; Logout</button><div id="adminClock" style="margin:18px 8px;padding:13px 12px;border:1px solid #ffffff26;border-radius:10px;background:#ffffff0d;color:#fff"><div style="font-size:.75rem;color:#aebbd0">DATE & LOCAL TIME</div><strong id="adminDate" style="display:block;margin-top:6px;font-size:.9rem">—</strong><strong id="adminTime" style="display:block;font-size:1.2rem;margin-top:3px">—</strong></div></aside>
