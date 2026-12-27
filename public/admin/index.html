@@ -241,6 +241,22 @@ label{color:#30425c;font-size:.86rem;letter-spacing:.01em}
 .faq-admin-note strong{flex:none;color:#30425c}
 @media(max-width:600px){.faq-admin-hero{padding:21px;align-items:flex-start}.faq-admin-count{min-width:82px;min-height:78px}.faq-admin-hero h2{font-size:1.5rem}.faq-admin-card{padding:17px!important}.faq-admin-form textarea{min-height:260px;padding:13px;font-size:.83rem}.faq-admin-actions{align-items:stretch;flex-direction:column;gap:12px}.faq-admin-actions .btn{text-align:center}.faq-admin-note{display:block}.faq-admin-note strong{display:block;margin-bottom:3px}}
 
+
+.faq-editor-toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:18px 0 14px}
+.faq-editor-toolbar>div{display:grid;gap:4px}.faq-editor-toolbar strong{color:#233955;font-size:.98rem}.faq-editor-toolbar span{color:#8390a1;font-size:.8rem}
+.faq-editor-rows{display:grid;gap:13px}
+.faq-editor-row{padding:17px;border:1px solid #e1e7ef;border-radius:13px;background:#fbfcfe}
+.faq-editor-rowhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:13px}
+.faq-editor-rowhead strong{color:#a17c38;font-size:.75rem;letter-spacing:.1em}
+.faq-editor-remove{border:1px solid #f0d7d7;border-radius:8px;padding:7px 11px;background:#fff;color:#a74444;font-size:.78rem;font-weight:800;cursor:pointer}
+.faq-editor-fields{display:grid;gap:12px}
+.faq-editor-fields label{display:grid;gap:7px;margin:0;color:#52627a;font-size:.72rem;font-weight:850;letter-spacing:.08em}
+.faq-editor-fields input,.faq-editor-fields textarea{width:100%;border:1px solid #dce3ec;border-radius:9px;padding:11px 12px;background:#fff;color:#24364f;font:500 .91rem/1.5 inherit;letter-spacing:normal;text-transform:none}
+.faq-editor-fields textarea{min-height:88px;resize:vertical}
+.faq-editor-fields input:focus,.faq-editor-fields textarea:focus{outline:0;border-color:#c9ac6b;box-shadow:0 0 0 3px #c9ac6b20}
+.faq-editor-empty{padding:28px 16px;border:1px dashed #d7dee8;border-radius:12px;text-align:center;color:#8995a6;background:#fbfcfe}
+@media(max-width:600px){.faq-editor-row{padding:13px}.faq-editor-toolbar{align-items:stretch}.faq-editor-toolbar .btn{width:100%}}
+
 </style></head><body>
 <div id="loginView" class="login-wrap"><div class="login-card"><div class="brand"><img src="../anvika-logo.jpg" alt="ANVIKA"><span>ADMIN PORTAL</span></div><h1>Welcome back</h1><p class="muted">Sign in to manage your ANVIKA website.</p><form id="loginForm"><label for="email">Admin email</label><input id="email" type="email" autocomplete="username" required><label for="password">Admin password</label><input id="password" type="password" autocomplete="current-password" required><p><button class="btn" type="submit">Secure Login</button> <button class="btn secondary" id="forgotPassword" type="button">Forgot password?</button> <a class="btn secondary" href="recover.html" style="display:inline-block;text-decoration:none">Admin recovery</a></p></form><form id="resetForm" class="hidden"><label for="newPassword">New password</label><input id="newPassword" type="password" minlength="12" autocomplete="new-password" required><label for="confirmPassword">Confirm new password</label><input id="confirmPassword" type="password" minlength="12" autocomplete="new-password" required><p><button class="btn" type="submit">Update password</button></p></form><div id="loginMessage" class="status hidden" role="status"></div></div></div>
 <div id="app" class="layout hidden"><aside class="sidebar"><div class="brand"><img src="../anvika-logo.jpg" alt="ANVIKA"><span>ADMIN</span></div><nav>
@@ -297,11 +313,11 @@ label{color:#30425c;font-size:.86rem;letter-spacing:.01em}
  </div>
  <div class="main-card faq-admin-card">
   <div class="faq-admin-cardhead"><div><h3>Questions &amp; Answers</h3><p class="help">Your saved answers appear in the public website FAQ section.</p></div><a class="btn secondary" href="../#faq" target="_blank" rel="noopener">Preview website ↗</a></div>
-  <div class="faq-admin-tip"><span>✦</span><div><strong>Keep it clear and helpful</strong><p>One question per line. Add a vertical bar <b>|</b>, then write the answer. You can edit or remove any line before saving.</p></div></div>
+  <div class="faq-admin-tip"><span>✦</span><div><strong>Add each question with its answer</strong><p>Click “Add Question”, enter the question and its answer in separate boxes. Each card becomes one item in the public FAQ.</p></div></div>
   <form id="faqForm" class="faq-admin-form">
-   <label for="faqItemsEditor">FAQ CONTENT</label>
-   <textarea id="faqItemsEditor" name="faqItems" rows="14" maxlength="12000" spellcheck="true" placeholder="Which services does ANVIKA provide? | Write a clear answer..."></textarea>
-   <div class="faq-admin-meta"><span>FORMAT: QUESTION | ANSWER</span><span>Maximum 12,000 characters</span></div>
+   <div class="faq-editor-toolbar"><div><strong id="faqEditorCount">0 Questions</strong><span>Every question has its own answer.</span></div><button type="button" class="btn secondary" id="addFaqQuestion">＋ Add Question</button></div>
+   <div id="faqEditorRows" class="faq-editor-rows"></div>
+   <textarea id="faqItemsEditor" name="faqItems" hidden></textarea>
    <div class="faq-admin-actions"><button class="btn" type="submit">Save &amp; Publish FAQs</button><a href="../#faq" target="_blank" rel="noopener">Open public FAQ ↗</a></div>
   </form>
  </div>
@@ -480,7 +496,7 @@ $('exportEnquiries')?.addEventListener('click',exportCsv);
 $('exportSheets')?.addEventListener('click',()=>{exportCsv();window.open('https://sheets.new','_blank','noopener');notify('CSV download ho rahi hai. Google Sheets mein File → Import → Upload se CSV select karo.')});
 $('refreshEnquiries').onclick=loadEnquiries;
 async function loadAll(){await Promise.all([loadSettings(),loadPhotos()])}
-async function loadSettings(){try{const {data,error}=await supabase.from('site_settings').select('data').eq('id','main').single();if(error)throw error;settings=data.data||{};fillForm('contentForm',settings);fillForm('contactForm',settings);fillForm('festivalForm',settings);fillForm('leadershipForm',settings);fillForm('profilePdfForm',settings);fillForm('testimonialsForm',settings);loadPublicFeedback();fillForm('faqForm',settings);if(!String(settings.faqItems||'').trim())$('faqForm').elements.faqItems.value="Which services does ANVIKA provide? | ANVIKA provides integrated facility management, housekeeping, deep cleaning and trained manpower support for hospitals, offices and commercial facilities.\nWhich locations does ANVIKA serve? | We serve clients in Chas and Bokaro, Jharkhand. For nearby locations, please contact our team to confirm availability.\nCan I request housekeeping services for a hospital or office? | Yes. Share your facility type, location and service requirements with us. Our team will review the scope and discuss a suitable service plan.\nHow can I request a quotation? | Call +91 82280 15480 or submit the enquiry form on our website. Please include your location and the services you need.\nCan ANVIKA provide trained manpower? | Yes. Manpower requirements are assessed according to the role, number of staff, site needs and project schedule.\nHow can I contact ANVIKA? | Call +91 82280 15480, email info.anvikafm@gmail.com or use the website enquiry form.";fillForm('careersForm',settings);renderBrandLogo();renderOwnerPhotos();renderServices();$('serviceCount').textContent=(settings.services||[]).length}catch(e){notify('Settings load failed: '+e.message,'error')}}
+async function loadSettings(){try{const {data,error}=await supabase.from('site_settings').select('data').eq('id','main').single();if(error)throw error;settings=data.data||{};fillForm('contentForm',settings);fillForm('contactForm',settings);fillForm('festivalForm',settings);fillForm('leadershipForm',settings);fillForm('profilePdfForm',settings);fillForm('testimonialsForm',settings);loadPublicFeedback();fillForm('faqForm',settings);renderFAQEditor(settings.faqItems||$('faqForm').elements.faqItems.value);if(!String(settings.faqItems||'').trim())$('faqForm').elements.faqItems.value="Which services does ANVIKA provide? | ANVIKA provides integrated facility management, housekeeping, deep cleaning and trained manpower support for hospitals, offices and commercial facilities.\nWhich locations does ANVIKA serve? | We serve clients in Chas and Bokaro, Jharkhand. For nearby locations, please contact our team to confirm availability.\nCan I request housekeeping services for a hospital or office? | Yes. Share your facility type, location and service requirements with us. Our team will review the scope and discuss a suitable service plan.\nHow can I request a quotation? | Call +91 82280 15480 or submit the enquiry form on our website. Please include your location and the services you need.\nCan ANVIKA provide trained manpower? | Yes. Manpower requirements are assessed according to the role, number of staff, site needs and project schedule.\nHow can I contact ANVIKA? | Call +91 82280 15480, email info.anvikafm@gmail.com or use the website enquiry form.";fillForm('careersForm',settings);renderBrandLogo();renderOwnerPhotos();renderServices();$('serviceCount').textContent=(settings.services||[]).length}catch(e){notify('Settings load failed: '+e.message,'error')}}
 let selectedBrandLogo=null,brandLogoObjectUrl=null;
 function renderBrandLogo(){
  const path=String(settings.logoStoragePath||'').trim(),img=$('brandLogoPreview'),hint=$('brandLogoHint');
@@ -509,6 +525,30 @@ $('saveBrandLogo').onclick=async()=>{
  }catch(err){$('brandLogoStatus').className='status error';$('brandLogoStatus').textContent='Logo update failed: '+err.message;$('brandLogoStatus').classList.remove('hidden');}
  finally{btn.disabled=!selectedBrandLogo;btn.textContent='Save & Publish Logo';}
 };
+function renderFAQEditor(raw){
+ const host=$('faqEditorRows'),count=$('faqEditorCount');if(!host)return;
+ const rows=String(raw||'').split(/\r?\n/).map(line=>{const i=line.indexOf('|');return i>0?{question:line.slice(0,i).trim(),answer:line.slice(i+1).trim()}:null}).filter(x=>x&&(x.question||x.answer));
+ host.replaceChildren();
+ const addRow=(question='',answer='')=>{
+  const card=document.createElement('article');card.className='faq-editor-row';
+  const head=document.createElement('div');head.className='faq-editor-rowhead';
+  const label=document.createElement('strong');label.textContent='FAQ ITEM';
+  const remove=document.createElement('button');remove.type='button';remove.className='faq-editor-remove';remove.textContent='Remove';
+  remove.addEventListener('click',()=>{card.remove();refreshCount()});
+  head.append(label,remove);
+  const fields=document.createElement('div');fields.className='faq-editor-fields';
+  const qLabel=document.createElement('label');qLabel.textContent='QUESTION';
+  const qInput=document.createElement('input');qInput.type='text';qInput.maxLength=220;qInput.placeholder='Enter the question';qInput.value=question;qInput.required=true;qLabel.append(qInput);
+  const aLabel=document.createElement('label');aLabel.textContent='ANSWER';
+  const aInput=document.createElement('textarea');aInput.maxLength=1600;aInput.rows=3;aInput.placeholder='Write the answer to this question';aInput.value=answer;aInput.required=true;aLabel.append(aInput);
+  fields.append(qLabel,aLabel);card.append(head,fields);host.append(card);refreshCount();
+ };
+ const refreshCount=()=>{const n=host.querySelectorAll('.faq-editor-row').length;if(count)count.textContent=n+' Question'+(n===1?'':'s')};
+ rows.forEach(x=>addRow(x.question,x.answer));refreshCount();
+ if(!host.children.length){const empty=document.createElement('div');empty.className='faq-editor-empty';empty.textContent='No questions added yet. Click “Add Question” to create your first FAQ.';host.append(empty)}
+ host.dataset.initialized='true';
+}
+$('addFaqQuestion')?.addEventListener('click',()=>{const host=$('faqEditorRows');host.querySelector('.faq-editor-empty')?.remove();const card=document.createElement('article');card.className='faq-editor-row';const head=document.createElement('div');head.className='faq-editor-rowhead';const title=document.createElement('strong');title.textContent='FAQ ITEM';const remove=document.createElement('button');remove.type='button';remove.className='faq-editor-remove';remove.textContent='Remove';remove.onclick=()=>{card.remove();const n=host.querySelectorAll('.faq-editor-row').length;$('faqEditorCount').textContent=n+' Question'+(n===1?'':'s');if(!n){const empty=document.createElement('div');empty.className='faq-editor-empty';empty.textContent='No questions added yet. Click “Add Question” to create your first FAQ.';host.append(empty)}};head.append(title,remove);const fields=document.createElement('div');fields.className='faq-editor-fields';const ql=document.createElement('label');ql.textContent='QUESTION';const qi=document.createElement('input');qi.type='text';qi.maxLength=220;qi.placeholder='Enter the question';qi.required=true;ql.append(qi);const al=document.createElement('label');al.textContent='ANSWER';const ai=document.createElement('textarea');ai.rows=3;ai.maxLength=1600;ai.placeholder='Write the answer to this question';ai.required=true;al.append(ai);fields.append(ql,al);card.append(head,fields);host.append(card);const n=host.querySelectorAll('.faq-editor-row').length;$('faqEditorCount').textContent=n+' Questions';qi.focus()});
 function fillForm(id,data){const f=$(id);Object.keys(data).forEach(k=>{if(f.elements[k])f.elements[k].value=data[k]??''})}
 function readFields(id){const o={};new FormData($(id)).forEach((v,k)=>o[k]=String(v).trim());return o}
 const ownerPhotoEdits={};
@@ -533,7 +573,7 @@ $('leadershipForm').onsubmit=async e=>{e.preventDefault();try{const values=readF
 $('contentForm').onsubmit=async e=>{e.preventDefault();try{await saveSettings(readFields('contentForm'));notify('Homepage content saved.')}catch(err){notify(err.message,'error')}};
 $('profilePdfForm').onsubmit=async e=>{e.preventDefault();try{await saveSettings(readFields('profilePdfForm'));notify('Company profile saved.')}catch(err){notify(err.message,'error')}};
 $('testimonialsForm').onsubmit=async e=>{e.preventDefault();try{await saveSettings(readFields('testimonialsForm'));notify('Client testimonials saved.')}catch(err){notify(err.message,'error')}};
-$('faqForm').onsubmit=async e=>{e.preventDefault();const lines=String($('faqForm').elements.faqItems.value||'').split(/\\r?\\n/).map(x=>x.trim()).filter(Boolean);if(lines.some(x=>{const i=x.indexOf('|');return i<1||!x.slice(0,i).trim()||!x.slice(i+1).trim()})){notify('Each FAQ line must contain a question and answer separated by |.','error');return}try{await saveSettings({faqItems:lines.join('\\n')});$('faqForm').elements.faqItems.value=lines.join('\\n');notify('FAQs saved and published.')}catch(err){notify(err.message,'error')}};
+$('faqForm').onsubmit=async e=>{e.preventDefault();const cards=[...$('faqEditorRows').querySelectorAll('.faq-editor-row')];const lines=[];for(let i=0;i<cards.length;i++){const fields=cards[i].querySelectorAll('input,textarea');const question=fields[0].value.trim(),answer=fields[1].value.trim();if(!question||!answer){notify('Question '+(i+1)+': please enter both the question and its answer.','error');(question?fields[1]:fields[0]).focus();return}if(question.includes('|')||answer.includes('|')){notify('Please do not use the | character inside a question or answer.','error');return}lines.push(question+' | '+answer)}if(!lines.length){notify('Please add at least one question with its answer.','error');return}const value=lines.join('\n');try{await saveSettings({faqItems:value});$('faqForm').elements.faqItems.value=value;notify('FAQs saved and published.')}catch(err){notify(err.message,'error')}};
 let careerApplicationsCache=[];
 function csvCell(v){return '"'+String(v??'').replace(/"/g,'""')+'"'}
 async function loadCareerApplications(){
