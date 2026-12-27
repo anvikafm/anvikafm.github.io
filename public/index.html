@@ -545,6 +545,39 @@ header .links a{
 
 
 @media(max-width:800px){#client-feedback .contact-grid{grid-template-columns:1fr!important}#client-feedback .contact-grid>.card{padding:25px!important}}
+
+/* ANVIKA FAQ — premium editorial layout */
+.anvika-faq-section{position:relative;overflow:hidden;padding:88px 0 94px;background:linear-gradient(180deg,#f5f7fb 0%,#fff 100%);border-top:1px solid #e9edf3}
+.anvika-faq-section:before{content:"";position:absolute;right:-145px;top:20px;width:390px;height:390px;border:1px solid #d8c18d55;border-radius:50%;box-shadow:0 0 0 42px #d8c18d12,0 0 0 84px #d8c18d0a;pointer-events:none}
+.anvika-faq-section>.wrap{position:relative;z-index:1}
+.anvika-faq-heading{max-width:760px;margin:0 auto 42px;text-align:center}
+.anvika-faq-kicker{display:inline-flex;padding:7px 13px;border:1px solid #e7d9b8;border-radius:999px;background:#fffaf0;color:#8c6d32;font-size:.72rem;font-weight:900;letter-spacing:.19em}
+.anvika-faq-heading h2{margin:16px 0 12px;color:#10213d;font-size:clamp(2.15rem,4.5vw,3.35rem);line-height:1.08;letter-spacing:-.05em}
+.anvika-faq-heading h2 span{color:#b18b43}
+.anvika-faq-heading p{max-width:650px;margin:auto;color:#69778b;font-size:1.02rem;line-height:1.8}
+.anvika-faq-layout{display:grid;grid-template-columns:minmax(245px,.72fr) minmax(0,1.55fr);gap:25px;max-width:1040px;margin:auto;align-items:start}
+.anvika-faq-aside{position:relative;overflow:hidden;padding:29px 27px;border-radius:19px;background:radial-gradient(circle at 100% 0,#34577f 0,transparent 42%),linear-gradient(145deg,#10213d,#1d3a61);color:#fff;box-shadow:0 18px 40px #10213d20}
+.anvika-faq-mark{position:absolute;right:14px;top:4px;color:#ffffff0c;font-size:9rem;font-weight:1000;line-height:1}
+.anvika-faq-aside-label{position:relative;color:#e7cc8e;font-size:.69rem;font-weight:900;letter-spacing:.18em}
+.anvika-faq-aside h3{position:relative;margin:23px 0 10px;color:#fff;font-size:1.65rem;line-height:1.16;letter-spacing:-.035em}
+.anvika-faq-aside p{position:relative;color:#d8e2ef;font-size:.92rem;line-height:1.75;margin:0 0 23px}
+.anvika-faq-aside a{position:relative;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px;border:1px solid #e4cd91;border-radius:10px;background:linear-gradient(110deg,#e4cb8d,#c9a75d);color:#10213d;font-weight:850;font-size:.9rem}
+.anvika-faq-aside small{display:block;position:relative;margin-top:17px;color:#b9c8da;font-size:.77rem;letter-spacing:.04em}
+.anvika-faq-content{min-width:0;padding:7px 0}
+.anvika-faq-topline{display:flex;justify-content:space-between;gap:12px;padding:0 3px 13px;border-bottom:1px solid #e4e9f0;color:#9a7a3d;font-size:.67rem;font-weight:900;letter-spacing:.14em}
+.anvika-faq-topline span:last-child{color:#8b97a8}
+.anvika-faq-list{display:grid;gap:11px;padding-top:14px}
+.anvika-faq-item{overflow:hidden;border:1px solid #e3e9f1;border-radius:13px;background:#fff;box-shadow:0 5px 17px #10213d08;transition:border-color .18s,box-shadow .18s}
+.anvika-faq-item[open]{border-color:#d6c18f;box-shadow:0 10px 26px #10213d0d}
+.anvika-faq-item summary{position:relative;display:flex;align-items:center;gap:14px;min-height:68px;padding:15px 54px 15px 17px;list-style:none;cursor:pointer;color:#1b2e4b;font-weight:800;line-height:1.45}
+.anvika-faq-item summary::-webkit-details-marker{display:none}
+.anvika-faq-number{display:grid;place-items:center;flex:0 0 33px;width:33px;height:33px;border-radius:10px;background:#f4eddd;color:#967537;font-size:.76rem;font-weight:900}
+.anvika-faq-item summary:after{content:"+";position:absolute;right:17px;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:29px;height:29px;border-radius:50%;background:#f2f5f9;color:#24466e;font-size:1.2rem;font-weight:500;transition:transform .2s,background .2s}
+.anvika-faq-item[open] summary:after{content:"−";background:#f4eddd;color:#8b6b2c}
+.anvika-faq-answer{margin:0 19px 19px 64px;padding:14px 0 0;border-top:1px solid #edf0f4;color:#65748a;font-size:.94rem;line-height:1.8}
+@media(max-width:760px){.anvika-faq-section{padding:66px 0}.anvika-faq-layout{grid-template-columns:1fr;gap:19px}.anvika-faq-aside{padding:23px}.anvika-faq-aside h3{margin-top:14px}.anvika-faq-heading{margin-bottom:28px}.anvika-faq-topline{font-size:.61rem}.anvika-faq-item summary{min-height:62px;padding-left:13px;gap:10px}.anvika-faq-answer{margin-left:56px}}
+@media(prefers-reduced-motion:reduce){.anvika-faq-item,.anvika-faq-item summary:after{transition:none}}
+
 </style>
 <style>
 #managed-careers .career-application-panel,#managed-careers #career-application-panel{background:#fffdf9;border:1px solid #ddd4c4;box-shadow:0 16px 40px #172b4510}
@@ -627,7 +660,29 @@ header .links a{
 <a class="email-float" href="mailto:info.anvikafm@gmail.com?subject=Enquiry%20for%20ANVIKA%20Services" aria-label="Email ANVIKA"><span aria-hidden="true">✉</span><span class="email-label">Email Us</span></a>
 <a class="whatsapp-float" href="https://wa.me/918228015480?text=Hello%20ANVIKA%2C%20I%20would%20like%20to%20enquire%20about%20your%20services." target="_blank" rel="noopener noreferrer" aria-label="Chat with ANVIKA on WhatsApp"><span>◉</span><span class="wa-label">WhatsApp Us</span></a>
 
-<section id="faq" style="background:#fff"><div class="wrap"><div class="section-head"><div class="eyebrow">HELP & INFORMATION</div><h2>Frequently Asked Questions</h2><p>Quick answers about ANVIKA services and support.</p></div><div id="publicFaqList" style="max-width:900px;margin:0 auto;display:grid;gap:12px"></div></div></section>
+<section id="faq" class="anvika-faq-section">
+ <div class="wrap">
+  <div class="anvika-faq-heading">
+   <span class="anvika-faq-kicker">HERE TO HELP</span>
+   <h2>Good Questions.<span> Clear Answers.</span></h2>
+   <p>Everything you may want to know about working with ANVIKA — from our services to getting a customised quotation.</p>
+  </div>
+  <div class="anvika-faq-layout">
+   <aside class="anvika-faq-aside">
+    <div class="anvika-faq-mark">A</div>
+    <span class="anvika-faq-aside-label">ANVIKA SUPPORT</span>
+    <h3>Need a little more clarity?</h3>
+    <p>Tell us about your facility, location and requirements. Our team will help you understand the right service approach.</p>
+    <a href="https://wa.me/918228015480?text=Hello%20ANVIKA%2C%20I%20have%20a%20question%20about%20your%20services." target="_blank" rel="noopener noreferrer">Chat with our team <span aria-hidden="true">↗</span></a>
+    <small>Chas · Bokaro · Jharkhand</small>
+   </aside>
+   <div class="anvika-faq-content">
+    <div class="anvika-faq-topline"><span>FREQUENTLY ASKED</span><span>ANSWERS FROM OUR TEAM</span></div>
+    <div id="publicFaqList" class="anvika-faq-list"></div>
+   </div>
+  </div>
+ </div>
+</section>
 <section id="client-feedback" style="background:#f7f8fb">
  <div class="wrap">
   <div class="section-head"><div class="eyebrow">YOUR WORDS MAKE A DIFFERENCE</div><h2>How Was Your Experience with ANVIKA?</h2><p>Your feedback inspires us to deliver better service, every day.</p></div>
@@ -946,7 +1001,23 @@ if(enquiryForm){
     renderProfileCopy(document.getElementById('managed-profile-approach'),profileApproach,'approach');
    }
    const faqRoot=document.getElementById('publicFaqList');
-   if(faqRoot){const rawFaq=String(s.faqItems||'').trim();const faqRows=(rawFaq?rawFaq.split(/\\r?\\n/):"Which services does ANVIKA provide? | ANVIKA provides integrated facility management, housekeeping, deep cleaning and trained manpower support for hospitals, offices and commercial facilities.\nWhich locations does ANVIKA serve? | We serve clients in Chas and Bokaro, Jharkhand. For nearby locations, please contact our team to confirm availability.\nCan I request housekeeping services for a hospital or office? | Yes. Share your facility type, location and service requirements with us. Our team will review the scope and discuss a suitable service plan.\nHow can I request a quotation? | Call +91 82280 15480 or submit the enquiry form on our website. Please include your location and the services you need.\nCan ANVIKA provide trained manpower? | Yes. Manpower requirements are assessed according to the role, number of staff, site needs and project schedule.\nHow can I contact ANVIKA? | Call +91 82280 15480, email info.anvikafm@gmail.com or use the website enquiry form.".split(/\\r?\\n/)).map(line=>{const pos=line.indexOf('|');return pos>0?{q:line.slice(0,pos).trim(),a:line.slice(pos+1).trim()}:null}).filter(x=>x&&x.q&&x.a);faqRoot.innerHTML='';faqRows.forEach((item,index)=>{const details=document.createElement('details');details.style.cssText='padding:18px 20px;border:1px solid #e3e9f1;border-radius:12px;background:#fff;box-shadow:0 6px 18px #14213a08';if(index===0)details.open=false;const summary=document.createElement('summary');summary.textContent=item.q;summary.style.cssText='cursor:pointer;font-weight:800;color:#142b4a';const answer=document.createElement('p');answer.textContent=item.a;answer.style.cssText='margin:12px 0 0;color:#64748b;line-height:1.75';details.append(summary,answer);faqRoot.append(details)});}
+   if(faqRoot){
+    const rawFaq=String(s.faqItems||'').trim();
+    const defaults="Which services does ANVIKA provide? | ANVIKA provides integrated facility management, housekeeping, deep cleaning and trained manpower support for hospitals, offices and commercial facilities.\nWhich locations does ANVIKA serve? | We serve clients in Chas and Bokaro, Jharkhand. For nearby locations, please contact our team to confirm availability.\nCan I request housekeeping services for a hospital or office? | Yes. Share your facility type, location and service requirements with us. Our team will review the scope and discuss a suitable service plan.\nHow can I request a quotation? | Call +91 82280 15480 or submit the enquiry form on our website. Please include your location and the services you need.\nCan ANVIKA provide trained manpower? | Yes. Manpower requirements are assessed according to the role, number of staff, site needs and project schedule.\nHow can I contact ANVIKA? | Call +91 82280 15480, email info.anvikafm@gmail.com or use the website enquiry form.";
+    const faqRows=(rawFaq||defaults).split(/\r?\n/).map(line=>{const pos=line.indexOf('|');return pos>0?{q:line.slice(0,pos).trim(),a:line.slice(pos+1).trim()}:null}).filter(x=>x&&x.q&&x.a);
+    faqRoot.replaceChildren();
+    faqRows.forEach((item,index)=>{
+     const details=document.createElement('details');details.className='anvika-faq-item';
+     const summary=document.createElement('summary');
+     const number=document.createElement('span');number.className='anvika-faq-number';number.textContent=String(index+1).padStart(2,'0');
+     const question=document.createElement('span');question.textContent=item.q;
+     summary.append(number,question);
+     const answer=document.createElement('p');answer.className='anvika-faq-answer';answer.textContent=item.a;
+     details.append(summary,answer);faqRoot.append(details);
+    });
+    const items=[...faqRoot.querySelectorAll('.anvika-faq-item')];
+    items.forEach(item=>item.addEventListener('toggle',()=>{if(item.open)items.forEach(other=>{if(other!==item)other.open=false})}));
+   }
    const testimonialRoot=document.getElementById('managed-testimonial-list');
    const testimonialWrap=document.getElementById('managed-testimonials');
    const testimonials=String(s.managedTestimonials||'').split(/\\r?\\n/).map(line=>line.split('|').map(x=>x.trim())).filter(parts=>parts.length>=3&&parts[2]);
