@@ -345,9 +345,8 @@ label{color:#30425c;font-size:.86rem;letter-spacing:.01em}
 </div></section>
 </main></div>
 <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>
-const { createClient } = window.supabase;
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 const supabase=createClient('https://yffworylbqxlmweujmjs.supabase.co','sb_publishable_zFV0IkeO4f1Nj6Jvj3z1yA_v7ct06BX');
 async function sendAdminSecurityAlert(event,email=''){
  try{
