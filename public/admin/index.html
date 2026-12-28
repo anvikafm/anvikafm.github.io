@@ -569,6 +569,49 @@ body,#app,#adminApp,.admin-shell,.dashboard,.main-content,.content-area{color:#f
  #app #tab-enquiries table.enquiry-sheet{width:1650px!important;min-width:1650px!important}
  #app #tab-enquiries table.enquiry-sheet tbody td{font-size:13px!important}
 }
+</style><style id="anvika-global-light-panel-contrast">
+/* Global contrast repair: light inner panels must use dark ink, not inherited white text. */
+#app .linkcard,#app .linkcard * ,
+#app .photo,#app .photo * ,
+#app .preview-card,#app .preview-card * ,
+#app .uploadbox,#app .uploadbox * ,
+#app .owner-crop-dialog,#app .owner-crop-dialog * ,
+#app .owner-photo-preview,#app .owner-photo-preview * ,
+#app .maintenance-status-details,#app .maintenance-status-details * ,
+#app .testimonials-editor-card:not(.testimonials-editor-hero),
+#app .testimonials-editor-card:not(.testimonials-editor-hero) *{
+ color:#172b46!important;
+}
+#app .linkcard,#app .photo,#app .preview-card,#app .uploadbox,
+#app .owner-crop-dialog,#app .maintenance-status-details{
+ background:#f8fbff!important;border-color:#cbd8e8!important;
+}
+#app .linkcard .help,#app .photo small,#app .preview-card small,
+#app .uploadbox .help,#app .maintenance-status-details small{
+ color:#536780!important;
+}
+#app .linkcard a{color:#174a83!important}
+#app .linkcard .btn,#app .photo .btn,#app .preview-card .btn{color:#fff!important}
+#app #visitorList .photo{background:#f8fbff!important;border:1px solid #d6e0ed!important;box-shadow:0 5px 16px rgba(0,0,0,.12)!important}
+#app #visitorList .photo .body{background:#f8fbff!important;padding:13px!important}
+#app #visitorList .photo strong{display:block!important;color:#142b49!important;font-size:14px!important;font-weight:800!important;line-height:1.5!important;overflow-wrap:anywhere!important}
+#app #visitorList .photo small{display:block!important;color:#60718a!important;font-size:12px!important;margin-top:5px!important}
+#app #tab-overview .main-card{color:#f4f7ff!important}
+#app #tab-overview .main-card h2{color:#fff!important}
+#app #tab-overview .main-card p,#app #tab-overview .main-card .help{color:#d5e2f4!important}
+#app #tab-overview .linkcard{background:#f8fbff!important}
+#app #tab-overview .linkcard b{color:#142b49!important}
+#app #tab-overview .linkcard .help{color:#536780!important}
+#app #tab-overview .linkcard a{color:#174a83!important}
+#app #tab-overview .linkcard .btn{color:#fff!important}
+#app .status.ok{color:#176b35!important;background:#effaf2!important}
+#app .status.error{color:#a52626!important;background:#fff0f0!important}
+#app .status:not(.ok):not(.error){color:#243b59!important}
+#app .status:not(.ok):not(.error) *{color:inherit!important}
+#app .main-card input,#app .main-card textarea,#app .main-card select{color:#172b46!important;background:#fff!important}
+#app .main-card input::placeholder,#app .main-card textarea::placeholder{color:#718096!important}
+#app .main-card label{color:#e8f0fc!important}
+#app .main-card .uploadbox label,#app .main-card .photo label,#app .main-card .linkcard label{color:#243b59!important}
 </style></head><body>
 <div id="loginView" class="login-wrap"><div class="login-card"><div class="brand"><img src="../anvika-logo.jpg" alt="ANVIKA"><span>ADMIN PORTAL</span></div><h1>Welcome back</h1><p class="muted">Sign in to manage your ANVIKA website.</p><form id="loginForm" onsubmit="return window.anvikaAdminLogin(event);"><label for="email">Admin email</label><input id="email" type="email" autocomplete="username" required><label for="password">Admin password</label><input id="password" type="password" autocomplete="current-password" required><p><button class="btn" type="submit">Secure Login</button> <button class="btn secondary" id="sendMagicLink" type="button">Email me a secure login link</button> <button class="btn secondary" id="forgotPassword" type="button">Forgot password?</button> <a class="btn secondary" href="recover.html" style="display:inline-block;text-decoration:none">Admin recovery</a></p></form><form id="resetForm" class="hidden"><label for="newPassword">New password</label><input id="newPassword" type="password" minlength="12" autocomplete="new-password" required><label for="confirmPassword">Confirm new password</label><input id="confirmPassword" type="password" minlength="12" autocomplete="new-password" required><p><button class="btn" type="submit">Update password</button></p></form><div id="loginMessage" class="status hidden" role="status"></div></div></div>
 
