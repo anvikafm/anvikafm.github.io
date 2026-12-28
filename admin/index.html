@@ -80,6 +80,62 @@ body{background:#e9eaee!important;color:#172033!important;font-family:Inter,Aria
 @media(max-width:1000px){.layout{grid-template-columns:175px minmax(0,1fr)!important}.main{padding:18px 16px 28px!important}#tab-enquiries #enquiryStats{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 @media(max-width:650px){.layout{grid-template-columns:1fr!important}.sidebar{position:relative!important;height:auto!important;padding:10px!important}.sidebar nav{grid-template-columns:repeat(2,minmax(0,1fr))!important}.sidebar .side-note{display:none!important}.main{padding:14px 10px 24px!important}#tab-enquiries>.main-card{padding:14px 10px!important}#tab-enquiries #enquiryStats{grid-template-columns:1fr 1fr!important;gap:7px!important}#tab-enquiries #enquiryStats .stat{padding:9px!important;gap:8px!important}#tab-enquiries #enquiryStats .stat:before{flex-basis:28px;width:28px;height:28px}#tab-enquiries>.main-card>.row:first-child>.row{display:grid!important;grid-template-columns:1fr 1fr!important}#tab-enquiries #enquirySearch{grid-column:1/-1!important;width:100%!important;min-width:0!important}}
 
+
+/* ANVIKA Navy Blue theme — replace unwanted white CRM surfaces */
+:root{--navy:#102b57;--gold:#c9ac6b;--bg:#0b1d3a;--ink:#f3f6fc;--muted:#b9c7dc;--line:#29466f;--white:#142f5b}
+html,body{background:#0b1d3a!important;color:#f3f6fc!important}
+.layout,.main{background:#0b1d3a!important;color:#f3f6fc!important}
+.sidebar{background:#102b57!important;color:#fff!important;border-right:1px solid #29466f!important;box-shadow:4px 0 18px #06142b55!important}
+.sidebar .brand,.sidebar .brand span{color:#fff!important}
+.sidebar .navbtn{color:#dce8fb!important;background:transparent!important}
+.sidebar .navbtn:hover{background:#1b4278!important;color:#fff!important}
+.sidebar .navbtn.active{background:#c9ac6b!important;color:#10213d!important;box-shadow:0 4px 12px #071a3580!important}
+.sidebar .side-note{color:#c0cde0!important}
+.top{border-color:#29466f!important}
+.top h1,.main h1,.main h2,.main h3{color:#fff!important}
+.main p,.main .help,.main .muted,.main small{color:#b9c7dc!important}
+.main-card,.login-card,.stat,.card,.panel{background:#142f5b!important;color:#f3f6fc!important;border:1px solid #294a78!important;box-shadow:0 8px 22px #06142b55!important}
+.main-card h1,.main-card h2,.main-card h3,.stat strong,.stat span{color:#fff!important}
+input,textarea,select{background:#0d2347!important;color:#f5f8ff!important;border:1px solid #42618c!important}
+input::placeholder,textarea::placeholder{color:#a9bad2!important}
+option{background:#102b57!important;color:#fff!important}
+.btn{background:#c9ac6b!important;color:#10213d!important;border:1px solid #d8bf82!important}
+.btn.secondary{background:#1c4278!important;color:#fff!important;border:1px solid #42618c!important}
+.btn.danger{background:#6d2938!important;color:#fff!important;border-color:#a34a5b!important}
+#tab-enquiries>.main-card{background:#142f5b!important;border:1px solid #294a78!important}
+#tab-enquiries>.main-card>.row:first-child{border-color:#35547e!important}
+#tab-enquiries>.main-card>.row:first-child>div:first-child h2{color:#fff!important}
+#tab-enquiries>.main-card>.row:first-child>div:first-child p{color:#b9c7dc!important}
+#tab-enquiries #enquiryStats .stat{background:#193967!important;border:1px solid #345784!important;box-shadow:0 5px 14px #06142b55!important}
+#tab-enquiries #enquiryStats .stat strong{color:#fff!important}
+#tab-enquiries #enquiryStats .stat span{color:#c6d4e8!important}
+#tab-enquiries .main-card>.row:nth-of-type(2){background:#102b57!important;border:1px solid #345784!important}
+#tab-enquiries .main-card>.row:nth-of-type(2) label{color:#e5edfa!important}
+#tab-enquiries #enquiryResultCount{color:#b9c7dc!important}
+#tab-enquiries .enquiry-sheet-wrap{background:#102b57!important;border:1px solid #42618c!important;box-shadow:0 8px 20px #06142b55!important}
+#tab-enquiries table.enquiry-sheet{background:#102b57!important;color:#f3f6fc!important}
+#tab-enquiries table.enquiry-sheet thead th{background:#091b38!important;color:#fff!important;border-bottom:2px solid #c9ac6b!important;border-right:1px solid #29466f!important}
+#tab-enquiries table.enquiry-sheet tbody td{background:#142f5b!important;color:#eef4ff!important;border-bottom:1px solid #29466f!important;border-right:1px solid #29466f!important}
+#tab-enquiries table.enquiry-sheet tbody tr:nth-child(even) td{background:#193967!important}
+#tab-enquiries table.enquiry-sheet tbody tr:hover td{background:#214779!important}
+#tab-enquiries table.enquiry-sheet .enq-id{color:#e7cb82!important}
+#tab-enquiries table.enquiry-sheet .enq-customer{color:#fff!important}
+#tab-enquiries table.enquiry-sheet select{background:#0d2347!important;color:#fff!important;border:1px solid #42618c!important}
+#tab-enquiries table.enquiry-sheet .enquiry-save{background:#c9ac6b!important;color:#10213d!important;border-color:#d8bf82!important}
+#tab-enquiries .enquiry-row-actions .btn{background:#1c4278!important;color:#fff!important;border-color:#42618c!important}
+#tab-enquiries .enquiry-row-actions .enquiry-delete{background:#642b3a!important;color:#fff!important;border-color:#9d5260!important}
+#tab-enquiries .enquiry-row-actions .btn:hover,#tab-enquiries .main-card .btn.secondary:hover{background:#28548e!important}
+.section{color:#f3f6fc!important}
+.section .main-card label,.section label{color:#e4edfb!important}
+.section .stat{background:#193967!important;color:#fff!important}
+.section table th{background:#091b38!important;color:#fff!important}
+.section table td{background:#142f5b!important;color:#eef4ff!important;border-color:#29466f!important}
+.login-wrap .login-card{background:#142f5b!important;color:#fff!important;border-color:#345784!important}
+.login-card h1,.login-card label{color:#fff!important}
+.login-card .muted{color:#c0cde0!important}
+a{color:#b8d4ff}
+@media(max-width:650px){.sidebar{background:#102b57!important}.main{background:#0b1d3a!important}}
+
 </style></head><body>
 <div id="loginView" class="login-wrap"><div class="login-card"><div class="brand"><img src="../anvika-logo.jpg" alt="ANVIKA"><span>ADMIN PORTAL</span></div><h1>Welcome back</h1><p class="muted">Sign in to manage your ANVIKA website.</p><form id="loginForm"><label for="email">Admin email</label><input id="email" type="email" autocomplete="username" required><label for="password">Admin password</label><input id="password" type="password" autocomplete="current-password" required><p><button class="btn" type="submit">Secure Login</button> <button class="btn secondary" id="forgotPassword" type="button">Forgot password?</button> <a class="btn secondary" href="recover.html" style="display:inline-block;text-decoration:none">Admin recovery</a></p></form><form id="resetForm" class="hidden"><label for="newPassword">New password</label><input id="newPassword" type="password" minlength="12" autocomplete="new-password" required><label for="confirmPassword">Confirm new password</label><input id="confirmPassword" type="password" minlength="12" autocomplete="new-password" required><p><button class="btn" type="submit">Update password</button></p></form><div id="loginMessage" class="status hidden" role="status"></div></div></div>
 <div id="app" class="layout hidden"><aside class="sidebar"><div class="brand"><img src="../anvika-logo.jpg" alt="ANVIKA"><span>ADMIN</span></div><nav>
