@@ -578,13 +578,6 @@ header .links a{
 @media(prefers-reduced-motion:reduce){.anvika-faq-item,.anvika-faq-item summary:after{transition:none}}
 
 
-/* Public language selector */
-.public-language-wrap{display:flex;align-items:center;gap:8px;flex-wrap:nowrap}
-.public-language-label{display:flex;align-items:center;gap:5px;color:var(--navy,#142b49);font-size:.78rem;font-weight:800;white-space:nowrap}
-.public-language-select{min-width:105px;max-width:130px;padding:9px 27px 9px 10px;border:1px solid #d8c48e;border-radius:9px;background:#fff;color:#172e4b;font:700 .8rem inherit;cursor:pointer;box-shadow:0 2px 8px rgba(16,33,61,.06)}
-.public-language-select:focus{outline:3px solid rgba(197,164,94,.25);border-color:#b9954b}
-@media(max-width:850px){.public-language-wrap{gap:6px}.public-language-label span{display:none}.public-language-select{min-width:90px;padding:8px 20px 8px 7px;font-size:.74rem}}
-@media(max-width:520px){.public-language-wrap{width:100%;justify-content:flex-end}.public-language-select{min-width:95px}}
 </style>
 <style>
 #managed-careers .career-application-panel,#managed-careers #career-application-panel{background:#fffdf9;border:1px solid #ddd4c4;box-shadow:0 16px 40px #172b4510}
@@ -615,7 +608,7 @@ header .links a{
 <header><div class="wrap nav">
   <a class="brand" href="#home"><span class="mark"><img src="anvika-logo.jpg" alt="ANVIKA logo"></span><span>ANVIKA<small>INTEGRATED FACILITY MANAGEMENT</small></span></a>
   <button class="menu-toggle" id="mobileMenuToggle" type="button" aria-expanded="false" aria-controls="publicNav">Menu ☰</button><nav class="links" id="publicNav"><a href="#home">Home</a><a href="#services">Services</a><a href="#service-areas">Service Areas</a><a href="#about">About</a><a href="#gallery">Gallery</a><a href="#managed-careers">Careers</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav>
-  <div class="public-language-wrap"><label class="public-language-label" for="publicLanguageSelect" aria-label="Choose website language">🌐 <span>Language</span></label><select id="publicLanguageSelect" class="public-language-select" aria-label="Choose website language"><option value="en">English</option><option value="hi">हिन्दी</option></select><a class="btn" href="admin/">Admin Login</a></div>
+  <div style="display:flex;align-items:center;gap:10px"><a class="btn" href="admin/">Admin Login</a></div>
 </div></header>
 
 <section class="newyear-banner" id="newyear-wish" aria-label="ANVIKA New Year greeting">
@@ -1151,74 +1144,5 @@ function applyAnvikaMaintenance(settings={}){
 
 </script>
 
-<script>
-/* ANVIKA_LANGUAGE_SWITCH_V1 */
-(function(){
- const select=document.getElementById('publicLanguageSelect');if(!select)return;
- const dict={
- '#publicLanguageSelect':'Language','#publicNav a[href="#home"]':'होम','#publicNav a[href="#services"]':'सेवाएँ','#publicNav a[href="#service-areas"]':'सेवा क्षेत्र','#publicNav a[href="#about"]':'हमारे बारे में','#publicNav a[href="#gallery"]':'गैलरी','#publicNav a[href="#managed-careers"]':'करियर','#publicNav a[href="#faq"]':'अक्सर पूछे जाने वाले प्रश्न','#publicNav a[href="#contact"]':'संपर्क',
- '#mobileMenuToggle':'मेन्यू ☰','#site-hero-eyebrow':'विश्वसनीय लोग। बेहतर प्रबंधित स्थान।','#site-hero-title':'फैसिलिटी मैनेजमेंट<br><span>बोकारो, झारखंड में।</span>','#site-hero-text':'अस्पतालों, कार्यालयों और व्यावसायिक प्रतिष्ठानों के लिए पेशेवर एकीकृत सुविधा प्रबंधन सेवाएँ। हम स्वच्छ, व्यवस्थित और अच्छी तरह रखरखाव वाले वातावरण पर ध्यान देते हैं.','.hero-actions .btn':'सेवा के लिए पूछताछ करें','.hero-actions .btn-outline':'सेवाएँ देखें','.hero-card>p':'एकीकृत सुविधा प्रबंधन','.hero-card .pill:nth-child(1)':'हाउसकीपिंग','.hero-card .pill:nth-child(2)':'मैनपावर','.hero-card .pill:nth-child(3)':'फैसिलिटी सहायता',
- '.trust-inner span:nth-of-type(1)':'स्वास्थ्य सेवा और अस्पताल','.trust-inner span:nth-of-type(2)':'कार्यालय और व्यावसायिक स्थान','.trust-inner span:nth-of-type(3)':'हाउसकीपिंग · मैनपावर · सुविधा सहायता',
- '#services .section-head .eyebrow':'हम क्या करते हैं','#services .section-head h2':'आपकी सुविधा के अनुसार सेवाएँ','#services .section-head p':'कार्यस्थलों को स्वच्छ, व्यवस्थित और सुचारू रखने के लिए व्यावहारिक सहायता सेवाएँ.','#site-services article:nth-child(1) h3':'हाउसकीपिंग और सफाई','#site-services article:nth-child(1) p':'अस्पतालों, कार्यालयों और व्यावसायिक स्थानों के लिए नियमित सफाई और हाउसकीपिंग सहायता.','#site-services article:nth-child(2) h3':'मैनपावर सप्लाई','#site-services article:nth-child(2) p':'फैसिलिटी संचालन, हाउसकीपिंग और अन्य सहायक भूमिकाओं के लिए कर्मचारी सहायता.','#site-services article:nth-child(3) h3':'एकीकृत सुविधा प्रबंधन','#site-services article:nth-child(3) p':'ग्राहकों के दैनिक सुविधा संचालन को सुचारू और कुशल बनाए रखने के लिए समन्वित सहायता.',
- '#service-areas .section-head .eyebrow':'हमारी सेवा कहाँ उपलब्ध है','#service-areas .section-head h2':'चास और बोकारो में हाउसकीपिंग एवं सुविधा सहायता','#service-areas .section-head p':'ANVIKA चास और बोकारो, झारखंड में ग्राहकों के स्थान पर हाउसकीपिंग, मैनपावर सप्लाई और सुविधा प्रबंधन सहायता प्रदान करता है। प्रत्येक आवश्यकता के अनुसार सेवा का दायरा, कर्मचारी और समय-सारणी तय की जाती है.','#service-areas .cards article:nth-child(1) p':'चास में अस्पतालों, कार्यालयों और व्यावसायिक प्रतिष्ठानों के लिए ऑन-साइट हाउसकीपिंग, सफाई और सुविधा सहायता.','#service-areas .cards article:nth-child(2) p':'परियोजना की आवश्यकता के अनुसार बोकारो के स्थानीय व्यवसायों और संस्थानों के लिए मैनपावर और सुविधा प्रबंधन सहायता.','#service-areas .cards article:nth-child(3) h3':'आसपास के क्षेत्र','#service-areas .cards article:nth-child(3) p':'चास या बोकारो से बाहर सहायता चाहिए? स्थान और आवश्यक कर्मचारियों की उपलब्धता जानने के लिए हमारी टीम से संपर्क करें.',
- '#about .eyebrow':'ANVIKA के बारे में','#about h2':'विश्वसनीय सुविधा सहायता के लिए प्रतिबद्ध।','#site-about-text':'ANVIKA Integrated Facility Management बोकारो, झारखंड में स्थित सेवा-केंद्रित व्यवसाय है। हम स्वास्थ्य संस्थानों, कार्यालयों और व्यावसायिक प्रतिष्ठानों को भरोसेमंद हाउसकीपिंग, मैनपावर और सुविधा प्रबंधन सेवाओं से सहायता देने का लक्ष्य रखते हैं.','#about .checks .check:nth-child(1)':'सेवा-केंद्रित दृष्टिकोण','#about .checks .check:nth-child(2)':'पेशेवर समन्वय','#about .checks .check:nth-child(3)':'निर्धारित कार्य प्रक्रियाएँ','#about .checks .check:nth-child(4)':'ग्राहक-केंद्रित सहायता','#about .about-panel .eyebrow':'हमारी प्रतिबद्धता','#about .about-panel h3':'स्वच्छ स्थान। समन्वित टीमें। भरोसेमंद सहायता।','#about .about-panel p':'हम ग्राहकों की सुविधा संबंधी आवश्यकताओं को समझकर सहमत मानकों, समय-सारणी और जिम्मेदारियों के अनुसार सेवाएँ प्रदान करते हैं.',
- '#gallery .section-head .eyebrow':'हमारा काम','#gallery .section-head h2':'ANVIKA फोटो गैलरी','#gallery .section-head p':'हमारी सुविधा प्रबंधन, हाउसकीपिंग और सहायता सेवाओं को देखें.','.cta-box h2':'क्या आपको भरोसेमंद सुविधा सहायता चाहिए?','.cta-box p':'हमें अपनी सुविधा और आवश्यक सेवाओं के बारे में बताएँ.','.cta-box .btn':'ANVIKA से संपर्क करें',
- '#contact .section-head .eyebrow':'संपर्क','#contact .section-head h2':'आइए आपकी आवश्यकताओं पर चर्चा करें','#contact .section-head p':'हाउसकीपिंग, मैनपावर या सुविधा प्रबंधन संबंधी पूछताछ के लिए संपर्क करें.','#contact .contact-info .contact-line:nth-child(2) b':'व्यवसाय','#contact .contact-info .contact-line:nth-child(3) b':'स्थान','#contact .contact-info .contact-line:nth-child(4) b':'फोन','#contact .contact-info .contact-line:nth-child(5) b':'ईमेल','#contact .contact-info .contact-line:nth-child(6) b':'सेवाएँ','#enquiry-form button':'पूछताछ भेजें',
- '#faq .anvika-faq-kicker':'हम आपकी सहायता के लिए हैं','#faq .anvika-faq-heading h2':'अच्छे सवाल। स्पष्ट जवाब।','#faq .anvika-faq-heading p':'ANVIKA के साथ काम करने और सेवाओं से लेकर कस्टम कोटेशन तक की जानकारी यहाँ पाएँ.','#faq .anvika-faq-aside-label':'ANVIKA सहायता','#faq .anvika-faq-aside h3':'क्या आपको और जानकारी चाहिए?','#faq .anvika-faq-aside p':'अपनी सुविधा, स्थान और आवश्यकताओं के बारे में बताएँ। हमारी टीम सही सेवा समझने में आपकी मदद करेगी.','#faq .anvika-faq-aside a':'हमारी टीम से चैट करें ↗','#faq .anvika-faq-topline span:first-child':'अक्सर पूछे जाने वाले प्रश्न','#faq .anvika-faq-topline span:last-child':'हमारी टीम के जवाब',
- '#client-feedback .section-head .eyebrow':'आपकी राय हमारे लिए महत्वपूर्ण है','#client-feedback .section-head h2':'ANVIKA के साथ आपका अनुभव कैसा रहा?','#client-feedback .section-head p':'आपकी प्रतिक्रिया हमें हर दिन बेहतर सेवा देने के लिए प्रेरित करती है.','#client-feedback .card h3':'आपका अनुभव हमारे लिए महत्वपूर्ण है!','.email-float .email-label':'हमें ईमेल करें'
- };
- const attrs={'#enquiry-form input[name="name"]':['placeholder','Your name','आपका नाम'],'#enquiry-form input[name="phone"]':['placeholder','Enter 10-digit number','10 अंकों का मोबाइल नंबर दर्ज करें'],'#enquiry-form input[name="email"]':['placeholder','Your email address','आपका ईमेल पता'],'#enquiry-form input[name="organisation"]':['placeholder','Hospital / Company name','अस्पताल / कंपनी का नाम'],'#enquiry-form textarea[name="requirement"]':['placeholder','Tell us about your service requirement','अपनी सेवा की आवश्यकता बताएँ']};
- const originals=new Map();
- function apply(lang){const hi=lang==='hi';document.documentElement.lang=hi?'hi':'en';Object.entries(dict).forEach(([sel,translated])=>{const el=document.querySelector(sel);if(!el)return;if(!originals.has(sel))originals.set(sel,el.innerHTML);el.innerHTML=hi?translated:originals.get(sel)});Object.entries(attrs).forEach(([sel,[attr,en,hn]])=>{const el=document.querySelector(sel);if(!el)return;const key=sel+'|'+attr;if(!originals.has(key))originals.set(key,el.getAttribute(attr)||en);el.setAttribute(attr,hi?hn:originals.get(key))});try{localStorage.setItem('anvika-site-language',lang)}catch(e){}}
- select.addEventListener('change',()=>apply(select.value));
- let saved='en';try{saved=localStorage.getItem('anvika-site-language')==='hi'?'hi':'en'}catch(e){}select.value=saved;apply(saved);
- window.ANVIKA_setLanguage=lang=>{select.value=lang==='hi'?'hi':'en';apply(select.value)};
-})();
-</script>
-<script>
-/* ANVIKA bilingual extension: default FAQ, career and feedback labels */
-(function(){
- const selector=document.getElementById('publicLanguageSelect');if(!selector)return;
- const translations=[
- ['#newyear-art div div:last-child','WELCOME THE NEW YEAR','नववर्ष का स्वागत है'],
- ['#service-areas .cards article:nth-child(1) h3','Chas','चास'],['#service-areas .cards article:nth-child(2) h3','Bokaro','बोकारो'],
- ['#careerApplicationForm label[for="careerApplicantName"]','Full Name *','पूरा नाम *'],['#careerApplicationForm label[for="careerApplicantPhone"]','Mobile Number *','मोबाइल नंबर *'],['#careerApplicationForm label[for="careerApplicantEmail"]','Email Address *','ईमेल पता *'],['#careerApplicationForm label','Qualification *','योग्यता *'],['#careerApplicationForm label[for="careerResumeFile"]','Upload Resume / CV * (PDF, DOC, DOCX, JPG, PNG · max 10 MB)','रिज़्यूमे / CV अपलोड करें * (PDF, DOC, DOCX, JPG, PNG · अधिकतम 10 MB)'],['#careerApplicationForm .full small.help','Choose your resume file directly from your mobile or computer.','अपने मोबाइल या कंप्यूटर से सीधे रिज़्यूमे फ़ाइल चुनें।'],['#careerApplicationForm button[type="submit"]','Submit Application →','आवेदन जमा करें →'],
- ['#publicFeedbackForm label[for="feedbackName"]','Your name *','आपका नाम *'],['#publicFeedbackForm label[for="feedbackOrg"]','Organisation / Company (optional)','संस्था / कंपनी (वैकल्पिक)'],['#publicFeedbackForm label:nth-of-type(3)','Your rating *','आपकी रेटिंग *'],['#publicFeedbackForm label[for="feedbackText"]','Your feedback *','आपकी प्रतिक्रिया *'],['#publicFeedbackForm button[type="submit"]','Submit Feedback','प्रतिक्रिया भेजें'],['#approvedFeedback .section-head h2','What Our Clients Say','हमारे ग्राहक क्या कहते हैं'],
- ['#contact .contact-line:nth-child(1) b','Business','व्यवसाय'],['#contact .contact-line:nth-child(2) b','Location','स्थान'],['#contact .contact-line:nth-child(3) b','Phone','फ़ोन'],['#contact .contact-line:nth-child(4) b','Email','ईमेल'],['#contact .contact-line:nth-child(5) b','Services','सेवाएँ'],
- ['#careerApplicationForm input[name="qualification"]','e.g. Graduate / 12th','जैसे स्नातक / 12वीं'],['#careerApplicationForm input[name="experience"]','e.g. 2 years / Fresher','जैसे 2 वर्ष / फ्रेशर'],['#careerApplicationForm input[name="current_location"]','City, State','शहर, राज्य'],['#careerApplicationForm textarea[name="message"]','Tell us briefly about yourself','अपने बारे में संक्षेप में बताएँ'],['#feedbackName','Enter your name','अपना नाम दर्ज करें'],['#feedbackOrg','Company or organisation','कंपनी या संस्था'],['#feedbackText','Tell us about your experience...','अपने अनुभव के बारे में बताएँ...']
- ];
- const attrs=[
- ['#careerApplicationForm input[name="qualification"]','placeholder','e.g. Graduate / 12th','जैसे स्नातक / 12वीं'],['#careerApplicationForm input[name="experience"]','placeholder','e.g. 2 years / Fresher','जैसे 2 वर्ष / फ्रेशर'],['#careerApplicationForm input[name="current_location"]','placeholder','City, State','शहर, राज्य'],['#careerApplicationForm textarea[name="message"]','placeholder','Tell us briefly about yourself','अपने बारे में संक्षेप में बताएँ'],['#feedbackName','placeholder','Enter your name','अपना नाम दर्ज करें'],['#feedbackOrg','placeholder','Company or organisation','कंपनी या संस्था'],['#feedbackText','placeholder','Tell us about your experience...','अपने अनुभव के बारे में बताएँ...']
- ];
- const faq={
- 'Which services does ANVIKA provide?':'ANVIKA कौन-कौन सी सेवाएँ प्रदान करता है?',
- 'ANVIKA provides integrated facility management, housekeeping, deep cleaning and trained manpower support for hospitals, offices and commercial facilities.':'ANVIKA अस्पतालों, कार्यालयों और व्यावसायिक संस्थानों के लिए एकीकृत सुविधा प्रबंधन, हाउसकीपिंग, डीप क्लीनिंग और प्रशिक्षित मैनपावर सहायता प्रदान करता है।',
- 'Which locations does ANVIKA serve?':'ANVIKA किन क्षेत्रों में सेवाएँ प्रदान करता है?',
- 'We serve clients in Chas and Bokaro, Jharkhand. For nearby locations, please contact our team to confirm availability.':'हम झारखंड के चास और बोकारो में सेवाएँ प्रदान करते हैं। आसपास के क्षेत्रों में उपलब्धता जानने के लिए हमारी टीम से संपर्क करें।',
- 'Can I request housekeeping services for a hospital or office?':'क्या मैं अस्पताल या कार्यालय के लिए हाउसकीपिंग सेवा ले सकता हूँ?',
- 'Yes. Share your facility type, location and service requirements with us. Our team will review the scope and discuss a suitable service plan.':'हाँ। अपनी सुविधा का प्रकार, स्थान और सेवा की आवश्यकता बताएँ। हमारी टीम जानकारी की समीक्षा करके उपयुक्त सेवा योजना पर चर्चा करेगी।',
- 'How can I request a quotation?':'मैं कोटेशन कैसे प्राप्त कर सकता हूँ?',
- 'Call +91 82280 15480 or submit the enquiry form on our website. Please include your location and the services you need.':'+91 82280 15480 पर कॉल करें या वेबसाइट पर पूछताछ फ़ॉर्म भरें। कृपया अपना स्थान और आवश्यक सेवाएँ बताएँ।',
- 'Can ANVIKA provide trained manpower?':'क्या ANVIKA प्रशिक्षित मैनपावर उपलब्ध करा सकता है?',
- 'Yes. Manpower requirements are assessed according to the role, number of staff, site needs and project schedule.':'हाँ। कर्मचारियों की भूमिका, संख्या, साइट की आवश्यकता और परियोजना की समय-सारणी के अनुसार मैनपावर की व्यवस्था का आकलन किया जाता है।',
- 'How can I contact ANVIKA?':'मैं ANVIKA से कैसे संपर्क कर सकता हूँ?',
- 'Call +91 82280 15480, email info.anvikafm@gmail.com or use the website enquiry form.':'+91 82280 15480 पर कॉल करें, info.anvikafm@gmail.com पर ईमेल करें या वेबसाइट का पूछताछ फ़ॉर्म इस्तेमाल करें।'
- };
- const originals=new Map(),attributeOriginals=new Map(),faqOriginals=new WeakMap();
- translations.forEach(([sel,en])=>{const el=document.querySelector(sel);if(el)originals.set(sel,el.innerHTML)});
- attrs.forEach(([sel,attr,en])=>{const el=document.querySelector(sel);if(el)attributeOriginals.set(sel+'|'+attr,el.getAttribute(attr)||en)});
- function apply(){
-  const hi=selector.value==='hi';translations.forEach(([sel,en,hn])=>{const el=document.querySelector(sel);if(el&&hn)el.innerHTML=hi?hn:(originals.get(sel)??en)});
-  attrs.forEach(([sel,attr,en,hn])=>{const el=document.querySelector(sel);if(el)el.setAttribute(attr,hi?hn:(attributeOriginals.get(sel+'|'+attr)??en))});
-  document.querySelectorAll('#publicFaqList .anvika-faq-item').forEach(item=>{const q=item.querySelector('summary span:nth-child(2)'),a=item.querySelector('.anvika-faq-answer');if(!q||!a)return;if(!faqOriginals.has(item))faqOriginals.set(item,{q:q.textContent,a:a.textContent});const original=faqOriginals.get(item);q.textContent=hi?(faq[original.q]||original.q):original.q;a.textContent=hi?(faq[original.a]||original.a):original.a});
-  const more=document.getElementById('publicFaqMore');if(more){const label=more.querySelector('span');if(label){const count=Math.max(0,document.querySelectorAll('#publicFaqList .anvika-faq-item').length-5);label.textContent=more.getAttribute('aria-expanded')==='true'?(hi?'कम दिखाएँ ↑':'Show Less ↑'):(hi?'और प्रश्न ('+count+') ↓':'More Questions ('+count+') ↓')}}
- }
- selector.addEventListener('change',apply);
- // Watch only direct FAQ-list changes. Watching all descendants caused apply()
- // to observe its own text updates and repeatedly re-run, slowing the page.
- const faqRoot=document.getElementById('publicFaqList');
- if(faqRoot)new MutationObserver(()=>apply()).observe(faqRoot,{childList:true,subtree:false});
- apply();
-})();
-</script>
+
 </body></html>
