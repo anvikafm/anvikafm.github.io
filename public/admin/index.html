@@ -1262,6 +1262,17 @@ function makeExportDoc(scope,publicHtml){
  }
  return publicHtml||'<!doctype html><html><head><meta charset="utf-8"><title>'+title+'</title></head><body><h1>'+title+'</h1><p>Open '+location.origin+'/ to view the current public website.</p></body></html>';
 }
+function makePublicWebsiteGuide(publicHtml){
+ const doc=new DOMParser().parseFromString(publicHtml,'text/html'),rows=[];
+ doc.querySelectorAll('main section,body>section,section').forEach((section,index)=>{
+  const heading=section.querySelector('h1,h2,h3,h4'),title=(heading?.textContent||section.id||'Website Section '+(index+1)).trim();
+  const detail=(section.innerText||section.textContent||'').replace(/\s+/g,' ').trim();
+  if(detail)rows.push([title,detail+'\n\nVisitor experience: This section helps visitors understand ANVIKA, explore its services and take the next useful step.']);
+ });
+ const thoughts=['People do not just look for a service; they look for a team they can trust.','Clear information is a form of respect: it saves the visitor time.','A thoughtful first impression makes it easier to begin a lasting relationship.','The best website guides a visitor from curiosity to confidence.','Consistency in every detail is how a professional promise becomes trust.'];
+ const chapters=rows.map((row,index)=>[row[0],row[1]+'\n\nANVIKA thought: “'+thoughts[index%thoughts.length]+'”']);
+ return buildExportDocument('ANVIKA Public Website — Visitor & Page Guide','A complete reading guide to the public-facing ANVIKA website, with section explanations and business thoughts.',chapters,'This guide follows the visitor-facing website from first impression to enquiry. Use it alongside the live website at '+location.origin+'/ to review content, clarity and presentation.');
+}
 function makeCsv(scope,html){
  const rows=[['Section','Details']];
  if(scope==='admin')exportGuideData().forEach(x=>rows.push(x));
@@ -1335,13 +1346,18 @@ async function performCompleteWebsiteExport(){
   }
   const adminGuide=makeExportDoc('admin');
   const publicSource=await (await fetch(new URL('../index.html',location.href).href,{cache:'no-store'})).text();
+  const publicPage=await capturePublicWebsite();
+  if(!publicPage)throw new Error('Public page snapshot could not be prepared for the backup.');
+  const publicGuide=makePublicWebsiteGuide(publicPage);
+  zip.file(root+'Public-Website/Complete-Page-Export.html',publicPage);
+  zip.file(root+'Public-Website/Visitor-Guide.html',publicGuide);
   zip.file(root+'Admin-Panel/Module-Guide.html',adminGuide);
   zip.file(root+'Admin-Panel/Modules.csv',makeCsv('admin',adminGuide));
   zip.file(root+'Public-Website/Sections.csv',makeCsv('public',publicSource));
   zip.file(root+'README.txt',
    'ANVIKA COMPLETE WEBSITE SOURCE BACKUP\n\n'+
    'Included in this single ZIP:\n'+included.map(x=>'- '+x).join('\n')+
-   '\n- Admin-Panel/Module-Guide.html and Modules.csv\n- Public-Website/Sections.csv\n\n'+
+   '\n- Admin-Panel/Module-Guide.html and Modules.csv\n- Public-Website/Sections.csv\n- Public-Website/Complete-Page-Export.html\n- Public-Website/Visitor-Guide.html\n\n'+
    'The Admin and Public website HTML source pages are both included. Extract this ZIP to keep a local source backup. To publish changes, use the original GitHub Pages repository and its deployment workflow.\n\n'+
    'Not included: passwords, authenticated sessions, private enquiries/customer records, Supabase database tables, Supabase secrets, or cloud-uploaded gallery/owner/career media. Those are stored separately in Supabase and must be backed up separately. External libraries still load from their configured CDNs.\n'+
    (missing.length?'Optional files not found during export:\n'+missing.map(x=>'- '+x).join('\n'):'All listed optional site assets were included.')+
@@ -1389,10 +1405,10 @@ async function performExport(scope,format){
   }
   if(format==='zip'){await performCompleteWebsiteExport();return;}
   const payload=await captureCompleteExportPayload();
-  if(format==='pdf'){printExportHtml(payload.guide);return;}
+  if(format==='pdf'){printExportHtml(buildCompletePrintDocument(payload));return;}
   if(format==='html'){downloadBlob(new Blob([payload.combined],{type:'text/html;charset=utf-8'}),name+'.html');return;}
   if(format==='word'){
-   downloadBlob(new Blob([payload.guide],{type:'application/msword'}),name+'-Handbook.doc');return;
+   downloadBlob(new Blob([payload.combined],{type:'application/msword'}),name+'-Complete-Handbook.doc');return;
   }
   if(format==='csv'){
    const adminRows=exportGuideData();
