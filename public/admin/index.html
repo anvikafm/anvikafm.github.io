@@ -369,7 +369,7 @@ label{color:#30425c;font-size:.86rem;letter-spacing:.01em}
 <section id="tab-export" class="section"><div class="main-card"><h2>Website Export Centre</h2><p class="help">Select a module and export it in the format you need. Each export is prepared as a readable, shareable document.</p><div id="websiteExportTools"><h2>Website Export Centre</h2><p class="help">Select a module and export it in the format you need. Each export is prepared as a readable, shareable document.</p><div class="form-grid" style="margin-top:16px">
 <div class="main-card" style="margin:0;border:1px solid var(--line)"><h3 style="margin:0 0 8px">1. Admin Panel — Complete Module Guide</h3><p class="help">Admin login guide, all dashboard modules, purpose of each option and step-by-step usage instructions. No passwords or private records are included.</p><div class="row" style="gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn export-action" data-scope="admin" data-format="pdf">Print / PDF</button><button class="btn secondary export-action" data-scope="admin" data-format="word">Word</button><button class="btn secondary export-action" data-scope="admin" data-format="html">HTML / Code</button><button class="btn secondary export-action" data-scope="admin" data-format="csv">Google Sheets (CSV)</button><button class="btn secondary export-action" data-scope="admin" data-format="zip">ZIP Bundle</button><button class="btn secondary export-action" data-scope="admin" data-format="link">Copy Link</button></div></div>
 <div class="main-card" style="margin:0;border:1px solid var(--line)"><h3 style="margin:0 0 8px">2. Public Website — Complete Page Export</h3><p class="help">A snapshot of the public website sections, text, services, FAQ, gallery and contact details as currently published.</p><div class="row" style="gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn export-action" data-scope="public" data-format="pdf">Print / PDF</button><button class="btn secondary export-action" data-scope="public" data-format="word">Word</button><button class="btn secondary export-action" data-scope="public" data-format="html">HTML / Code</button><button class="btn secondary export-action" data-scope="public" data-format="csv">Google Sheets (CSV)</button><button class="btn secondary export-action" data-scope="public" data-format="zip">ZIP Bundle</button><button class="btn secondary export-action" data-scope="public" data-format="link">Copy Link</button></div><a href="../" target="_blank" rel="noopener" style="display:inline-block;margin-top:12px">Open live public website ↗</a></div>
-<div class="main-card" style="margin:0;border:2px solid var(--gold);background:linear-gradient(135deg,#fffdf7,#fff);"><h3 style="margin:0 0 8px">3. Complete Website Backup — Admin + Public Together</h3><p class="help">Ek hi ZIP file mein complete Admin Panel source page, Admin module guide, current Public Website snapshot aur dono ke CSV reference files. Backup ko apne computer mein safely store kar sakte hain.</p><div class="row" style="gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn export-action" data-scope="complete" data-format="zip">⇩ Download Complete Website ZIP</button></div><div id="completeWebsiteExportStatus" class="help" role="status" style="margin-top:10px">Includes website page files and guides. Private enquiries, passwords, login sessions and cloud-uploaded media files are not included.</div></div>
+<div class="main-card" style="margin:0;border:2px solid var(--gold);background:linear-gradient(135deg,#fffdf7,#fff);"><h3 style="margin:0 0 8px">3. Complete Website Backup — Admin + Public Together</h3><p class="help">Ek hi ZIP file mein Admin Panel + Public Website ke original HTML source, admin recovery page, logo/poster assets, privacy, sitemap, robots files, module guide aur CSV references. Dono websites ka one-click combined backup.</p><div class="row" style="gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn export-action" data-scope="complete" data-format="zip">⇩ Download Complete Website ZIP</button></div><div id="completeWebsiteExportStatus" class="help" role="status" style="margin-top:10px">One ZIP for Admin + Public together. Includes source pages and available public assets. Passwords, login sessions, private enquiries, Supabase database contents and cloud gallery uploads are excluded.</div></div>
 </div><p class="help" style="margin-top:14px">ZIP includes HTML, Word-compatible DOC and CSV. CSV can be opened or imported into Google Sheets; it does not create a Google Drive file automatically. Copy Link copies the live Admin Guide URL or public website URL. Admin exports exclude passwords and private customer records. Uploaded files and live database records are stored separately.</p></div></div></section><section id="tab-logo" class="section">
 <div class="main-card"><h2>Website Logo Manager</h2><p class="help">Yahan se aap jab chahein ANVIKA ka logo badal sakte hain. Naya logo save hote hi public website ke header aur Company Profile panel mein update ho jayega. Baaki website content nahi badlega.</p>
 <div class="uploadbox"><label for="brandLogoFile">Choose new logo (PNG, JPG, WEBP · max 5 MB)</label><input id="brandLogoFile" type="file" accept="image/png,image/jpeg,image/webp"><div class="owner-upload-preview"><img id="brandLogoPreview" alt="Logo preview" class="hidden" style="object-fit:contain;border-radius:12px"><p class="help" id="brandLogoHint">Current logo preview will appear here. Choose a new image to preview it before saving.</p></div><div id="brandLogoStatus" class="status hidden" role="status"></div><button class="btn" id="saveBrandLogo" type="button" disabled>Save & Publish Logo</button><button class="btn secondary" id="reloadBrandLogo" type="button">Refresh current logo</button></div>
@@ -1202,24 +1202,50 @@ async function performCompleteWebsiteExport(){
  const status=$('completeWebsiteExportStatus'),button=document.querySelector('[data-scope="complete"][data-format="zip"]');
  if(!window.JSZip)throw new Error('ZIP library is loading. Please try again in a moment.');
  if(button){button.disabled=true;button.textContent='Preparing complete backup…';}
- if(status)status.textContent='Capturing public website and preparing Admin Panel files…';
+ const zip=new JSZip(),root='ANVIKA-Complete-Website-Backup/';
+ const files=[
+  {path:'Admin-Panel/index.html',url:new URL('index.html',location.href),required:true},
+  {path:'Admin-Panel/recover.html',url:new URL('recover.html',location.href),required:true},
+  {path:'Public-Website/index.html',url:new URL('../index.html',location.href),required:true},
+  {path:'Public-Website/privacy.html',url:new URL('../privacy.html',location.href),required:false},
+  {path:'Public-Website/anvika-logo.jpg',url:new URL('../anvika-logo.jpg',location.href),required:false},
+  {path:'Public-Website/daily-poster.svg',url:new URL('../daily-poster.svg',location.href),required:false},
+  {path:'Public-Website/robots.txt',url:new URL('../robots.txt',location.href),required:false},
+  {path:'Public-Website/sitemap.xml',url:new URL('../sitemap.xml',location.href),required:false},
+  {path:'Public-Website/anvika-sitemap.xml',url:new URL('../anvika-sitemap.xml',location.href),required:false}
+ ];
+ const included=[],missing=[];
  try{
-  const publicHtml=await capturePublicWebsite();
-  if(!publicHtml)throw new Error('Public website snapshot could not be captured. Please allow pop-ups and retry.');
-  const response=await fetch(location.pathname,{cache:'no-store',credentials:'same-origin'});
-  if(!response.ok)throw new Error('Could not read the Admin Panel page source (HTTP '+response.status+').');
-  const adminSource=await response.text();
+  if(status)status.textContent='Reading Admin and Public website source files…';
+  for(const file of files){
+   try{
+    const response=await fetch(file.url.href,{cache:'no-store',credentials:'same-origin'});
+    if(!response.ok)throw new Error('HTTP '+response.status);
+    const blob=await response.blob();
+    zip.file(root+file.path,blob);
+    included.push(file.path);
+   }catch(error){
+    if(file.required)throw new Error('Required file '+file.path+' could not be exported ('+error.message+').');
+    missing.push(file.path);
+   }
+  }
   const adminGuide=makeExportDoc('admin');
-  const zip=new JSZip();
-  zip.file('ANVIKA-Complete-Website-Backup/Admin-Panel/index.html',adminSource);
-  zip.file('ANVIKA-Complete-Website-Backup/Admin-Panel/Module-Guide.html',adminGuide);
-  zip.file('ANVIKA-Complete-Website-Backup/Public-Website/index.html',publicHtml);
-  zip.file('ANVIKA-Complete-Website-Backup/Admin-Panel/Modules.csv',makeCsv('admin',adminGuide));
-  zip.file('ANVIKA-Complete-Website-Backup/Public-Website/Sections.csv',makeCsv('public',publicHtml));
-  zip.file('ANVIKA-Complete-Website-Backup/README.txt','ANVIKA COMPLETE WEBSITE BACKUP\\n\\nIncluded:\\n- Admin-Panel/index.html: Admin Panel page source.\\n- Admin-Panel/Module-Guide.html: admin module usage guide.\\n- Public-Website/index.html: captured public page snapshot.\\n- CSV reference files for both areas.\\n\\nTo use: extract this ZIP. Open Public-Website/index.html to view the captured public snapshot. Admin-Panel/index.html is the website admin source page and normally requires the live Supabase configuration and authorised login to operate.\\n\\nNot included: passwords, authenticated sessions, private enquiries/customer records, Supabase database contents, storage credentials or cloud-uploaded gallery/media files. Relative assets may require the original website asset files or live site. This is a page/source backup, not a full Supabase database or hosting backup.');
-  const blob=await zip.generateAsync({type:'blob'});
-  downloadBlob(blob,'ANVIKA-Complete-Website-Admin-and-Public-'+new Date().toISOString().slice(0,10)+'.zip');
-  if(status)status.textContent='Complete Admin + Public website ZIP successfully prepared and downloaded.';
+  const publicSource=await (await fetch(new URL('../index.html',location.href).href,{cache:'no-store'})).text();
+  zip.file(root+'Admin-Panel/Module-Guide.html',adminGuide);
+  zip.file(root+'Admin-Panel/Modules.csv',makeCsv('admin',adminGuide));
+  zip.file(root+'Public-Website/Sections.csv',makeCsv('public',publicSource));
+  zip.file(root+'README.txt',
+   'ANVIKA COMPLETE WEBSITE SOURCE BACKUP\n\n'+
+   'Included in this single ZIP:\n'+included.map(x=>'- '+x).join('\n')+
+   '\n- Admin-Panel/Module-Guide.html and Modules.csv\n- Public-Website/Sections.csv\n\n'+
+   'The Admin and Public website HTML source pages are both included. Extract this ZIP to keep a local source backup. To publish changes, use the original GitHub Pages repository and its deployment workflow.\n\n'+
+   'Not included: passwords, authenticated sessions, private enquiries/customer records, Supabase database tables, Supabase secrets, or cloud-uploaded gallery/owner/career media. Those are stored separately in Supabase and must be backed up separately. External libraries still load from their configured CDNs.\n'+
+   (missing.length?'Optional files not found during export:\n'+missing.map(x=>'- '+x).join('\n'):'All listed optional site assets were included.')+
+   '\n\nGenerated: '+new Date().toISOString()+'\n');
+  if(status)status.textContent='Generating one combined Admin + Public ZIP…';
+  const blob=await zip.generateAsync({type:'blob',compression:'DEFLATE',compressionOptions:{level:6}});
+  downloadBlob(blob,'ANVIKA-Complete-Admin-and-Public-Website-'+new Date().toISOString().slice(0,10)+'.zip');
+  if(status)status.textContent='Complete combined ZIP downloaded. Included '+included.length+' source/asset files plus guides and CSV references.'+(missing.length?' Optional files skipped: '+missing.join(', '):'');
  }finally{
   if(button){button.disabled=false;button.textContent='⇩ Download Complete Website ZIP';}
  }
