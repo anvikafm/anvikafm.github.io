@@ -1595,43 +1595,21 @@ async function performExport(scope,format){
  #tab-enquiries #enquiriesList>.photo .actions .btn{flex:1 1 0!important;text-align:center}
 }
 
-/* ANVIKA Premium Customer Enquiries — navy & gold spreadsheet workspace */
-#tab-enquiries #enquiriesList{display:block!important;width:100%!important;max-width:100%!important;min-width:0!important;margin-top:16px!important}
-#tab-enquiries .enquiry-sheet-wrap{width:100%;max-width:100%;min-width:0;overflow:auto;border:1px solid #d5deea;border-radius:16px;background:#fff;box-shadow:0 12px 30px rgba(20,43,73,.09);overscroll-behavior:contain}
-#tab-enquiries .enquiry-sheet{width:100%;min-width:1320px;table-layout:fixed;border-collapse:separate;border-spacing:0;font-size:12px}
-#tab-enquiries .enquiry-sheet thead th{position:sticky;top:0;z-index:2;background:linear-gradient(135deg,#102744 0%,#1c3d63 100%);color:#fff;text-align:left;font-size:11px;font-weight:800;letter-spacing:.045em;text-transform:uppercase;padding:15px 11px;white-space:nowrap;border:0;border-right:1px solid rgba(255,255,255,.16);border-bottom:3px solid #c9a64b}
-#tab-enquiries .enquiry-sheet thead th:first-child{border-top-left-radius:0}
-#tab-enquiries .enquiry-sheet thead th:last-child{border-right:0}
-#tab-enquiries .enquiry-sheet tbody td{padding:13px 11px;border:0;border-right:1px solid #e1e7ef;border-bottom:1px solid #e1e7ef;vertical-align:middle;color:#34445b;line-height:1.5;overflow-wrap:anywhere;word-break:normal;background:transparent}
-#tab-enquiries .enquiry-sheet tbody td:last-child{border-right:0}
-#tab-enquiries .enquiry-sheet tbody tr:nth-child(odd){background:#fff}
-#tab-enquiries .enquiry-sheet tbody tr:nth-child(even){background:#f6f8fc}
-#tab-enquiries .enquiry-sheet tbody tr:hover{background:#fff9e9;box-shadow:inset 4px 0 #c9a64b}
-#tab-enquiries .enquiry-sheet tbody tr:last-child td{border-bottom:0}
-#tab-enquiries .enquiry-sheet th:nth-child(1),#tab-enquiries .enquiry-sheet td:nth-child(1){width:44px;text-align:center}
-#tab-enquiries .enquiry-sheet th:nth-child(2),#tab-enquiries .enquiry-sheet td:nth-child(2){width:105px}
-#tab-enquiries .enquiry-sheet th:nth-child(3),#tab-enquiries .enquiry-sheet td:nth-child(3){width:135px}
-#tab-enquiries .enquiry-sheet th:nth-child(4),#tab-enquiries .enquiry-sheet td:nth-child(4){width:145px}
-#tab-enquiries .enquiry-sheet th:nth-child(5),#tab-enquiries .enquiry-sheet td:nth-child(5){width:120px}
-#tab-enquiries .enquiry-sheet th:nth-child(6),#tab-enquiries .enquiry-sheet td:nth-child(6){width:175px}
-#tab-enquiries .enquiry-sheet th:nth-child(7),#tab-enquiries .enquiry-sheet td:nth-child(7){width:130px}
-#tab-enquiries .enquiry-sheet th:nth-child(8),#tab-enquiries .enquiry-sheet td:nth-child(8){width:205px}
-#tab-enquiries .enquiry-sheet th:nth-child(9),#tab-enquiries .enquiry-sheet td:nth-child(9){width:145px}
-#tab-enquiries .enquiry-sheet th:nth-child(10),#tab-enquiries .enquiry-sheet td:nth-child(10){width:160px}
-#tab-enquiries .enquiry-sheet .enq-number{color:#8290a2;text-align:center;font-variant-numeric:tabular-nums}
-#tab-enquiries .enquiry-sheet .enq-id{font-family:ui-monospace,monospace;font-weight:800;color:#967322;font-size:11px;white-space:nowrap}
-#tab-enquiries .enquiry-sheet .enq-customer{font-weight:800;color:#142b49}
-#tab-enquiries .enquiry-sheet select{display:block;width:100%;min-width:115px;max-width:100%;padding:9px 8px;border:1px solid #cbd5e1;border-radius:9px;background:#fff;color:#23364f;font-size:12px;font-weight:650}
-#tab-enquiries .enquiry-sheet .enquiry-save{display:block;margin-top:7px;padding:8px 13px;border:1px solid #c9a64b;border-radius:9px;background:linear-gradient(135deg,#e8d49a,#c9a64b);color:#172c48;font-size:11px;font-weight:800;white-space:nowrap}
-#tab-enquiries .enquiry-sheet .enquiry-save:disabled{opacity:.55;cursor:default}
-#tab-enquiries .enquiry-row-actions{display:flex;gap:6px;flex-wrap:wrap;min-width:0;align-items:center}
-#tab-enquiries .enquiry-row-actions .btn{padding:8px 10px;border-radius:9px;font-size:11px;font-weight:750;white-space:nowrap;min-width:58px;text-align:center}
-#tab-enquiries .enquiry-row-actions .btn.secondary{background:#fff;border:1px solid #d5deea;color:#183653;box-shadow:0 2px 5px rgba(20,43,73,.04)}
-#tab-enquiries .enquiry-row-actions .btn.secondary:hover{border-color:#c9a64b;background:#fffaf0}
-#tab-enquiries .enquiry-row-actions .enquiry-delete{border-color:#efcaca!important;color:#a33a3a!important;background:#fff7f7!important}
-#tab-enquiries .enquiry-row-actions .enquiry-delete:hover{background:#feecec!important;border-color:#d98c8c!important}
-@media(max-width:1100px){#tab-enquiries .enquiry-sheet{min-width:1320px}}
-@media(max-width:700px){#tab-enquiries .enquiry-sheet{min-width:1320px}#tab-enquiries .enquiry-sheet thead th{padding:13px 9px}#tab-enquiries .enquiry-sheet tbody td{padding:11px 9px}}
+/* ANVIKA Customer Enquiries — enforced wide premium table */
+#tab-enquiries .main-card{min-width:0!important}
+#tab-enquiries #enquiriesList{display:block!important;width:100%!important;max-width:100%!important;min-width:0!important;overflow:visible!important;margin-top:16px!important}
+#tab-enquiries .enquiry-sheet-wrap{display:block!important;position:relative!important;width:100%!important;max-width:100%!important;min-width:0!important;overflow-x:auto!important;overflow-y:hidden!important;scrollbar-width:thin;border:1px solid #d5deea!important;border-radius:16px!important;background:#fff!important;box-shadow:0 12px 30px rgba(20,43,73,.09)!important;overscroll-behavior-x:contain}
+#tab-enquiries table.enquiry-sheet{display:table!important;width:1500px!important;min-width:1500px!important;max-width:none!important;table-layout:fixed!important;border-collapse:separate!important;border-spacing:0!important;font-size:12px!important}
+#tab-enquiries table.enquiry-sheet thead{display:table-header-group!important}#tab-enquiries table.enquiry-sheet tbody{display:table-row-group!important}#tab-enquiries table.enquiry-sheet tr{display:table-row!important}#tab-enquiries table.enquiry-sheet th,#tab-enquiries table.enquiry-sheet td{display:table-cell!important;box-sizing:border-box!important}
+#tab-enquiries table.enquiry-sheet thead th{position:sticky!important;top:0!important;z-index:2!important;background:#142b49!important;color:#fff!important;text-align:left!important;font-size:11px!important;font-weight:800!important;letter-spacing:.04em!important;text-transform:uppercase!important;padding:14px 11px!important;white-space:nowrap!important;border:0!important;border-right:1px solid #405976!important;border-bottom:3px solid #c9a64b!important}
+#tab-enquiries table.enquiry-sheet tbody td{padding:13px 11px!important;border:0!important;border-right:1px solid #e1e7ef!important;border-bottom:1px solid #dce3ec!important;vertical-align:middle!important;color:#34445b!important;line-height:1.5!important;overflow-wrap:anywhere!important;word-break:normal!important;background:transparent}
+#tab-enquiries table.enquiry-sheet tbody tr:nth-child(even){background:#f5f7fb!important}#tab-enquiries table.enquiry-sheet tbody tr:hover{background:#fff8e8!important}
+#tab-enquiries table.enquiry-sheet th:nth-child(1),#tab-enquiries table.enquiry-sheet td:nth-child(1){width:50px!important}#tab-enquiries table.enquiry-sheet th:nth-child(2),#tab-enquiries table.enquiry-sheet td:nth-child(2){width:120px!important}#tab-enquiries table.enquiry-sheet th:nth-child(3),#tab-enquiries table.enquiry-sheet td:nth-child(3){width:155px!important}#tab-enquiries table.enquiry-sheet th:nth-child(4),#tab-enquiries table.enquiry-sheet td:nth-child(4){width:160px!important}#tab-enquiries table.enquiry-sheet th:nth-child(5),#tab-enquiries table.enquiry-sheet td:nth-child(5){width:130px!important}#tab-enquiries table.enquiry-sheet th:nth-child(6),#tab-enquiries table.enquiry-sheet td:nth-child(6){width:200px!important}#tab-enquiries table.enquiry-sheet th:nth-child(7),#tab-enquiries table.enquiry-sheet td:nth-child(7){width:145px!important}#tab-enquiries table.enquiry-sheet th:nth-child(8),#tab-enquiries table.enquiry-sheet td:nth-child(8){width:220px!important}#tab-enquiries table.enquiry-sheet th:nth-child(9),#tab-enquiries table.enquiry-sheet td:nth-child(9){width:155px!important}#tab-enquiries table.enquiry-sheet th:nth-child(10),#tab-enquiries table.enquiry-sheet td:nth-child(10){width:165px!important}
+#tab-enquiries table.enquiry-sheet .enq-id{font-family:ui-monospace,monospace!important;font-weight:800!important;color:#967322!important;white-space:nowrap!important}#tab-enquiries table.enquiry-sheet .enq-customer{font-weight:800!important;color:#142b49!important}
+#tab-enquiries table.enquiry-sheet select{display:block!important;width:100%!important;min-width:125px!important;max-width:100%!important;padding:9px 8px!important;border:1px solid #cbd5e1!important;border-radius:9px!important;background:#fff!important;color:#23364f!important;font-size:12px!important}
+#tab-enquiries table.enquiry-sheet .enquiry-save{display:block!important;margin-top:7px!important;padding:8px 13px!important;border:1px solid #c9a64b!important;border-radius:9px!important;background:#d9bd72!important;color:#172c48!important;font-size:11px!important;font-weight:800!important;white-space:nowrap!important}
+#tab-enquiries .enquiry-row-actions{display:flex!important;flex-direction:row!important;gap:6px!important;flex-wrap:nowrap!important;align-items:center!important;min-width:0!important}#tab-enquiries .enquiry-row-actions .btn{display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:0 0 auto!important;min-width:58px!important;padding:8px 10px!important;border-radius:9px!important;font-size:11px!important;font-weight:750!important;white-space:nowrap!important}#tab-enquiries .enquiry-row-actions .enquiry-delete{border:1px solid #efcaca!important;color:#a33a3a!important;background:#fff7f7!important}
+@media(max-width:700px){#tab-enquiries table.enquiry-sheet{width:1500px!important;min-width:1500px!important}}
 </style></head><body>${(new DOMParser()).parseFromString(html,'text/html').body.innerHTML}</body></html>`;
   downloadBlob(new Blob([word],{type:'application/msword'}),name+'.doc');return;
  }
