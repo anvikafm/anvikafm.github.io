@@ -1062,6 +1062,21 @@ function applyAnvikaMaintenance(settings={}){
      details.append(summary,answer);faqRoot.append(details);
     });
     const items=[...faqRoot.querySelectorAll('.anvika-faq-item')];
+    const existingMore=document.getElementById('publicFaqMore');
+    if(existingMore)existingMore.remove();
+    const moreButton=document.createElement('button');
+    moreButton.id='publicFaqMore';moreButton.type='button';moreButton.className='btn-outline';
+    moreButton.style.cssText='display:block;margin:20px auto 0;min-width:150px;padding:11px 22px;font-weight:800';
+    let expanded=false;
+    const updateFaqVisibility=()=>{
+      items.forEach((item,index)=>{item.hidden=!expanded&&index>=5;if(item.hidden)item.open=false});
+      moreButton.textContent=expanded?'Show Less ↑':'More Questions ('+Math.max(0,items.length-5)+') ↓';
+      moreButton.setAttribute('aria-expanded',String(expanded));
+      moreButton.hidden=items.length<=5;
+    };
+    moreButton.addEventListener('click',()=>{expanded=!expanded;updateFaqVisibility()});
+    faqRoot.insertAdjacentElement('afterend',moreButton);
+    updateFaqVisibility();
     items.forEach(item=>item.addEventListener('toggle',()=>{if(item.open)items.forEach(other=>{if(other!==item)other.open=false})}));
    }
    const testimonialRoot=document.getElementById('managed-testimonial-list');
