@@ -390,13 +390,27 @@ label{color:#30425c;font-size:.86rem;letter-spacing:.01em}
      <label for="maintenanceEndAt">Maintenance end date & time (India time)</label>
      <input id="maintenanceEndAt" name="maintenanceEndAt" type="datetime-local">
     </div>
-    <div class="full">
-     <label for="maintenanceTitle">Public notice heading</label>
-     <input id="maintenanceTitle" name="maintenanceTitle" maxlength="120" placeholder="Scheduled Website Maintenance">
+    <div>
+     <label for="maintenanceBrand">Public page brand label</label>
+     <input id="maintenanceBrand" name="maintenanceBrand" maxlength="80" placeholder="ANVIKA">
+    </div>
+    <div>
+     <label for="maintenanceTitle">Main heading</label>
+     <input id="maintenanceTitle" name="maintenanceTitle" maxlength="120" placeholder="We’ll Be Back Soon">
     </div>
     <div class="full">
-     <label for="maintenanceMessage">Reason / public notice message</label>
-     <textarea id="maintenanceMessage" name="maintenanceMessage" maxlength="1200" rows="4" placeholder="We are improving our website to serve you better. We apologise for the inconvenience."></textarea>
+     <label for="maintenanceMessage">Public maintenance message</label>
+     <textarea id="maintenanceMessage" name="maintenanceMessage" maxlength="1200" rows="4" placeholder="Our website is temporarily under maintenance while we make important improvements. Please visit us again shortly. We appreciate your patience."></textarea>
+    </div>
+    <div class="full">
+     <label for="maintenanceFooter">Company name / footer line</label>
+     <input id="maintenanceFooter" name="maintenanceFooter" maxlength="160" placeholder="ANVIKA Integrated Facility Management Private Limited">
+    </div>
+    <div class="full">
+     <label style="display:flex;align-items:center;gap:10px;font-weight:700">
+      <input id="maintenanceShowContact" name="maintenanceShowContact" type="checkbox" value="true" style="width:auto">
+      Public maintenance page par Contact ANVIKA button dikhayein
+     </label>
     </div>
     <div class="full">
      <label style="display:flex;align-items:center;gap:10px;font-weight:700">
@@ -412,6 +426,7 @@ label{color:#30425c;font-size:.86rem;letter-spacing:.01em}
     </div>
    </div>
   </form>
+  <p class="help" style="margin-top:12px">Public maintenance screen ka brand name, heading, message, company footer aur contact button yahin se customise kar sakte hain. Save karne ke baad changes public website par apply honge.</p>
   <div id="maintenanceSaveStatus" class="status hidden" role="status" style="margin-top:12px"></div>
   <div class="status" style="margin-top:16px">
    <b>Important</b><br>
@@ -737,8 +752,11 @@ function fillMaintenanceForm(){
  f.elements.maintenanceMode.value=settings.maintenanceMode||'live';
  f.elements.maintenanceStartAt.value=localDateTimeValue(settings.maintenanceStartAt);
  f.elements.maintenanceEndAt.value=localDateTimeValue(settings.maintenanceEndAt);
- f.elements.maintenanceTitle.value=settings.maintenanceTitle||'Scheduled Website Maintenance';
- f.elements.maintenanceMessage.value=settings.maintenanceMessage||'We are carrying out scheduled website maintenance to improve your experience. Please visit us again shortly.';
+ f.elements.maintenanceBrand.value=settings.maintenanceBrand||'ANVIKA';
+ f.elements.maintenanceTitle.value=settings.maintenanceTitle||'We’ll Be Back Soon';
+ f.elements.maintenanceMessage.value=settings.maintenanceMessage||'Our website is temporarily under maintenance while we make important improvements. Please visit us again shortly. We appreciate your patience.';
+ f.elements.maintenanceFooter.value=settings.maintenanceFooter||'ANVIKA Integrated Facility Management Private Limited';
+ f.elements.maintenanceShowContact.checked=settings.maintenanceShowContact===undefined?true:(settings.maintenanceShowContact===true||settings.maintenanceShowContact==='true');
  f.elements.publishMaintenanceNotice.checked=settings.publishMaintenanceNotice===undefined?true:(settings.publishMaintenanceNotice===true||settings.publishMaintenanceNotice==='true');
  renderMaintenanceStatus();
 }
@@ -785,10 +803,12 @@ async function saveMaintenanceSettings(modeOverride){
   if(endDate.getTime()-startDate.getTime()>31*24*60*60*1000)throw new Error('Ek schedule maximum 31 din ka rakhein.');
   startAt=startDate.toISOString();endAt=endDate.toISOString();
  }
- const title=f.elements.maintenanceTitle.value.trim()||'Scheduled Website Maintenance';
- const message=f.elements.maintenanceMessage.value.trim()||'We are carrying out website maintenance. Please visit us again shortly.';
- if(title.length>120||message.length>1200)throw new Error('Public notice text allowed limit se zyada hai.');
- const values={maintenanceMode:mode,maintenanceStartAt:startAt,maintenanceEndAt:endAt,maintenanceTitle:title,maintenanceMessage:message,publishMaintenanceNotice:f.elements.publishMaintenanceNotice.checked};
+ const brand=f.elements.maintenanceBrand.value.trim()||'ANVIKA';
+ const title=f.elements.maintenanceTitle.value.trim()||'We’ll Be Back Soon';
+ const message=f.elements.maintenanceMessage.value.trim()||'Our website is temporarily under maintenance while we make important improvements. Please visit us again shortly. We appreciate your patience.';
+ const footer=f.elements.maintenanceFooter.value.trim()||'ANVIKA Integrated Facility Management Private Limited';
+ if(brand.length>80||title.length>120||message.length>1200||footer.length>160)throw new Error('Public maintenance page text allowed limit se zyada hai.');
+ const values={maintenanceMode:mode,maintenanceStartAt:startAt,maintenanceEndAt:endAt,maintenanceBrand:brand,maintenanceTitle:title,maintenanceMessage:message,maintenanceFooter:footer,maintenanceShowContact:f.elements.maintenanceShowContact.checked,publishMaintenanceNotice:f.elements.publishMaintenanceNotice.checked};
  await saveSettings(values);
  fillMaintenanceForm();
  const out=$('maintenanceSaveStatus');out.className='status ok';out.textContent=mode==='live'?'Website LIVE mode mein save ho gayi.':mode==='maintenance'?'Maintenance mode ON ho gaya. Public visitors ko notice dikhega.':'Maintenance schedule save ho gaya. Public notice schedule ke mutabik dikhega.';
