@@ -237,6 +237,34 @@ body,#app,#adminApp,.admin-shell,.dashboard,.main-content,.content-area{color:#f
 #app .main-card input::placeholder,#app .main-card textarea::placeholder{color:#718096!important}
 #app .main-card label{color:#e8f0fc!important}
 #app .main-card .uploadbox label,#app .main-card .photo label,#app .main-card .linkcard label{color:#243b59!important}
+</style><style id="anvika-enquiry-count-cards">
+/* Enquiry summary cards: remove decorative colour dots and emphasize the actual counts. */
+#app #tab-enquiries #enquiryStats .stat{
+ display:flex!important;flex-direction:column!important;align-items:flex-start!important;
+ justify-content:center!important;gap:7px!important;min-height:92px!important;
+ padding:16px 18px!important;border:1px solid #49678e!important;
+ border-left:3px solid #c9ac6b!important;border-radius:13px!important;
+ background:linear-gradient(145deg,#193967,#142f5b)!important;
+}
+#app #tab-enquiries #enquiryStats .stat:before{
+ content:none!important;display:none!important;width:0!important;height:0!important;
+ flex:none!important;background:none!important;
+}
+#app #tab-enquiries #enquiryStats .stat strong{
+ display:block!important;order:0!important;margin:0!important;
+ color:#ffe3a0!important;font-size:30px!important;font-weight:900!important;
+ line-height:1!important;letter-spacing:-.03em!important;
+}
+#app #tab-enquiries #enquiryStats .stat span{
+ display:block!important;order:1!important;margin:0!important;
+ color:#e7effc!important;font-size:13px!important;font-weight:750!important;
+ line-height:1.35!important;
+}
+@media(max-width:700px){
+ #app #tab-enquiries #enquiryStats .stat{min-height:78px!important;padding:12px!important}
+ #app #tab-enquiries #enquiryStats .stat strong{font-size:25px!important}
+ #app #tab-enquiries #enquiryStats .stat span{font-size:12px!important}
+}
 </style></head><body>
 <div id="loginView" class="login-wrap"><div class="login-card"><div class="brand"><img src="../anvika-logo.jpg" alt="ANVIKA"><span>ADMIN PORTAL</span></div><h1>Welcome back</h1><p class="muted">Sign in to manage your ANVIKA website.</p><form id="loginForm"><label for="email">Admin email</label><input id="email" type="email" autocomplete="username" required><label for="password">Admin password</label><input id="password" type="password" autocomplete="current-password" required><p><button class="btn" type="submit">Secure Login</button> <button class="btn secondary" id="forgotPassword" type="button">Forgot password?</button> <a class="btn secondary" href="recover.html" style="display:inline-block;text-decoration:none">Admin recovery</a></p></form><form id="resetForm" class="hidden"><label for="newPassword">New password</label><input id="newPassword" type="password" minlength="12" autocomplete="new-password" required><label for="confirmPassword">Confirm new password</label><input id="confirmPassword" type="password" minlength="12" autocomplete="new-password" required><p><button class="btn" type="submit">Update password</button></p></form><div id="loginMessage" class="status hidden" role="status"></div></div></div>
 <div id="app" class="layout hidden"><aside class="sidebar"><div class="brand"><img src="../anvika-logo.jpg" alt="ANVIKA"><span>ADMIN</span></div><nav>
