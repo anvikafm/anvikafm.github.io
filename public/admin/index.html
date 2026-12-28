@@ -358,7 +358,15 @@ label{color:#30425c;font-size:.86rem;letter-spacing:.01em}
  <div class="main-card">
   <h2>🛠 Website Live / Maintenance Control</h2>
   <p class="help">Yahan se aap website ko live rakh sakte hain, turant maintenance screen chala sakte hain, ya future date/time ke liye maintenance schedule kar sakte hain. Scheduled maintenance start aur end time par automatically apply hogi (India time).</p>
-  <div id="maintenanceCurrentStatus" class="status" role="status">Loading current website status…</div>
+  <div class="main-card" style="margin:14px 0;border:1px solid #dce6f3;background:#f8fbff">
+   <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+    <h3 style="margin:0">📡 Current Website Status</h3>
+    <button class="btn secondary" id="refreshMaintenanceStatus" type="button">↻ Refresh Status</button>
+   </div>
+   <div id="maintenanceCurrentStatus" class="status" role="status" style="margin-top:12px">Loading current website status…</div>
+   <div id="maintenanceStatusDetails" class="help" style="line-height:1.8;margin-top:10px">Fetching latest saved settings…</div>
+   <small id="maintenanceStatusChecked" class="muted">Status not checked yet.</small>
+  </div>
   <form id="maintenanceForm">
    <div class="form-grid">
     <div class="full">
@@ -733,15 +741,34 @@ function renderMaintenanceStatus(){
  const el=$('maintenanceCurrentStatus');if(!el)return;
  const mode=settings.maintenanceMode||'live',start=settings.maintenanceStartAt,end=settings.maintenanceEndAt,now=Date.now();
  const startMs=Date.parse(start||''),endMs=Date.parse(end||'');
- let active=mode==='maintenance',label='LIVE — Public website is open.';
+ let active=mode==='maintenance',label='🟢 LIVE — Public website is open.';
+ let phase='Live',timing='No active maintenance schedule.';
  if(mode==='scheduled'&&Number.isFinite(startMs)&&Number.isFinite(endMs)&&endMs>startMs){
   active=now>=startMs&&now<endMs;
-  if(active)label='MAINTENANCE ACTIVE — Scheduled end: '+formatMaintenanceTime(end);
-  else if(now<startMs)label='SCHEDULED — '+formatMaintenanceTime(start)+' to '+formatMaintenanceTime(end);
-  else label='SCHEDULE COMPLETED — Website is live again.';
- }else if(active)label='MAINTENANCE MODE ON — Public visitors see the maintenance notice.';
+  if(active){label='🔴 MAINTENANCE ACTIVE — Public visitors see the maintenance screen.';phase='Maintenance active';timing='Ends: '+formatMaintenanceTime(end);}
+  else if(now<startMs){label='🗓 SCHEDULED — Website is currently live; maintenance has not started.';phase='Upcoming maintenance';timing='Starts: '+formatMaintenanceTime(start)+' · Ends: '+formatMaintenanceTime(end);}
+  else{label='🟢 LIVE — Scheduled maintenance has ended.';phase='Schedule completed';timing='Previous window: '+formatMaintenanceTime(start)+' to '+formatMaintenanceTime(end);}
+ }else if(active){label='🔴 MAINTENANCE MODE ON — Public visitors see the maintenance notice.';phase='Maintenance active';timing='Manual maintenance mode is ON.';}
  el.className='status '+(active?'error':'ok');el.textContent=label;
+ const details=$('maintenanceStatusDetails');
+ if(details)details.textContent='Status: '+phase+' · '+timing+' · Public notice: '+((settings.publishMaintenanceNotice===false||settings.publishMaintenanceNotice==='false')?'Hidden':'Enabled')+(settings.maintenanceTitle?' · Notice: '+settings.maintenanceTitle:'')+(settings.maintenanceMessage?' · Reason: '+settings.maintenanceMessage:'');
+ const checked=$('maintenanceStatusChecked');if(checked)checked.textContent='Last checked: '+new Date().toLocaleString('en-IN',{timeZone:'Asia/Kolkata',dateStyle:'medium',timeStyle:'medium'})+' (IST)';
 }
+async function refreshMaintenanceStatus(){
+ const button=$('refreshMaintenanceStatus');if(button){button.disabled=true;button.textContent='Checking…';}
+ try{
+  const {data,error}=await supabaseClient.from('site_settings').select('data').eq('id','main').single();
+  if(error)throw error;
+  settings=data?.data||{};
+  fillMaintenanceForm();
+  if(button){button.textContent='↻ Refresh Status';}
+ }catch(error){
+  const el=$('maintenanceCurrentStatus');if(el){el.className='status error';el.textContent='Could not refresh current status: '+(error.message||String(error));}
+  if(button)button.textContent='↻ Retry Status';
+ }finally{if(button)button.disabled=false;}
+}
+$('refreshMaintenanceStatus')?.addEventListener('click',refreshMaintenanceStatus);
+setInterval(()=>{if($('tab-maintenance')?.classList.contains('active'))refreshMaintenanceStatus()},30000);
 async function saveMaintenanceSettings(modeOverride){
  const f=$('maintenanceForm'),mode=modeOverride||f.elements.maintenanceMode.value;
  const startRaw=f.elements.maintenanceStartAt.value,endRaw=f.elements.maintenanceEndAt.value;
