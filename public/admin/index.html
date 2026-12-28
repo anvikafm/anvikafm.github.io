@@ -541,6 +541,34 @@ body,#app,#adminApp,.admin-shell,.dashboard,.main-content,.content-area{color:#f
 #app table th{background:#091b38!important}
 #app table td{background:#142f5b!important}
 #app .help,#app small{color:#c8d7eb!important}
+</style><style id="anvika-enquiries-readability-fix">
+/* Customer Enquiries: improve legibility and make all columns reachable. */
+#app #tab-enquiries .enquiry-sheet-wrap{
+  overflow-x:auto!important;overflow-y:visible!important;
+  scrollbar-width:auto!important;scrollbar-color:#c9ac6b #102b50!important;
+  border:1px solid #49678e!important;background:#102b50!important;
+}
+#app #tab-enquiries .enquiry-sheet-wrap::-webkit-scrollbar{height:14px!important}
+#app #tab-enquiries .enquiry-sheet-wrap::-webkit-scrollbar-track{background:#102b50!important;border-radius:8px}
+#app #tab-enquiries .enquiry-sheet-wrap::-webkit-scrollbar-thumb{background:#c9ac6b!important;border:3px solid #102b50!important;border-radius:8px}
+#app #tab-enquiries table.enquiry-sheet{font-size:14px!important;width:1650px!important;min-width:1650px!important}
+#app #tab-enquiries table.enquiry-sheet thead th{font-size:12px!important;line-height:1.45!important;padding:15px 12px!important;color:#fff!important;background:#091b38!important}
+#app #tab-enquiries table.enquiry-sheet tbody td{
+ font-size:13px!important;line-height:1.55!important;padding:15px 12px!important;
+ color:#f4f7ff!important;background:#142f5b!important;
+ border-right:1px solid #35547d!important;border-bottom:1px solid #35547d!important;
+}
+#app #tab-enquiries table.enquiry-sheet tbody tr:nth-child(even) td{background:#193967!important}
+#app #tab-enquiries table.enquiry-sheet tbody tr:hover td{background:#214779!important}
+#app #tab-enquiries table.enquiry-sheet .enq-id{color:#f0d68e!important;font-size:13px!important}
+#app #tab-enquiries table.enquiry-sheet .enq-customer{color:#fff!important;font-size:13px!important}
+#app #tab-enquiries table.enquiry-sheet select{font-size:13px!important;min-width:135px!important}
+#app #tab-enquiries .enquiry-row-actions .btn{font-size:12px!important}
+#app #tab-enquiries .enquiry-sheet-wrap:after{content:"Scroll horizontally to view remaining columns  →";display:block;position:sticky;left:0;width:max-content;padding:7px 12px;color:#dbe8fb;background:#102b50;font-size:11px;font-weight:700;letter-spacing:.02em}
+@media(max-width:700px){
+ #app #tab-enquiries table.enquiry-sheet{width:1650px!important;min-width:1650px!important}
+ #app #tab-enquiries table.enquiry-sheet tbody td{font-size:13px!important}
+}
 </style></head><body>
 <div id="loginView" class="login-wrap"><div class="login-card"><div class="brand"><img src="../anvika-logo.jpg" alt="ANVIKA"><span>ADMIN PORTAL</span></div><h1>Welcome back</h1><p class="muted">Sign in to manage your ANVIKA website.</p><form id="loginForm" onsubmit="return window.anvikaAdminLogin(event);"><label for="email">Admin email</label><input id="email" type="email" autocomplete="username" required><label for="password">Admin password</label><input id="password" type="password" autocomplete="current-password" required><p><button class="btn" type="submit">Secure Login</button> <button class="btn secondary" id="sendMagicLink" type="button">Email me a secure login link</button> <button class="btn secondary" id="forgotPassword" type="button">Forgot password?</button> <a class="btn secondary" href="recover.html" style="display:inline-block;text-decoration:none">Admin recovery</a></p></form><form id="resetForm" class="hidden"><label for="newPassword">New password</label><input id="newPassword" type="password" minlength="12" autocomplete="new-password" required><label for="confirmPassword">Confirm new password</label><input id="confirmPassword" type="password" minlength="12" autocomplete="new-password" required><p><button class="btn" type="submit">Update password</button></p></form><div id="loginMessage" class="status hidden" role="status"></div></div></div>
 
