@@ -998,7 +998,7 @@ function applyAnvikaMaintenance(settings={}){
   const copy=document.createElement('p');copy.textContent=message;
   panel.append(brand,heading,copy);
   if(scheduled){const time=document.createElement('div');time.className='maintenance-time';time.textContent='Maintenance window (IST)\n'+fmt(start)+' — '+fmt(end);panel.append(time)}
-  const contact=document.createElement('a');contact.href='tel:+918228015480';contact.textContent='Contact ANVIKA · +91 82280 15480';panel.append(contact);
+  const contact=document.createElement('a');contact.href='mailto:info.anvikafm@gmail.com';contact.textContent='Email ANVIKA · info.anvikafm@gmail.com';panel.append(contact);
   overlay.append(panel);document.body.append(overlay);
  }
  if(scheduled){
