@@ -1352,11 +1352,10 @@ async function performExport(scope,format){
   }
   if(format==='zip'){await performCompleteWebsiteExport();return;}
   const payload=await captureCompleteExportPayload();
-  if(format==='pdf'){printExportHtml(buildCompletePrintDocument(payload));return;}
+  if(format==='pdf'){printExportHtml(payload.guide);return;}
   if(format==='html'){downloadBlob(new Blob([payload.combined],{type:'text/html;charset=utf-8'}),name+'.html');return;}
   if(format==='word'){
-   const word='<!doctype html><html><head><meta charset="utf-8"><style>body{font-family:Arial,sans-serif;line-height:1.5}h1,h2{color:#10213d}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:9px}</style></head><body>'+((new DOMParser()).parseFromString(payload.combined,'text/html').body.innerHTML)+'</body></html>';
-   downloadBlob(new Blob([word],{type:'application/msword'}),name+'.doc');return;
+   downloadBlob(new Blob([payload.guide],{type:'application/msword'}),name+'-Handbook.doc');return;
   }
   if(format==='csv'){
    const adminRows=exportGuideData();
