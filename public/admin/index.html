@@ -663,35 +663,40 @@ function renderEnquiries(){
  const count=(id,value)=>{const el=$(id);if(el)el.textContent=value};
  count('enquiryTotalCount',enquiriesCache.length);count('enquiryNewCount',enquiriesCache.filter(x=>(x.status||'new')==='new').length);count('enquiryProgressCount',enquiriesCache.filter(x=>['contacted','in_progress'].includes(x.status||'new')).length);count('enquiryDoneCount',enquiriesCache.filter(x=>['resolved','closed'].includes(x.status)).length);count('enquiryResultCount','Showing '+rows.length+' of '+enquiriesCache.length+' loaded enquiries (latest 100).');
  if(!rows.length){root.textContent='No enquiries match these filters.';return}
- rows.forEach(item=>{
-  const card=document.createElement('article');card.className='photo';
-  const body=document.createElement('div');body.className='body';
-  const heading=document.createElement('strong');heading.textContent=(item.name||'Customer')+' · '+(item.phone?'+91 '+item.phone:'No phone');
-  const ref=document.createElement('small');ref.textContent='Enquiry ID: '+String(item.id||'').slice(0,8).toUpperCase();
-  const org=document.createElement('small');org.textContent=item.organisation||'Individual enquiry';
-  const email=document.createElement('small');email.textContent=item.email||'Email not provided';
-  const req=document.createElement('p');req.textContent=item.requirement||'No additional details';
-  const date=document.createElement('small');date.textContent='Received: '+new Date(item.created_at).toLocaleString('en-IN');
-  const current=item.status||'new';
-  const statusLabel=document.createElement('label');statusLabel.textContent='Query status';
-  const status=document.createElement('select');
+ const wrap=document.createElement('div');wrap.className='enquiry-sheet-wrap';
+ const table=document.createElement('table');table.className='enquiry-sheet';
+ const headers=['#','Enquiry ID','Received On','Customer','Mobile','Email','Organisation','Requirement','Status','Actions'];
+ const thead=document.createElement('thead'),headRow=document.createElement('tr');
+ headers.forEach(label=>{const th=document.createElement('th');th.textContent=label;headRow.append(th)});thead.append(headRow);table.append(thead);
+ const tbody=document.createElement('tbody');
+ rows.forEach((item,index)=>{
+  const tr=document.createElement('tr'),cell=(value,cls)=>{const td=document.createElement('td');td.textContent=value; if(cls)td.className=cls;tr.append(td);return td};
+  cell(String(index+1),'enq-number');
+  cell(String(item.id||'').slice(0,8).toUpperCase(),'enq-id');
+  cell(item.created_at?new Date(item.created_at).toLocaleString('en-IN'):'—');
+  cell(item.name||'Customer','enq-customer');
+  cell(item.phone?'+91 '+item.phone:'—');
+  cell(item.email||'—');
+  cell(item.organisation||'Individual','enq-org');
+  cell(item.requirement||'—','enq-requirement');
+  const statusTd=document.createElement('td'),status=document.createElement('select');
+  status.setAttribute('aria-label','Status for '+(item.name||'customer'));
   Object.entries(labels).forEach(([value,label])=>status.add(new Option(label,value)));
-  status.value=labels[current]?current:'new';
-  const save=document.createElement('button');save.type='button';save.className='btn';save.textContent='Save status';save.disabled=status.value===current;
-  status.onchange=()=>{save.disabled=status.value===current;save.textContent=status.value==='resolved'?'Mark Resolved':status.value==='closed'?'Close Query':'Save status'};
-  save.onclick=async()=>{
-   const next=status.value;save.disabled=true;save.textContent='Saving…';
-   const {error}=await supabaseClient.from('enquiries').update({status:next}).eq('id',item.id);
-   if(error){notify('Status update failed: '+error.message,'error');save.disabled=false;save.textContent='Retry save';return}
-   item.status=next;notify('Query marked '+labels[next]+'.');renderEnquiries();
-  };
-  const actions=document.createElement('div');actions.className='actions';
-  const call=document.createElement('a');call.className='btn secondary';call.textContent='Call';call.href='tel:+91'+String(item.phone||'').replace(/\\D/g,'');
-  const wa=document.createElement('a');wa.className='btn secondary';wa.textContent='WhatsApp';wa.target='_blank';wa.rel='noopener';wa.href='https://wa.me/91'+String(item.phone||'').replace(/[^0-9]/g,'')+'?text='+encodeURIComponent('Hello '+(item.name||'')+', regarding your enquiry to ANVIKA.');
-  const mail=document.createElement('a');mail.className='btn secondary';mail.textContent='Email';mail.href=item.email?'mailto:'+item.email+'?subject='+encodeURIComponent('Regarding your ANVIKA enquiry')+'&body='+encodeURIComponent('Hello '+(item.name||'')+',\n\nRegarding your enquiry to ANVIKA.\n\n'):'#';if(!item.email){mail.setAttribute('aria-disabled','true');mail.style.opacity='.5';mail.style.pointerEvents='none'}
-  actions.append(call,wa,mail);
-  body.append(heading,ref,org,email,req,date,statusLabel,status,save,actions);card.append(body);root.append(card);
+  const current=item.status||'new';status.value=labels[current]?current:'new';
+  const save=document.createElement('button');save.type='button';save.className='btn enquiry-save';save.textContent='Save';save.disabled=status.value===current;
+  status.onchange=()=>{save.disabled=status.value===current;save.textContent='Save'};
+  save.onclick=async()=>{const next=status.value;save.disabled=true;save.textContent='Saving…';const {error}=await supabaseClient.from('enquiries').update({status:next}).eq('id',item.id);if(error){notify('Status update failed: '+error.message,'error');save.disabled=false;save.textContent='Retry';return}item.status=next;notify('Query marked '+labels[next]+'.');renderEnquiries()};
+  statusTd.append(status,save);tr.append(statusTd);
+  const actionsTd=document.createElement('td'),actions=document.createElement('div');actions.className='enquiry-row-actions';
+  const call=document.createElement('a');call.className='btn secondary';call.textContent='Call';call.href=item.phone?'tel:+91'+String(item.phone).replace(/\\D/g,''):'#';
+  const wa=document.createElement('a');wa.className='btn secondary';wa.textContent='WhatsApp';wa.target='_blank';wa.rel='noopener';wa.href=item.phone?'https://wa.me/91'+String(item.phone).replace(/[^0-9]/g,'')+'?text='+encodeURIComponent('Hello '+(item.name||'')+', regarding your enquiry to ANVIKA.'):'#';
+  const mail=document.createElement('a');mail.className='btn secondary';mail.textContent='Email';mail.href=item.email?'mailto:'+item.email+'?subject='+encodeURIComponent('Regarding your ANVIKA enquiry'):'#';
+  if(!item.phone){call.setAttribute('aria-disabled','true');wa.setAttribute('aria-disabled','true')}
+  if(!item.email)mail.setAttribute('aria-disabled','true');
+  actions.append(call,wa,mail);actionsTd.append(actions);tr.append(actionsTd);
+  tbody.append(tr);
  });
+ table.append(tbody);wrap.append(table);root.append(wrap);
 }
 $('enquiryFilter')?.addEventListener('change',renderEnquiries);
 $('enquirySearch')?.addEventListener('input',renderEnquiries);
@@ -1581,6 +1586,25 @@ async function performExport(scope,format){
  #tab-enquiries #enquiriesList>.photo .actions{grid-column:1/-1;grid-row:auto}
  #tab-enquiries #enquiriesList>.photo .actions .btn{flex:1 1 0!important;text-align:center}
 }
+
+/* Spreadsheet-style customer enquiry register */
+#tab-enquiries #enquiriesList{display:block!important;margin-top:12px!important}
+#tab-enquiries .enquiry-sheet-wrap{width:100%;max-width:100%;overflow:auto;border:1px solid #d9e1eb;border-radius:12px;background:#fff;box-shadow:0 4px 16px rgba(16,33,61,.05)}
+#tab-enquiries .enquiry-sheet{width:100%;min-width:1120px;border-collapse:separate;border-spacing:0;font-size:12px;table-layout:auto}
+#tab-enquiries .enquiry-sheet th{position:sticky;top:0;z-index:2;background:#142b49;color:#fff;text-align:left;font-weight:750;letter-spacing:.02em;padding:12px 10px;white-space:nowrap;border-right:1px solid rgba(255,255,255,.13)}
+#tab-enquiries .enquiry-sheet td{padding:10px;border-right:1px solid #e8edf3;border-bottom:1px solid #e8edf3;vertical-align:middle;color:#26364a;line-height:1.4;max-width:210px;overflow-wrap:anywhere}
+#tab-enquiries .enquiry-sheet tbody tr:nth-child(even){background:#f7f9fc}
+#tab-enquiries .enquiry-sheet tbody tr:hover{background:#fff8e8}
+#tab-enquiries .enquiry-sheet tbody tr:last-child td{border-bottom:0}
+#tab-enquiries .enquiry-sheet .enq-number{color:#7b8797;text-align:center}
+#tab-enquiries .enquiry-sheet .enq-id{font-family:ui-monospace,monospace;font-weight:750;color:#9a7623;white-space:nowrap}
+#tab-enquiries .enquiry-sheet .enq-customer{font-weight:750;color:#142b49;min-width:130px}
+#tab-enquiries .enquiry-sheet .enq-requirement{min-width:170px;max-width:240px}
+#tab-enquiries .enquiry-sheet select{min-width:112px;width:100%;padding:7px 8px;font-size:12px}
+#tab-enquiries .enquiry-sheet .enquiry-save{margin-top:5px;padding:6px 9px;font-size:11px}
+#tab-enquiries .enquiry-row-actions{display:flex;gap:5px;flex-wrap:wrap;min-width:150px}
+#tab-enquiries .enquiry-row-actions .btn{padding:6px 8px;font-size:11px;white-space:nowrap}
+@media(max-width:700px){#tab-enquiries .enquiry-sheet-wrap{border-radius:9px}#tab-enquiries .enquiry-sheet{min-width:1050px}#tab-enquiries .enquiry-sheet th,#tab-enquiries .enquiry-sheet td{padding:9px 8px}}
 </style></head><body>${(new DOMParser()).parseFromString(html,'text/html').body.innerHTML}</body></html>`;
   downloadBlob(new Blob([word],{type:'application/msword'}),name+'.doc');return;
  }
