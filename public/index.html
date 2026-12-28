@@ -579,6 +579,14 @@ header .links a{
 @media(max-width:760px){.anvika-faq-section{padding:66px 0}.anvika-faq-layout{grid-template-columns:1fr;gap:19px}.anvika-faq-aside{padding:23px}.anvika-faq-aside h3{margin-top:14px}.anvika-faq-heading{margin-bottom:28px}.anvika-faq-topline{font-size:.61rem}.anvika-faq-item summary{min-height:62px;padding-left:13px;gap:10px}.anvika-faq-answer{margin-left:56px}}
 @media(prefers-reduced-motion:reduce){.anvika-faq-item,.anvika-faq-item summary:after{transition:none}}
 
+
+/* Public language selector */
+.public-language-wrap{display:flex;align-items:center;gap:8px;flex-wrap:nowrap}
+.public-language-label{display:flex;align-items:center;gap:5px;color:var(--navy,#142b49);font-size:.78rem;font-weight:800;white-space:nowrap}
+.public-language-select{min-width:105px;max-width:130px;padding:9px 27px 9px 10px;border:1px solid #d8c48e;border-radius:9px;background:#fff;color:#172e4b;font:700 .8rem inherit;cursor:pointer;box-shadow:0 2px 8px rgba(16,33,61,.06)}
+.public-language-select:focus{outline:3px solid rgba(197,164,94,.25);border-color:#b9954b}
+@media(max-width:850px){.public-language-wrap{gap:6px}.public-language-label span{display:none}.public-language-select{min-width:90px;padding:8px 20px 8px 7px;font-size:.74rem}}
+@media(max-width:520px){.public-language-wrap{width:100%;justify-content:flex-end}.public-language-select{min-width:95px}}
 </style>
 <style>
 #managed-careers .career-application-panel,#managed-careers #career-application-panel{background:#fffdf9;border:1px solid #ddd4c4;box-shadow:0 16px 40px #172b4510}
@@ -609,7 +617,7 @@ header .links a{
 <header><div class="wrap nav">
   <a class="brand" href="#home"><span class="mark"><img src="anvika-logo.jpg" alt="ANVIKA logo"></span><span>ANVIKA<small>INTEGRATED FACILITY MANAGEMENT</small></span></a>
   <button class="menu-toggle" id="mobileMenuToggle" type="button" aria-expanded="false" aria-controls="publicNav">Menu ☰</button><nav class="links" id="publicNav"><a href="#home">Home</a><a href="#services">Services</a><a href="#service-areas">Service Areas</a><a href="#about">About</a><a href="#gallery">Gallery</a><a href="#managed-careers">Careers</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav>
-  <div style="display:flex;align-items:center;gap:10px"><a class="btn" href="admin/">Admin Login</a></div>
+  <div class="public-language-wrap"><label class="public-language-label" for="publicLanguageSelect" aria-label="Choose website language">🌐 <span>Language</span></label><select id="publicLanguageSelect" class="public-language-select" aria-label="Choose website language"><option value="en">English</option><option value="hi">हिन्दी</option></select><a class="btn" href="admin/">Admin Login</a></div>
 </div></header>
 
 <section class="newyear-banner" id="newyear-wish" aria-label="ANVIKA New Year greeting">
@@ -1144,5 +1152,20 @@ function applyAnvikaMaintenance(settings={}){
  showApproved();
 })();
 
+</script>
+
+<script>
+(()=>{
+ const selector=document.getElementById('publicLanguageSelect');
+ if(!selector)return;
+ selector.addEventListener('change',()=>{
+  const language=selector.value;
+  if(language==='en'){window.location.href='https://anvikafm.github.io/';return;}
+  if(language==='hi'){
+   const current=window.location.href.split('#')[0];
+   window.location.href='https://translate.google.com/translate?sl=auto&tl=hi&u='+encodeURIComponent(current);
+  }
+ });
+})();
 </script>
 </body></html>
