@@ -989,14 +989,11 @@ function applyAnvikaMaintenance(settings={}){
  const active=mode==='maintenance'||(scheduled&&now>=start&&now<end);
  const upcoming=scheduled&&now<start&&(settings.publishMaintenanceNotice===undefined||settings.publishMaintenanceNotice===true||settings.publishMaintenanceNotice==='true');
  if(!active&&!upcoming)return;
- const brand=String(settings.maintenanceBrand||'ANVIKA').slice(0,80);
- const title=String(settings.maintenanceTitle||'We’ll Be Back Soon').slice(0,120);
- const message=String(settings.maintenanceMessage||'Our website is temporarily under maintenance while we make important improvements. Please visit us again shortly. We appreciate your patience.').slice(0,1200);
- const footer=String(settings.maintenanceFooter||'ANVIKA Integrated Facility Management Private Limited').slice(0,160);
- const showContact=settings.maintenanceShowContact!==false&&settings.maintenanceShowContact!=='false';
+ const title=String(settings.maintenanceTitle||'Scheduled Website Maintenance').slice(0,120);
+ const message=String(settings.maintenanceMessage||'We are carrying out website maintenance to improve your experience. Please visit us again shortly.').slice(0,1200);
  const fmt=ms=>new Date(ms).toLocaleString('en-IN',{timeZone:'Asia/Kolkata',dateStyle:'long',timeStyle:'short'});
  const style=document.createElement('style');style.id='anvika-maintenance-style';
- style.textContent='#anvika-maintenance-banner{position:sticky;top:0;z-index:1001;background:#10213d;color:#fff;padding:12px 4%;text-align:center;border-bottom:3px solid #c9ac6b;font:600 14px/1.55 Inter,system-ui,Arial}#anvika-maintenance-banner strong{color:#f1d995}#anvika-maintenance-overlay{position:fixed;inset:0;z-index:100000;background:radial-gradient(circle at 80% 10%,#29466f 0,#10213d 48%,#081426 100%);color:#fff;display:grid;place-items:center;padding:22px;overflow:auto;text-align:center;font-family:Inter,system-ui,Arial}#anvika-maintenance-overlay .maintenance-panel{width:min(100%,720px);padding:clamp(25px,5vw,54px);border:1px solid #ffffff30;border-radius:24px;background:#ffffff0d;box-shadow:0 24px 80px #0005}#anvika-maintenance-overlay .maintenance-mark{font-size:clamp(13px,2vw,16px);letter-spacing:.24em;color:#f1d995;font-weight:950}#anvika-maintenance-overlay h1{font-size:clamp(32px,6vw,54px);line-height:1.1;letter-spacing:-.035em;margin:20px 0 14px;color:#fff}#anvika-maintenance-overlay p{font-size:clamp(15px,2vw,18px);line-height:1.85;color:#e4eaf3;white-space:pre-wrap;max-width:590px;margin:0 auto}#anvika-maintenance-overlay .maintenance-footer{margin-top:28px;padding-top:20px;border-top:1px solid #ffffff25;color:#f1d995;font-size:clamp(12px,1.7vw,14px);font-weight:750;letter-spacing:.02em}#anvika-maintenance-overlay .maintenance-time{margin-top:22px;padding:15px;border:1px solid #ffffff25;border-radius:13px;background:#ffffff0b;color:#f5e5bd;line-height:1.8}#anvika-maintenance-overlay a{display:inline-block;margin-top:22px;padding:11px 18px;border-radius:9px;background:#c9ac6b;color:#10213d;font-weight:800}';
+ style.textContent='#anvika-maintenance-banner{position:sticky;top:0;z-index:1001;background:#10213d;color:#fff;padding:12px 4%;text-align:center;border-bottom:3px solid #c9ac6b;font:600 14px/1.55 Inter,system-ui,Arial}#anvika-maintenance-banner strong{color:#f1d995}#anvika-maintenance-overlay{position:fixed;inset:0;z-index:100000;background:radial-gradient(circle at 80% 10%,#29466f 0,#10213d 48%,#081426 100%);color:#fff;display:grid;place-items:center;padding:22px;overflow:auto;text-align:center;font-family:Inter,system-ui,Arial}#anvika-maintenance-overlay .maintenance-panel{width:min(100%,720px);padding:clamp(25px,5vw,54px);border:1px solid #ffffff30;border-radius:24px;background:#ffffff0d;box-shadow:0 24px 80px #0005}#anvika-maintenance-overlay .maintenance-mark{font-size:13px;letter-spacing:.2em;color:#f1d995;font-weight:900}#anvika-maintenance-overlay h1{font-size:clamp(28px,5vw,46px);line-height:1.15;margin:18px 0;color:#fff}#anvika-maintenance-overlay p{font-size:clamp(15px,2vw,18px);line-height:1.8;color:#e4eaf3;white-space:pre-wrap}#anvika-maintenance-overlay .maintenance-time{margin-top:22px;padding:15px;border:1px solid #ffffff25;border-radius:13px;background:#ffffff0b;color:#f5e5bd;line-height:1.8}#anvika-maintenance-overlay a{display:inline-block;margin-top:22px;padding:11px 18px;border-radius:9px;background:#c9ac6b;color:#10213d;font-weight:800}';
  document.head.append(style);
  if(upcoming){
   const banner=document.createElement('div');banner.id='anvika-maintenance-banner';
@@ -1007,13 +1004,12 @@ function applyAnvikaMaintenance(settings={}){
  if(active){
   const overlay=document.createElement('div');overlay.id='anvika-maintenance-overlay';overlay.setAttribute('role','alert');
   const panel=document.createElement('div');panel.className='maintenance-panel';
-  const brandNode=document.createElement('div');brandNode.className='maintenance-mark';brandNode.textContent=brand;
+  const brand=document.createElement('div');brand.className='maintenance-mark';brand.textContent='ANVIKA · INTEGRATED FACILITY MANAGEMENT';
   const heading=document.createElement('h1');heading.textContent=title;
   const copy=document.createElement('p');copy.textContent=message;
-  panel.append(brandNode,heading,copy);
-  const footerNode=document.createElement('div');footerNode.className='maintenance-footer';footerNode.textContent=footer;panel.append(footerNode);
+  panel.append(brand,heading,copy);
   if(scheduled){const time=document.createElement('div');time.className='maintenance-time';time.textContent='Maintenance window (IST)\n'+fmt(start)+' — '+fmt(end);panel.append(time)}
-  if(showContact){const contact=document.createElement('a');contact.href='tel:+918228015480';contact.textContent='Contact ANVIKA · +91 82280 15480';panel.append(contact);}
+  const contact=document.createElement('a');contact.href='tel:+918228015480';contact.textContent='Contact ANVIKA · +91 82280 15480';panel.append(contact);
   overlay.append(panel);document.body.append(overlay);
  }
  if(scheduled){
