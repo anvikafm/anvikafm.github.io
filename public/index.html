@@ -1066,7 +1066,7 @@ function applyAnvikaMaintenance(settings={}){
     if(existingMore)existingMore.remove();
     const moreButton=document.createElement('button');
     moreButton.id='publicFaqMore';moreButton.type='button';moreButton.className='btn-outline';
-    moreButton.style.cssText='display:block;margin:20px auto 0;min-width:150px;padding:11px 22px;font-weight:800';
+    moreButton.style.cssText='display:block!important;visibility:visible!important;opacity:1!important;margin:20px auto 0;min-width:190px;padding:12px 24px;font-weight:900;font-size:14px;line-height:1.3;letter-spacing:.03em;border:2px solid #c6a34a!important;border-radius:999px!important;background:#e2c36f!important;color:#10213d!important;box-shadow:0 6px 16px rgba(16,33,61,.16);cursor:pointer;';
     let expanded=false;
     const updateFaqVisibility=()=>{
       items.forEach((item,index)=>{item.hidden=!expanded&&index>=5;if(item.hidden)item.open=false});
