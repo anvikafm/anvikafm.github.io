@@ -1185,18 +1185,35 @@ function makeCsv(scope,html){
  return '\uFEFF'+rows.map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');
 }
 function downloadBlob(blob,name){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);}
-function printExportHtml(html){const w=window.open('','_blank');if(!w){notify('Please allow pop-ups for this website, then try again.','error');return;}w.document.open();w.document.write(html);w.document.close();w.addEventListener('load',()=>setTimeout(()=>w.print(),500),{once:true});}
+function printExportHtml(html){
+ const frame=document.createElement('iframe');
+ frame.setAttribute('aria-hidden','true');
+ frame.style.cssText='position:fixed;right:0;bottom:0;width:1px;height:1px;border:0;opacity:0;pointer-events:none';
+ document.body.appendChild(frame);
+ let printed=false;
+ const cleanup=()=>setTimeout(()=>{try{frame.remove()}catch(_){}},1500);
+ frame.onload=()=>{if(printed)return;printed=true;setTimeout(()=>{try{frame.contentWindow.focus();frame.contentWindow.print();}catch(e){notify('Print could not start. Please use your browser Print command.','error');cleanup();}},350)};
+ frame.srcdoc=html;
+ setTimeout(()=>{if(!printed){try{frame.contentDocument.open();frame.contentDocument.write(html);frame.contentDocument.close();}catch(e){notify('Print preview could not be prepared.','error');cleanup();}}},1200);
+ frame.contentWindow?.addEventListener?.('afterprint',cleanup,{once:true});
+}
 async function capturePublicWebsite(){
- const w=window.open('../','_blank');if(!w){notify('Please allow pop-ups for this website, then try again.','error');return null;}
- notify('Opening the live public website to prepare the export…');
- await new Promise(resolve=>{let done=false;const finish=()=>{if(!done){done=true;resolve()}};w.addEventListener('load',()=>setTimeout(finish,1800),{once:true});setTimeout(finish,6500);});
+ notify('Reading the live public website without opening a pop-up…');
  try{
-  const doc=w.document;
+  const response=await fetch(new URL('../',location.href).href,{cache:'no-store',credentials:'same-origin'});
+  if(!response.ok)throw new Error('HTTP '+response.status);
+  const source=await response.text();
+  const doc=new DOMParser().parseFromString(source,'text/html');
   doc.querySelectorAll('script').forEach(x=>x.remove());
   doc.querySelectorAll('button,form').forEach(x=>{if(x.closest('#contact')||x.closest('#client-feedback'))x.remove()});
-  const html='<!doctype html>'+doc.documentElement.outerHTML.replace('</head>','<style>@media print{.floating-actions,.whatsapp-float,.back-to-top,button,form{display:none!important}body{background:#fff!important}.section{break-inside:avoid}a{color:inherit;text-decoration:none}img{max-width:100%;break-inside:avoid}}</style></head>');
-  w.close();return html;
- }catch(e){try{w.close()}catch(_){}notify('Could not capture the live page. Please retry.','error');return null;}
+  let base=doc.querySelector('base');
+  if(!base){base=doc.createElement('base');doc.head.prepend(base);}
+  base.href=new URL('../',location.href).href;
+  const style=doc.createElement('style');
+  style.textContent='@media print{.floating-actions,.whatsapp-float,.back-to-top,button,form{display:none!important}body{background:#fff!important}.section{break-inside:avoid}a{color:inherit;text-decoration:none}img{max-width:100%;break-inside:avoid}}';
+  doc.head.appendChild(style);
+  return '<!doctype html>\\n'+doc.documentElement.outerHTML;
+ }catch(e){notify('Could not read the live public page: '+e.message,'error');return null;}
 }
 async function performCompleteWebsiteExport(){
  const status=$('completeWebsiteExportStatus'),button=document.querySelector('[data-scope="complete"][data-format="zip"]');
@@ -1283,7 +1300,14 @@ async function performExport(scope,format){
   }
   if(format==='csv'){
    const adminRows=exportGuideData();
-   const publicRows=makeCsv('public',payload.publicHtml).replace(/^\uFEFF/,'').split(/\r?\n/).slice(1).map(line=>['Public Website',line]);
+   const publicDoc=new DOMParser().parseFromString(payload.publicHtml,'text/html');
+   const publicRows=[];
+   publicDoc.querySelectorAll('section').forEach((section,index)=>{
+    const heading=section.querySelector('h1,h2,h3,h4');
+    const sectionName=heading?.textContent.trim()||section.id||'Section '+(index+1);
+    const details=(section.innerText||section.textContent||'').replace(/\\s+/g,' ').trim();
+    if(details)publicRows.push(['Public Website',sectionName,details]);
+   });
    const rows=[['Website','Section','Details'],...adminRows.map(x=>['Admin Panel',x[0],x[1]]),...publicRows];
    const csv='\uFEFF'+rows.map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');
    downloadBlob(new Blob([csv],{type:'text/csv;charset=utf-8'}),name+'-Google-Sheets.csv');return;
