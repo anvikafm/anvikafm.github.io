@@ -694,7 +694,9 @@ function renderEnquiries(){
   const mail=document.createElement('a');mail.className='btn secondary';mail.textContent='Email';mail.href=item.email?'mailto:'+item.email+'?subject='+encodeURIComponent('Regarding your ANVIKA enquiry'):'#';
   if(!item.phone)call.setAttribute('aria-disabled','true');
   if(!item.email)mail.setAttribute('aria-disabled','true');
-  actions.append(call,mail);actionsTd.append(actions);tr.append(actionsTd);
+  const del=document.createElement('button');del.type='button';del.className='btn secondary enquiry-delete';del.textContent='Delete';del.setAttribute('aria-label','Delete enquiry from '+(item.name||'customer'));
+  del.onclick=async()=>{if(!confirm('Permanently delete this enquiry from '+(item.name||'Customer')+'? This action cannot be undone.'))return;del.disabled=true;del.textContent='Deleting…';const {error}=await supabaseClient.from('enquiries').delete().eq('id',item.id);if(error){notify('Enquiry delete failed: '+error.message,'error');del.disabled=false;del.textContent='Delete';return}enquiriesCache=enquiriesCache.filter(x=>x.id!==item.id);notify('Enquiry permanently deleted.');renderEnquiries()};
+  actions.append(call,mail,del);actionsTd.append(actions);tr.append(actionsTd);
   tbody.append(tr);
  });
  table.append(tbody);wrap.append(table);root.append(wrap);
@@ -1629,6 +1631,9 @@ async function performExport(scope,format){
  #tab-enquiries .enquiry-sheet{min-width:980px}
  #tab-enquiries .enquiry-sheet th,#tab-enquiries .enquiry-sheet td{font-size:11px;padding:8px}
 }
+
+#tab-enquiries .enquiry-row-actions .enquiry-delete{border-color:#e3b7b7!important;color:#a33333!important;background:#fff!important}
+#tab-enquiries .enquiry-row-actions .enquiry-delete:hover{background:#fff1f1!important;border-color:#c96b6b!important}
 </style></head><body>${(new DOMParser()).parseFromString(html,'text/html').body.innerHTML}</body></html>`;
   downloadBlob(new Blob([word],{type:'application/msword'}),name+'.doc');return;
  }
