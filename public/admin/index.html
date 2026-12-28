@@ -390,9 +390,10 @@ const supabaseClient=window.supabase.createClient('https://yffworylbqxlmweujmjs.
 async function sendAdminSecurityAlert(event,email=''){
  try{
   const {data,error}=await supabaseClient.functions.invoke('notify-enquiry',{body:{event,email:String(email||'').slice(0,254)}});
-  if(error)console.warn('Security alert request failed:',error.message);
-  else if(!data?.emailSent)console.warn('Security alert email was not sent. Check RESEND_API_KEY and Resend sender configuration.');
- }catch(err){console.warn('Security alert unavailable:',err?.message||err)}
+  if(error){console.warn('Security alert request failed:',error.message);return false}
+  if(!data?.emailSent)console.warn('Security alert email was not sent. Check RESEND_API_KEY and Resend sender configuration.');
+  return data?.emailSent===true;
+ }catch(err){console.warn('Security alert unavailable:',err?.message||err);return false}
 }
 
 const $=id=>document.getElementById(id);
