@@ -358,14 +358,19 @@ label{color:#30425c;font-size:.86rem;letter-spacing:.01em}
  <div class="main-card">
   <h2>🛠 Website Live / Maintenance Control</h2>
   <p class="help">Yahan se aap website ko live rakh sakte hain, turant maintenance screen chala sakte hain, ya future date/time ke liye maintenance schedule kar sakte hain. Scheduled maintenance start aur end time par automatically apply hogi (India time).</p>
-  <div class="main-card" style="margin:14px 0;border:1px solid #dce6f3;background:#f8fbff">
-   <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
-    <h3 style="margin:0">📡 Current Website Status</h3>
-    <button class="btn secondary" id="refreshMaintenanceStatus" type="button">↻ Refresh Status</button>
+  <div class="maintenance-status-card">
+   <div class="maintenance-status-head">
+    <div class="maintenance-status-heading">
+     <span class="maintenance-status-icon">📡</span>
+     <div><h3>Current Website Status</h3><p>Live monitoring · ANVIKA public website</p></div>
+    </div>
+    <button class="btn secondary maintenance-refresh-btn" id="refreshMaintenanceStatus" type="button">↻ Refresh</button>
    </div>
-   <div id="maintenanceCurrentStatus" class="status" role="status" style="margin-top:12px">Loading current website status…</div>
-   <div id="maintenanceStatusDetails" class="help" style="line-height:1.8;margin-top:10px">Fetching latest saved settings…</div>
-   <small id="maintenanceStatusChecked" class="muted">Status not checked yet.</small>
+   <div id="maintenanceCurrentStatus" class="maintenance-status-banner" role="status">
+    <span class="maintenance-status-indicator"></span><span>Loading current website status…</span>
+   </div>
+   <div id="maintenanceStatusDetails" class="maintenance-status-details">Fetching latest saved settings…</div>
+   <div class="maintenance-status-foot"><span>Automatic refresh every 30 seconds</span><small id="maintenanceStatusChecked">Status not checked yet.</small></div>
   </div>
   <form id="maintenanceForm">
    <div class="form-grid">
@@ -749,7 +754,7 @@ function renderMaintenanceStatus(){
   else if(now<startMs){label='🗓 SCHEDULED — Website is currently live; maintenance has not started.';phase='Upcoming maintenance';timing='Starts: '+formatMaintenanceTime(start)+' · Ends: '+formatMaintenanceTime(end);}
   else{label='🟢 LIVE — Scheduled maintenance has ended.';phase='Schedule completed';timing='Previous window: '+formatMaintenanceTime(start)+' to '+formatMaintenanceTime(end);}
  }else if(active){label='🔴 MAINTENANCE MODE ON — Public visitors see the maintenance notice.';phase='Maintenance active';timing='Manual maintenance mode is ON.';}
- el.className='status '+(active?'error':'ok');el.textContent=label;
+ el.className='maintenance-status-banner'+(active?' is-maintenance':(mode==='scheduled'&&now<startMs?' is-scheduled':''));el.innerHTML='<span class="maintenance-status-indicator"></span><span></span>';el.querySelector('span:last-child').textContent=label;
  const details=$('maintenanceStatusDetails');
  if(details)details.textContent='Status: '+phase+' · '+timing+' · Public notice: '+((settings.publishMaintenanceNotice===false||settings.publishMaintenanceNotice==='false')?'Hidden':'Enabled')+(settings.maintenanceTitle?' · Notice: '+settings.maintenanceTitle:'')+(settings.maintenanceMessage?' · Reason: '+settings.maintenanceMessage:'');
  const checked=$('maintenanceStatusChecked');if(checked)checked.textContent='Last checked: '+new Date().toLocaleString('en-IN',{timeZone:'Asia/Kolkata',dateStyle:'medium',timeStyle:'medium'})+' (IST)';
@@ -1131,7 +1136,27 @@ async function performExport(scope,format){
  if(format==='pdf'){printExportHtml(html);return;}
  if(format==='html'){downloadBlob(new Blob([html],{type:'text/html;charset=utf-8'}),name+'.html');return;}
  if(format==='word'){
-  const word='<!doctype html><html><head><meta charset="utf-8"><style>body{font-family:Arial,sans-serif;line-height:1.5}h1,h2{color:#10213d}</style></head><body>'+((new DOMParser()).parseFromString(html,'text/html').body.innerHTML)+'</body></html>';
+  const word='<!doctype html><html><head><meta charset="utf-8"><style>body{font-family:Arial,sans-serif;line-height:1.5}h1,h2{color:#10213d}
+/* Maintenance status panel — polished live monitoring card */
+.maintenance-status-card{position:relative;overflow:hidden;margin:16px 0 22px;padding:22px;border:1px solid #dfe6ef;border-radius:18px;background:linear-gradient(135deg,#fff 0%,#f8fbff 58%,#fffaf0 100%);box-shadow:0 12px 30px rgba(16,33,61,.07)}
+.maintenance-status-card:before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:linear-gradient(180deg,#c9ac6b,#e5d29f)}
+.maintenance-status-head{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.maintenance-status-heading{display:flex;align-items:center;gap:13px}
+.maintenance-status-icon{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:#edf2f8;font-size:23px}
+.maintenance-status-heading h3{margin:0;color:#142b4a;font-size:1.08rem;letter-spacing:-.02em}
+.maintenance-status-heading p{margin:4px 0 0;color:#758399;font-size:.8rem}
+.maintenance-refresh-btn{padding:9px 14px;border-radius:10px;font-size:.84rem}
+.maintenance-status-banner{display:flex;align-items:center;gap:12px;min-height:66px;padding:17px 19px;border:1px solid #bfe5ca;border-radius:13px;background:linear-gradient(110deg,#effaf2,#f8fdf9);color:#176534;font-size:1rem;font-weight:850;line-height:1.5}
+.maintenance-status-banner.is-maintenance{border-color:#ffd0d0;background:linear-gradient(110deg,#fff0f0,#fff9f9);color:#a52626}
+.maintenance-status-banner.is-scheduled{border-color:#f0dfb2;background:linear-gradient(110deg,#fff9e9,#fffdf7);color:#805d16}
+.maintenance-status-indicator{width:11px;height:11px;flex:0 0 11px;border-radius:50%;background:#23934a;box-shadow:0 0 0 5px #23934a1c}
+.maintenance-status-banner.is-maintenance .maintenance-status-indicator{background:#d63b3b;box-shadow:0 0 0 5px #d63b3b1c}
+.maintenance-status-banner.is-scheduled .maintenance-status-indicator{background:#c28b20;box-shadow:0 0 0 5px #c28b201c}
+.maintenance-status-details{margin-top:14px;padding:14px 16px;border:1px solid #e8edf3;border-radius:12px;background:#fff;color:#53647b;font-size:.87rem;line-height:1.85;overflow-wrap:anywhere}
+.maintenance-status-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:13px;color:#8490a2;font-size:.74rem}
+.maintenance-status-foot small{color:#8490a2;font-size:.74rem}
+@media(max-width:600px){.maintenance-status-card{padding:17px;border-radius:15px}.maintenance-status-head{align-items:flex-start}.maintenance-status-refresh-btn{width:100%}.maintenance-status-banner{padding:14px;font-size:.9rem}.maintenance-status-foot{align-items:flex-start;flex-direction:column}}
+</style></head><body>'+((new DOMParser()).parseFromString(html,'text/html').body.innerHTML)+'</body></html>';
   downloadBlob(new Blob([word],{type:'application/msword'}),name+'.doc');return;
  }
  if(format==='csv'){downloadBlob(new Blob([makeCsv(scope,html)],{type:'text/csv;charset=utf-8'}),name+'-Google-Sheets.csv');return;}
