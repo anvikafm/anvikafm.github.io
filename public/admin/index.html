@@ -486,9 +486,9 @@ label{color:#30425c;font-size:.86rem;letter-spacing:.01em}
 <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
 <script>
 const supabaseClient=window.supabase.createClient('https://yffworylbqxlmweujmjs.supabase.co','sb_publishable_zFV0IkeO4f1Nj6Jvj3z1yA_v7ct06BX');
-async function sendAdminSecurityAlert(event,email=''){
+async function sendAdminSecurityAlert(event,email='',extra={}){
  try{
-  const {data,error}=await supabaseClient.functions.invoke('notify-enquiry',{body:{event,email:String(email||'').slice(0,254)}});
+  const {data,error}=await supabaseClient.functions.invoke('notify-enquiry',{body:{event,email:String(email||'').slice(0,254),...extra}});
   if(error){console.warn('Security alert request failed:',error.message);return false}
   if(!data?.emailSent)console.warn('Security alert email was not sent. Check RESEND_API_KEY and Resend sender configuration.');
   return data?.emailSent===true;
@@ -516,12 +516,12 @@ window.anvikaAdminLogin=async function(e){
    new Promise((_,reject)=>setTimeout(()=>reject(new Error('Login request timed out. Please check your internet connection and try again.')),20000))
   ]);
   const {data,error}=result;
-  if(error){loginError(error.message);sendAdminSecurityAlert('admin_login_failed',email);return false;}
+  if(error){const delivered=await sendAdminSecurityAlert('admin_login_failed',email,{details:String(error.message||'Invalid credentials').slice(0,240)});loginError(error.message+(delivered?' — security email sent.':' — security email delivery not confirmed; check Security settings.'));return false;}
   if(data.user?.id!==ADMIN_UID||String(data.user?.email||'').toLowerCase()!=='info.anvikafm@gmail.com'){
    await supabaseClient.auth.signOut();currentUser=null;loginError('This account is not authorised to access the ANVIKA Admin Portal.');return false;
   }
-  currentUser=data.user;$('password').value='';$('loginMessage').textContent='Login successful. Opening dashboard…';$('loginMessage').className='status ok';enterApp();
-  sendAdminSecurityAlert('admin_login_success',email).then(sent=>{if($('globalMessage'))notify(sent?'Security alert email sent successfully.':'Login successful, but security email was not delivered. Open Security to test email setup.',sent?'ok':'error')});
+  currentUser=data.user;$('password').value='';$('loginMessage').textContent='Login successful. Opening dashboard…';$('loginMessage').className='status ok';startAdminSecuritySession(false);enterApp();
+  const sent=await sendAdminSecurityAlert('admin_login_success',email,{details:'Admin password sign-in successful'});if($('globalMessage'))notify(sent?'Login successful. Security email sent.':'Login successful, but email delivery is not confirmed. Open Security and send a test email.',sent?'ok':'error');
  }catch(err){console.error('ANVIKA admin login error:',err);loginError('Login could not complete: '+(err?.message||String(err)));}
  finally{if(submit){submit.disabled=false;submit.textContent='Secure Login';}}
  return false;
@@ -531,9 +531,33 @@ const ADMIN_UID='fd61a953-9d7c-4fba-8c0e-a69b8f447d1f';
 let settings={},photos=[],currentUser=null,selectedPhotoIds=new Set();
 let adminSessionStartedAt=0,adminSessionStartPerf=0,adminSessionEnded=false,adminTamperObserver=null;
 async function securityAlert(event,email=''){return sendAdminSecurityAlert(event,email);}
-function startAdminSecuritySession(){ /* temporarily paused */ }
-async function endAdminSecuritySession(){return false;}
-function watchAdminTampering(){ /* temporarily paused */ }
+function startAdminSecuritySession(resumed=false){
+ adminSessionEnded=false;
+ const stored=Number(sessionStorage.getItem('anvika_admin_session_started_at')||0);
+ adminSessionStartedAt=stored>0?stored:Date.now();
+ if(!stored)sessionStorage.setItem('anvika_admin_session_started_at',String(adminSessionStartedAt));
+ adminSessionStartPerf=performance.now();
+ securityAlert('admin_login_success',currentUser?.email||'info.anvikafm@gmail.com',{details:resumed?'Existing authenticated admin session restored in this tab.':'Admin session started'}).catch(()=>{});
+}
+async function endAdminSecuritySession(reason='user_clicked_logout'){
+ if(adminSessionEnded)return false;
+ adminSessionEnded=true;
+ const started=Number(sessionStorage.getItem('anvika_admin_session_started_at')||adminSessionStartedAt||Date.now());
+ const durationSeconds=Math.max(0,Math.min(86400,Math.round((Date.now()-started)/1000)));
+ const delivered=await securityAlert('admin_session_end',currentUser?.email||'info.anvikafm@gmail.com',{durationSeconds,reason,details:'Admin session ended; duration measured in this browser tab.'});
+ sessionStorage.removeItem('anvika_admin_session_started_at');
+ return delivered;
+}
+function watchAdminTampering(){
+ if(adminTamperObserver||!document.body)return;
+ let reported=false;
+ adminTamperObserver=new MutationObserver(records=>{
+  if(reported||!currentUser)return;
+  const suspicious=records.some(record=>Array.from(record.removedNodes||[]).some(node=>node.nodeType===1&&(node.id==='app'||node.id==='loginView')));
+  if(suspicious){reported=true;securityAlert('admin_tamper_detected',currentUser.email,{details:'A protected admin root element was unexpectedly removed from the page.'}).catch(()=>{});}
+ });
+ adminTamperObserver.observe(document.body,{childList:true,subtree:true});
+}
 
 const titles={overview:'Dashboard',content:'Website Content',services:'Services Manager',leadership:'Owner & Vision',gallery:'Photo Gallery',contact:'Contact & SEO',enquiries:'Customer Enquiries',profile:'Company Profile PDF',testimonials:'Client Testimonials',faq:'FAQ Manager',careers:'Careers / Apply for Job',logo:'Logo Manager',export:'Website Export Centre',security:'Security & Account Protection',maintenance:'Maintenance & Site Availability'};
 function notify(t,type='ok'){const e=$('globalMessage');e.textContent=t;e.className='status '+type;window.scrollTo({top:0,behavior:'smooth'})}
@@ -544,14 +568,14 @@ $('refreshVisits')?.addEventListener('click',loadVisitorList);
 function updateAdminClock(){const now=new Date();$('adminDate').textContent=new Intl.DateTimeFormat('en-IN',{timeZone:'Asia/Kolkata',weekday:'short',day:'2-digit',month:'short',year:'numeric'}).format(now);$('adminTime').textContent=new Intl.DateTimeFormat('en-IN',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true}).format(now);}
 async function loadVisitorStats(){try{const {count:total,error}=await supabaseClient.from('site_visits').select('id',{count:'exact',head:true});if(error)throw error;const istDate=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());const istMidnight=new Date(istDate+'T00:00:00+05:30');const {count:today,error:todayError}=await supabaseClient.from('site_visits').select('id',{count:'exact',head:true}).gte('visited_at',istMidnight.toISOString());if(todayError)throw todayError;$('visitorCount').textContent=total??0;$('todayVisitorCount').textContent='Today (IST): '+(today??0)}catch(e){$('visitorCount').textContent='—';$('todayVisitorCount').textContent='Visitor analytics unavailable';console.error('Visitor stats unavailable:',e.message)}}
 function showResetForm(){ $('loginForm').classList.add('hidden');$('resetForm').classList.remove('hidden');$('loginMessage').textContent='Enter and confirm your new password.';$('loginMessage').className='status'; }
-async function checkSession(){try{const {data:{session},error}=await supabaseClient.auth.getSession();if(error)throw error;if(!session)return;if(session.user?.id!==ADMIN_UID||String(session.user?.email||'').toLowerCase()!=='info.anvikafm@gmail.com'){await supabaseClient.auth.signOut();currentUser=null;loginError('This account is not authorised to access the ANVIKA Admin Portal.');return}currentUser=session.user;enterApp()}catch(error){console.error('ANVIKA session verification failed:',error);loginError('Could not verify your admin session. Refresh the page and sign in again.')}}
+async function checkSession(){try{const {data:{session},error}=await supabaseClient.auth.getSession();if(error)throw error;if(!session)return;if(session.user?.id!==ADMIN_UID||String(session.user?.email||'').toLowerCase()!=='info.anvikafm@gmail.com'){await supabaseClient.auth.signOut();currentUser=null;loginError('This account is not authorised to access the ANVIKA Admin Portal.');return}currentUser=session.user;startAdminSecuritySession(true);enterApp()}catch(error){console.error('ANVIKA session verification failed:',error);loginError('Could not verify your admin session. Refresh the page and sign in again.')}}
 supabaseClient.auth.onAuthStateChange((event,session)=>{if(event==='PASSWORD_RECOVERY'&&session){showResetForm()}});
 $('forgotPassword').onclick=async()=>{const email=$('email').value.trim().toLowerCase();if(!email){loginError('Enter your admin email first.');$('email').focus();return}if(email!=='info.anvikafm@gmail.com'){loginError('Password reset is allowed only for the authorised ANVIKA admin email.');return}const {error}=await supabaseClient.auth.resetPasswordForEmail(email,{redirectTo:'https://anvikafm.github.io/admin/recover.html'});if(error){loginError(error.message);return} $('loginMessage').textContent='If this authorised admin account exists, a password reset email will be sent. Check its inbox and spam folder.';$('loginMessage').className='status ok'};
 $('resetForm').onsubmit=async e=>{e.preventDefault();const password=$('newPassword').value;if(password.length<12){loginError('Password must be at least 12 characters.');return}if(password!==$('confirmPassword').value){loginError('Passwords do not match.');return}const {error}=await supabaseClient.auth.updateUser({password});if(error){loginError(error.message);return}$('newPassword').value='';$('confirmPassword').value='';$('resetForm').classList.add('hidden');$('loginForm').classList.remove('hidden');$('loginMessage').textContent='Password updated. Sign in with your new password.';$('loginMessage').className='status ok';await supabaseClient.auth.signOut()};
 // Login handler is bound near the top of this script before dashboard initialisation.
 window.addEventListener('error',event=>{console.error('ANVIKA admin page error:',event.error||event.message);if($('loginView')&&!$('loginView').classList.contains('hidden'))loginError('Page error: '+(event.message||'Unknown JavaScript error'))});
 window.addEventListener('unhandledrejection',event=>{console.error('ANVIKA admin async error:',event.reason);if($('loginView')&&!$('loginView').classList.contains('hidden'))loginError('Connection error: '+(event.reason?.message||String(event.reason))) });
-async function logoutAdmin(){const buttons=[$('logout'),$('sidebarLogout')].filter(Boolean);buttons.forEach(b=>{b.disabled=true;b.textContent='Logging out…'});const {error}=await supabaseClient.auth.signOut();if(error){buttons.forEach((b,i)=>{b.disabled=false;b.textContent=i===0?'Logout':'↪  Logout'});notify('Logout failed: '+error.message,'error');return}const alertDelivered=await endAdminSecuritySession('user_clicked_logout');currentUser=null;$('app').classList.add('hidden');$('loginView').classList.remove('hidden');$('loginMessage').textContent=alertDelivered?'You have been securely logged out.':'Logged out. Security email delivery could not be confirmed.';$('loginMessage').className=alertDelivered?'status ok':'status error';buttons.forEach(b=>{b.disabled=false;b.textContent='Logout'})} $('logout').onclick=logoutAdmin;$('sidebarLogout').onclick=logoutAdmin;$('openEnquiriesQuick').onclick=()=>document.querySelector('.navbtn[data-tab="enquiries"]').click();
+async function logoutAdmin(){const buttons=[$('logout'),$('sidebarLogout')].filter(Boolean);buttons.forEach(b=>{b.disabled=true;b.textContent='Logging out…'});const alertDelivered=await endAdminSecuritySession('user_clicked_logout');const {error}=await supabaseClient.auth.signOut();if(error){adminSessionEnded=false;buttons.forEach((b,i)=>{b.disabled=false;b.textContent=i===0?'Logout':'↪  Logout'});notify('Logout failed: '+error.message,'error');return}currentUser=null;$('app').classList.add('hidden');$('loginView').classList.remove('hidden');$('loginMessage').textContent=alertDelivered?'You have been securely logged out.':'Logged out. Security email delivery could not be confirmed.';$('loginMessage').className=alertDelivered?'status ok':'status error';buttons.forEach(b=>{b.disabled=false;b.textContent='Logout'})} $('logout').onclick=logoutAdmin;$('sidebarLogout').onclick=logoutAdmin;$('openEnquiriesQuick').onclick=()=>document.querySelector('.navbtn[data-tab="enquiries"]').click();
 document.querySelectorAll('.navbtn').forEach(b=>b.onclick=()=>{document.querySelectorAll('.navbtn').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.section').forEach(x=>x.classList.remove('active'));b.classList.add('active');$('tab-'+b.dataset.tab).classList.add('active');$('pageTitle').textContent=titles[b.dataset.tab];if(b.dataset.tab==='enquiries')loadEnquiries();if(b.dataset.tab==='careers')loadCareerApplications()});
 async function loadEnquiries(){
  const root=$('enquiriesList'),filter=$('enquiryFilter');
