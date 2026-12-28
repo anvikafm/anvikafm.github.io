@@ -1155,20 +1155,6 @@ function applyAnvikaMaintenance(settings={}){
 </script>
 
 <script>
-(()=>{
- const selector=document.getElementById('publicLanguageSelect');
- if(!selector)return;
- selector.addEventListener('change',()=>{
-  const language=selector.value;
-  if(language==='en'){window.location.href='https://anvikafm.github.io/';return;}
-  if(language==='hi'){
-   const current=window.location.href.split('#')[0];
-   window.location.href='https://translate.google.com/translate?sl=auto&tl=hi&u='+encodeURIComponent(current);
-  }
- });
-})();
-</script>
-<script>
 /* ANVIKA_LANGUAGE_SWITCH_V1 */
 (function(){
  const select=document.getElementById('publicLanguageSelect');if(!select)return;
@@ -1190,6 +1176,49 @@ function applyAnvikaMaintenance(settings={}){
  select.addEventListener('change',()=>apply(select.value));
  let saved='en';try{saved=localStorage.getItem('anvika-site-language')==='hi'?'hi':'en'}catch(e){}select.value=saved;apply(saved);
  window.ANVIKA_setLanguage=lang=>{select.value=lang==='hi'?'hi':'en';apply(select.value)};
+})();
+</script>
+<script>
+/* ANVIKA bilingual extension: default FAQ, career and feedback labels */
+(function(){
+ const selector=document.getElementById('publicLanguageSelect');if(!selector)return;
+ const translations=[
+ ['#newyear-art div div:last-child','WELCOME THE NEW YEAR','नववर्ष का स्वागत है'],
+ ['#service-areas .cards article:nth-child(1) h3','Chas','चास'],['#service-areas .cards article:nth-child(2) h3','Bokaro','बोकारो'],
+ ['#careerApplicationForm label[for="careerApplicantName"]','Full Name *','पूरा नाम *'],['#careerApplicationForm label[for="careerApplicantPhone"]','Mobile Number *','मोबाइल नंबर *'],['#careerApplicationForm label[for="careerApplicantEmail"]','Email Address *','ईमेल पता *'],['#careerApplicationForm label','Qualification *','योग्यता *'],['#careerApplicationForm label[for="careerResumeFile"]','Upload Resume / CV * (PDF, DOC, DOCX, JPG, PNG · max 10 MB)','रिज़्यूमे / CV अपलोड करें * (PDF, DOC, DOCX, JPG, PNG · अधिकतम 10 MB)'],['#careerApplicationForm .full small.help','Choose your resume file directly from your mobile or computer.','अपने मोबाइल या कंप्यूटर से सीधे रिज़्यूमे फ़ाइल चुनें।'],['#careerApplicationForm button[type="submit"]','Submit Application →','आवेदन जमा करें →'],
+ ['#publicFeedbackForm label[for="feedbackName"]','Your name *','आपका नाम *'],['#publicFeedbackForm label[for="feedbackOrg"]','Organisation / Company (optional)','संस्था / कंपनी (वैकल्पिक)'],['#publicFeedbackForm label:nth-of-type(3)','Your rating *','आपकी रेटिंग *'],['#publicFeedbackForm label[for="feedbackText"]','Your feedback *','आपकी प्रतिक्रिया *'],['#publicFeedbackForm button[type="submit"]','Submit Feedback','प्रतिक्रिया भेजें'],['#approvedFeedback .section-head h2','What Our Clients Say','हमारे ग्राहक क्या कहते हैं'],
+ ['#contact .contact-line:nth-child(1) b','Business','व्यवसाय'],['#contact .contact-line:nth-child(2) b','Location','स्थान'],['#contact .contact-line:nth-child(3) b','Phone','फ़ोन'],['#contact .contact-line:nth-child(4) b','Email','ईमेल'],['#contact .contact-line:nth-child(5) b','Services','सेवाएँ'],
+ ['#careerApplicationForm input[name="qualification"]','e.g. Graduate / 12th','जैसे स्नातक / 12वीं'],['#careerApplicationForm input[name="experience"]','e.g. 2 years / Fresher','जैसे 2 वर्ष / फ्रेशर'],['#careerApplicationForm input[name="current_location"]','City, State','शहर, राज्य'],['#careerApplicationForm textarea[name="message"]','Tell us briefly about yourself','अपने बारे में संक्षेप में बताएँ'],['#feedbackName','Enter your name','अपना नाम दर्ज करें'],['#feedbackOrg','Company or organisation','कंपनी या संस्था'],['#feedbackText','Tell us about your experience...','अपने अनुभव के बारे में बताएँ...']
+ ];
+ const attrs=[
+ ['#careerApplicationForm input[name="qualification"]','placeholder','e.g. Graduate / 12th','जैसे स्नातक / 12वीं'],['#careerApplicationForm input[name="experience"]','placeholder','e.g. 2 years / Fresher','जैसे 2 वर्ष / फ्रेशर'],['#careerApplicationForm input[name="current_location"]','placeholder','City, State','शहर, राज्य'],['#careerApplicationForm textarea[name="message"]','placeholder','Tell us briefly about yourself','अपने बारे में संक्षेप में बताएँ'],['#feedbackName','placeholder','Enter your name','अपना नाम दर्ज करें'],['#feedbackOrg','placeholder','Company or organisation','कंपनी या संस्था'],['#feedbackText','placeholder','Tell us about your experience...','अपने अनुभव के बारे में बताएँ...']
+ ];
+ const faq={
+ 'Which services does ANVIKA provide?':'ANVIKA कौन-कौन सी सेवाएँ प्रदान करता है?',
+ 'ANVIKA provides integrated facility management, housekeeping, deep cleaning and trained manpower support for hospitals, offices and commercial facilities.':'ANVIKA अस्पतालों, कार्यालयों और व्यावसायिक संस्थानों के लिए एकीकृत सुविधा प्रबंधन, हाउसकीपिंग, डीप क्लीनिंग और प्रशिक्षित मैनपावर सहायता प्रदान करता है।',
+ 'Which locations does ANVIKA serve?':'ANVIKA किन क्षेत्रों में सेवाएँ प्रदान करता है?',
+ 'We serve clients in Chas and Bokaro, Jharkhand. For nearby locations, please contact our team to confirm availability.':'हम झारखंड के चास और बोकारो में सेवाएँ प्रदान करते हैं। आसपास के क्षेत्रों में उपलब्धता जानने के लिए हमारी टीम से संपर्क करें।',
+ 'Can I request housekeeping services for a hospital or office?':'क्या मैं अस्पताल या कार्यालय के लिए हाउसकीपिंग सेवा ले सकता हूँ?',
+ 'Yes. Share your facility type, location and service requirements with us. Our team will review the scope and discuss a suitable service plan.':'हाँ। अपनी सुविधा का प्रकार, स्थान और सेवा की आवश्यकता बताएँ। हमारी टीम जानकारी की समीक्षा करके उपयुक्त सेवा योजना पर चर्चा करेगी।',
+ 'How can I request a quotation?':'मैं कोटेशन कैसे प्राप्त कर सकता हूँ?',
+ 'Call +91 82280 15480 or submit the enquiry form on our website. Please include your location and the services you need.':'+91 82280 15480 पर कॉल करें या वेबसाइट पर पूछताछ फ़ॉर्म भरें। कृपया अपना स्थान और आवश्यक सेवाएँ बताएँ।',
+ 'Can ANVIKA provide trained manpower?':'क्या ANVIKA प्रशिक्षित मैनपावर उपलब्ध करा सकता है?',
+ 'Yes. Manpower requirements are assessed according to the role, number of staff, site needs and project schedule.':'हाँ। कर्मचारियों की भूमिका, संख्या, साइट की आवश्यकता और परियोजना की समय-सारणी के अनुसार मैनपावर की व्यवस्था का आकलन किया जाता है।',
+ 'How can I contact ANVIKA?':'मैं ANVIKA से कैसे संपर्क कर सकता हूँ?',
+ 'Call +91 82280 15480, email info.anvikafm@gmail.com or use the website enquiry form.':'+91 82280 15480 पर कॉल करें, info.anvikafm@gmail.com पर ईमेल करें या वेबसाइट का पूछताछ फ़ॉर्म इस्तेमाल करें।'
+ };
+ const originals=new Map(),attributeOriginals=new Map(),faqOriginals=new WeakMap();
+ translations.forEach(([sel,en])=>{const el=document.querySelector(sel);if(el)originals.set(sel,el.innerHTML)});
+ attrs.forEach(([sel,attr,en])=>{const el=document.querySelector(sel);if(el)attributeOriginals.set(sel+'|'+attr,el.getAttribute(attr)||en)});
+ function apply(){
+  const hi=selector.value==='hi';translations.forEach(([sel,en,hn])=>{const el=document.querySelector(sel);if(el&&hn)el.innerHTML=hi?hn:(originals.get(sel)??en)});
+  attrs.forEach(([sel,attr,en,hn])=>{const el=document.querySelector(sel);if(el)el.setAttribute(attr,hi?hn:(attributeOriginals.get(sel+'|'+attr)??en))});
+  document.querySelectorAll('#publicFaqList .anvika-faq-item').forEach(item=>{const q=item.querySelector('summary span:nth-child(2)'),a=item.querySelector('.anvika-faq-answer');if(!q||!a)return;if(!faqOriginals.has(item))faqOriginals.set(item,{q:q.textContent,a:a.textContent});const original=faqOriginals.get(item);q.textContent=hi?(faq[original.q]||original.q):original.q;a.textContent=hi?(faq[original.a]||original.a):original.a});
+  const more=document.getElementById('publicFaqMore');if(more){const label=more.querySelector('span');if(label){const count=Math.max(0,document.querySelectorAll('#publicFaqList .anvika-faq-item').length-5);label.textContent=more.getAttribute('aria-expanded')==='true'?(hi?'कम दिखाएँ ↑':'Show Less ↑'):(hi?'और प्रश्न ('+count+') ↓':'More Questions ('+count+') ↓')}}
+ }
+ selector.addEventListener('change',apply);
+ const faqRoot=document.getElementById('publicFaqList');if(faqRoot)new MutationObserver(apply).observe(faqRoot,{childList:true,subtree:true});
+ apply();
 })();
 </script>
 </body></html>
