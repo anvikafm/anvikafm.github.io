@@ -240,7 +240,7 @@ $('newYearForm').onsubmit=async e=>{
 $('contentForm').onsubmit=async e=>{e.preventDefault();try{await saveSettings(readFields('contentForm'));notify('Homepage content saved.')}catch(err){notify(err.message,'error')}};
 
 $('ownersForm').onsubmit=async e=>{e.preventDefault();try{await saveSettings(readFields('ownersForm'));notify('Owner profiles, mission, vision and approach saved.')}catch(err){notify('Could not save owner details: '+err.message,'error')}};
-$('careerSettingsForm').onsubmit=async e=>{e.preventDefault();try{const email=$('careerEmail').value.trim();if(email&&!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email))throw new Error('Enter a valid careers email address.');await saveSettings({careersEnabled:$('careersEnabled').checked,careerPositions:$('careerPositions').value.trim(),careerEmail:email});notify('Careers settings saved.')}catch(err){notify('Could not save careers settings: '+err.message,'error')}};
+$('careerSettingsForm').onsubmit=async e=>{e.preventDefault();try{const email=$('careerEmail').value.trim();if(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))throw new Error('Enter a valid careers email address.');await saveSettings({careersEnabled:$('careersEnabled').checked,careerPositions:$('careerPositions').value.trim(),careerEmail:email});notify('Careers settings saved.')}catch(err){notify('Could not save careers settings: '+err.message,'error')}};
 function escapeProfileHtml(value){return String(value??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;')}
 $('downloadCompanyProfile').onclick=()=>{
  const s={...settings,...readFields('contactForm')};
