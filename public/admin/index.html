@@ -1380,7 +1380,7 @@ async function captureCompleteExportPayload(){
  const status=$('completeWebsiteExportStatus');
  if(status)status.textContent='Preparing both Admin and Public website files…';
  const publicHtml=await capturePublicWebsite();
- if(!publicHtml)throw new Error('Public website could not be captured. Allow pop-ups and retry.');
+ if(!publicHtml)throw new Error('The latest live public website could not be refreshed. Export was stopped to prevent an outdated copy. Please retry.');
  const adminResponse=await fetch(new URL('index.html',location.href).href,{cache:'no-store',credentials:'same-origin'});
  if(!adminResponse.ok)throw new Error('Admin source could not be read (HTTP '+adminResponse.status+').');
  const recoveryResponse=await fetch(new URL('recover.html',location.href).href,{cache:'no-store',credentials:'same-origin'});
