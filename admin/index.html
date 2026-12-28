@@ -49,7 +49,7 @@ async function sendAdminSecurityAlert(event,email=''){
 }
 
 const $=id=>document.getElementById(id);
-const categories=['Hospital Housekeeping','Office Deep Cleaning','Security Services','Manpower Services','Glass & Floor Cleaning','Hospital Facility Management','Machine & Equipment Maintenance'];
+const categories=['Hospital Housekeeping','Office Deep Cleaning','Manpower Services','Glass & Floor Cleaning','Hospital Facility Management','Machine & Equipment Maintenance'];
 const ADMIN_UID='fd61a953-9d7c-4fba-8c0e-a69b8f447d1f';
 let settings={},photos=[],currentUser=null,selectedPhotoIds=new Set();
 let adminSessionStartedAt=0,adminSessionStartPerf=0,adminSessionEnded=false,adminTamperObserver=null;
@@ -223,7 +223,7 @@ $('exportEnquiries')?.addEventListener('click',exportCsv);
 $('exportSheets')?.addEventListener('click',()=>{exportCsv();window.open('https://sheets.new','_blank','noopener');notify('CSV download ho rahi hai. Google Sheets mein File → Import → Upload se CSV select karo.')});
 $('refreshEnquiries').onclick=loadEnquiries;
 async function loadAll(){await Promise.all([loadSettings(),loadPhotos()])}
-async function loadSettings(){try{const {data,error}=await supabase.from('site_settings').select('data').eq('id','main').single();if(error)throw error;settings=data.data||{};fillForm('contentForm',settings);fillForm('contactForm',settings);$('newYearEnabled').checked=settings.newYearEnabled===undefined?true:settings.newYearEnabled===true||settings.newYearEnabled==='true';$('newYearTitle').value=settings.newYearTitle||'Happy New Year 2027!';$('newYearMessage').value=settings.newYearMessage||'ANVIKA परिवार की ओर से आपको और आपके परिवार को नववर्ष 2027 की हार्दिक शुभकामनाएँ। नया साल आपके जीवन में खुशियाँ, स्वास्थ्य, सफलता और समृद्धि लेकर आए।';$('newYearImageUrl').value=settings.newYearImageUrl||'';renderServices();$('serviceCount').textContent=(settings.services||[]).length}catch(e){notify('Settings load failed: '+e.message,'error')}}
+async function loadSettings(){try{const {data,error}=await supabase.from('site_settings').select('data').eq('id','main').single();if(error)throw error;settings=data.data||{};fillForm('contentForm',settings);fillForm('contactForm',settings);fillForm('ownersForm',settings);$('careersEnabled').checked=settings.careersEnabled===true||settings.careersEnabled==='true';$('careerPositions').value=settings.careerPositions||'';$('careerEmail').value=settings.careerEmail||'';$('newYearEnabled').checked=settings.newYearEnabled===undefined?true:settings.newYearEnabled===true||settings.newYearEnabled==='true';$('newYearTitle').value=settings.newYearTitle||'Happy New Year 2027!';$('newYearMessage').value=settings.newYearMessage||'ANVIKA परिवार की ओर से आपको और आपके परिवार को नववर्ष 2027 की हार्दिक शुभकामनाएँ। नया साल आपके जीवन में खुशियाँ, स्वास्थ्य, सफलता और समृद्धि लेकर आए।';$('newYearImageUrl').value=settings.newYearImageUrl||'';renderServices();$('serviceCount').textContent=(settings.services||[]).length}catch(e){notify('Settings load failed: '+e.message,'error')}}
 function fillForm(id,data){const f=$(id);Object.keys(data).forEach(k=>{if(f.elements[k])f.elements[k].value=data[k]??''})}
 function readFields(id){const o={};new FormData($(id)).forEach((v,k)=>o[k]=String(v).trim());return o}
 
@@ -265,7 +265,7 @@ function renderTestimonials(){
   const feedback=document.createElement('p');feedback.textContent=item.feedback;
   const status=document.createElement('small');status.textContent='Status: '+item.status+' · '+new Date(item.created_at).toLocaleString('en-IN');
   const actions=document.createElement('div');actions.className='actions';
-  [['approved','Approve'],['rejected','Reject']].forEach(([value,label])=>{const b=document.createElement('button');b.type='button';b.className='btn '+(value==='rejected'?'danger':'');b.textContent=label;b.disabled=item.status===value;b.onclick=async()=>{b.disabled=true;const {error}=await supabase.from('client_feedback').update({status:value}).eq('id',item.id);if(error){notify('Feedback update failed: '+error.message,'error');b.disabled=false;return}item.status=value;notify('Testimonial '+label.toLowerCase()+'d.');renderTestimonials()};actions.append(b)});
+  [['approved','Approve'],['rejected','Reject']].forEach(([value,label])=>{const b=document.createElement('button');b.type='button';b.className='btn '+(value==='rejected'?'danger':'');b.textContent=label;b.disabled=item.status===value;b.onclick=async()=>{b.disabled=true;const {error}=await supabase.from('client_feedback').update({status:value}).eq('id',item.id);if(error){notify('Feedback update failed: '+error.message,'error');b.disabled=false;return}item.status=value;notify(value==='approved'?'Testimonial approved.':'Testimonial rejected.');renderTestimonials()};actions.append(b)});
   const del=document.createElement('button');del.type='button';del.className='btn danger';del.textContent='Delete';del.onclick=async()=>{if(!confirm('Permanently delete this testimonial?'))return;const {error}=await supabase.from('client_feedback').delete().eq('id',item.id);if(error){notify('Delete failed: '+error.message,'error');return}testimonialsCache=testimonialsCache.filter(x=>x.id!==item.id);renderTestimonials();notify('Testimonial deleted.')};
   actions.append(del);body.append(heading,org,feedback,status,actions);card.append(body);root.append(card)
  })
