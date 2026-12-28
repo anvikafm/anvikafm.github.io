@@ -793,8 +793,13 @@ $('contactForm').onsubmit=async e=>{e.preventDefault();try{await saveSettings(re
 function localDateTimeValue(iso){
  if(!iso)return '';
  const d=new Date(iso);if(Number.isNaN(d.getTime()))return '';
- const pad=n=>String(n).padStart(2,'0');
- return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+'T'+pad(d.getHours())+':'+pad(d.getMinutes());
+ const parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(d);
+ const v=Object.fromEntries(parts.map(p=>[p.type,p.value]));
+ return v.year+'-'+v.month+'-'+v.day+'T'+v.hour+':'+v.minute;
+}
+function parseIndiaDateTime(value){
+ if(!value)return new Date(NaN);
+ return new Date(value+':00+05:30');
 }
 function formatMaintenanceTime(iso){
  if(!iso)return 'Not set';
@@ -849,7 +854,7 @@ async function saveMaintenanceSettings(modeOverride){
  let startAt='',endAt='';
  if(mode==='scheduled'){
   if(!startRaw||!endRaw)throw new Error('Scheduled maintenance ke liye start aur end date/time dono bharna zaroori hai.');
-  const startDate=new Date(startRaw),endDate=new Date(endRaw);
+  const startDate=parseIndiaDateTime(startRaw),endDate=parseIndiaDateTime(endRaw);
   if(!Number.isFinite(startDate.getTime())||!Number.isFinite(endDate.getTime())||endDate<=startDate)throw new Error('End date/time, start date/time ke baad hona chahiye.');
   if(endDate.getTime()-startDate.getTime()>31*24*60*60*1000)throw new Error('Ek schedule maximum 31 din ka rakhein.');
   startAt=startDate.toISOString();endAt=endDate.toISOString();
