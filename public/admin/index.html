@@ -270,7 +270,7 @@ label{color:#30425c;font-size:.86rem;letter-spacing:.01em}
 <div id="loginView" class="login-wrap"><div class="login-card"><div class="brand"><img src="../anvika-logo.jpg" alt="ANVIKA"><span>ADMIN PORTAL</span></div><h1>Welcome back</h1><p class="muted">Sign in to manage your ANVIKA website.</p><form id="loginForm"><label for="email">Admin email</label><input id="email" type="email" autocomplete="username" required><label for="password">Admin password</label><input id="password" type="password" autocomplete="current-password" required><p><button class="btn" type="submit">Secure Login</button> <button class="btn secondary" id="sendMagicLink" type="button">Email me a secure login link</button> <button class="btn secondary" id="forgotPassword" type="button">Forgot password?</button> <a class="btn secondary" href="recover.html" style="display:inline-block;text-decoration:none">Admin recovery</a></p></form><form id="resetForm" class="hidden"><label for="newPassword">New password</label><input id="newPassword" type="password" minlength="12" autocomplete="new-password" required><label for="confirmPassword">Confirm new password</label><input id="confirmPassword" type="password" minlength="12" autocomplete="new-password" required><p><button class="btn" type="submit">Update password</button></p></form><div id="loginMessage" class="status hidden" role="status"></div></div></div>
 
 <div id="app" class="layout hidden"><aside class="sidebar"><div class="brand"><img src="../anvika-logo.jpg" alt="ANVIKA"><span>ADMIN</span></div><nav>
-<button class="navbtn active" data-tab="overview">▦ &nbsp; Dashboard</button><button class="navbtn" data-tab="content">✎ &nbsp; Website Content</button><button class="navbtn" data-tab="services">⚙ &nbsp; Services</button><button class="navbtn" data-tab="leadership">♙ &nbsp; Owner & Vision</button><button class="navbtn" data-tab="gallery">▧ &nbsp; Photo Gallery</button><button class="navbtn" data-tab="contact">☎ &nbsp; Contact & SEO</button><button class="navbtn" data-tab="enquiries">✉ &nbsp; Enquiries</button><button class="navbtn" data-tab="profile">▤ &nbsp; Company Profile PDF</button><button class="navbtn" data-tab="testimonials">☆ &nbsp; Client Testimonials</button><button class="navbtn" data-tab="faq">❔ &nbsp; FAQ Manager</button><button class="navbtn" data-tab="careers">♙ &nbsp; Careers / Apply for Job</button><button class="navbtn" data-tab="logo">◉ &nbsp; Logo Manager</button><button class="navbtn" data-tab="export">⇩ &nbsp; Website Export</button><button class="navbtn" data-tab="security">🔒 &nbsp; Security</button>
+<button class="navbtn active" data-tab="overview">▦ &nbsp; Dashboard</button><button class="navbtn" data-tab="content">✎ &nbsp; Website Content</button><button class="navbtn" data-tab="services">⚙ &nbsp; Services</button><button class="navbtn" data-tab="leadership">♙ &nbsp; Owner & Vision</button><button class="navbtn" data-tab="gallery">▧ &nbsp; Photo Gallery</button><button class="navbtn" data-tab="contact">☎ &nbsp; Contact & SEO</button><button class="navbtn" data-tab="enquiries">✉ &nbsp; Enquiries</button><button class="navbtn" data-tab="profile">▤ &nbsp; Company Profile PDF</button><button class="navbtn" data-tab="testimonials">☆ &nbsp; Client Testimonials</button><button class="navbtn" data-tab="faq">❔ &nbsp; FAQ Manager</button><button class="navbtn" data-tab="careers">♙ &nbsp; Careers / Apply for Job</button><button class="navbtn" data-tab="logo">◉ &nbsp; Logo Manager</button><button class="navbtn" data-tab="export">⇩ &nbsp; Website Export</button><button class="navbtn" data-tab="security">🔒 &nbsp; Security</button><button class="navbtn" data-tab="maintenance">🛠 &nbsp; Maintenance Mode</button>
 </nav><div class="side-note">ANVIKA Integrated Facility Management<br>Secure website management</div><button class="btn secondary" id="sidebarLogout" type="button" style="width:calc(100% - 16px);margin:14px 8px">↪ &nbsp; Logout</button><div id="adminClock" style="margin:18px 8px;padding:13px 12px;border:1px solid #ffffff26;border-radius:10px;background:#ffffff0d;color:#fff"><div style="font-size:.75rem;color:#aebbd0">DATE & LOCAL TIME</div><strong id="adminDate" style="display:block;margin-top:6px;font-size:.9rem">—</strong><strong id="adminTime" style="display:block;font-size:1.2rem;margin-top:3px">—</strong></div></aside>
 <main class="main"><header class="top"><div><h1 id="pageTitle">Dashboard</h1><div class="muted">Manage your public website from one place.</div></div><div class="row"><a class="btn secondary" href="../" target="_blank" rel="noopener">View Website ↗</a><button class="btn secondary" id="logout">Logout</button></div></header>
 <div id="globalMessage" class="status hidden" role="status"></div>
@@ -353,6 +353,63 @@ label{color:#30425c;font-size:.86rem;letter-spacing:.01em}
 <div class="main-card"><h2>Website Logo Manager</h2><p class="help">Yahan se aap jab chahein ANVIKA ka logo badal sakte hain. Naya logo save hote hi public website ke header aur Company Profile panel mein update ho jayega. Baaki website content nahi badlega.</p>
 <div class="uploadbox"><label for="brandLogoFile">Choose new logo (PNG, JPG, WEBP · max 5 MB)</label><input id="brandLogoFile" type="file" accept="image/png,image/jpeg,image/webp"><div class="owner-upload-preview"><img id="brandLogoPreview" alt="Logo preview" class="hidden" style="object-fit:contain;border-radius:12px"><p class="help" id="brandLogoHint">Current logo preview will appear here. Choose a new image to preview it before saving.</p></div><div id="brandLogoStatus" class="status hidden" role="status"></div><button class="btn" id="saveBrandLogo" type="button" disabled>Save & Publish Logo</button><button class="btn secondary" id="reloadBrandLogo" type="button">Refresh current logo</button></div>
 </div></section>
+
+<section id="tab-maintenance" class="section">
+ <div class="main-card">
+  <h2>🛠 Website Live / Maintenance Control</h2>
+  <p class="help">Yahan se aap website ko live rakh sakte hain, turant maintenance screen chala sakte hain, ya future date/time ke liye maintenance schedule kar sakte hain. Scheduled maintenance start aur end time par automatically apply hogi (India time).</p>
+  <div id="maintenanceCurrentStatus" class="status" role="status">Loading current website status…</div>
+  <form id="maintenanceForm">
+   <div class="form-grid">
+    <div class="full">
+     <label for="maintenanceMode">Website status</label>
+     <select id="maintenanceMode" name="maintenanceMode">
+      <option value="live">🟢 Live Now — website public ke liye open rahegi</option>
+      <option value="maintenance">🔴 Maintenance Now — abhi maintenance screen dikhaye</option>
+      <option value="scheduled">🗓 Scheduled Maintenance — selected time par automatically on/off</option>
+     </select>
+    </div>
+    <div>
+     <label for="maintenanceStartAt">Maintenance start date & time (India time)</label>
+     <input id="maintenanceStartAt" name="maintenanceStartAt" type="datetime-local">
+    </div>
+    <div>
+     <label for="maintenanceEndAt">Maintenance end date & time (India time)</label>
+     <input id="maintenanceEndAt" name="maintenanceEndAt" type="datetime-local">
+    </div>
+    <div class="full">
+     <label for="maintenanceTitle">Public notice heading</label>
+     <input id="maintenanceTitle" name="maintenanceTitle" maxlength="120" placeholder="Scheduled Website Maintenance">
+    </div>
+    <div class="full">
+     <label for="maintenanceMessage">Reason / public notice message</label>
+     <textarea id="maintenanceMessage" name="maintenanceMessage" maxlength="1200" rows="4" placeholder="We are improving our website to serve you better. We apologise for the inconvenience."></textarea>
+    </div>
+    <div class="full">
+     <label style="display:flex;align-items:center;gap:10px;font-weight:700">
+      <input id="publishMaintenanceNotice" name="publishMaintenanceNotice" type="checkbox" value="true" style="width:auto">
+      Public website par upcoming maintenance notice bhi dikhayein
+     </label>
+     <p class="help">Schedule future ka hai to public website ke top par date, time aur reason ka notice dikhega. Maintenance ke dauran full-screen notice dikhega. End time ke baad website automatically live ho jayegi.</p>
+    </div>
+    <div class="full" style="display:flex;gap:10px;flex-wrap:wrap">
+     <button class="btn" type="submit">Save Maintenance Settings</button>
+     <button class="btn danger" id="maintenanceStartNow" type="button">Start Maintenance Now</button>
+     <button class="btn secondary" id="maintenanceGoLive" type="button">Go Live Now</button>
+    </div>
+   </div>
+  </form>
+  <div id="maintenanceSaveStatus" class="status hidden" role="status" style="margin-top:12px"></div>
+  <div class="status" style="margin-top:16px">
+   <b>Important</b><br>
+   • Live Now: public website normal dikhegi.<br>
+   • Maintenance Now: public visitors ko maintenance notice dikhega; Admin login alag se accessible rahega.<br>
+   • Scheduled Maintenance: notice pehle se public ko dikhega, start time par maintenance screen aur end time par website automatically live ho jayegi.<br>
+   • Date/time India Standard Time (IST) ke hisaab se set karein. Ye website maintenance display mode hai; hosting/server ko delete ya disable nahi karta.
+  </div>
+ </div>
+</section>
+
 <section id="tab-security" class="section">
  <div class="main-card">
   <h2>🔒 Security & Account Protection</h2>
@@ -420,7 +477,7 @@ function startAdminSecuritySession(){ /* temporarily paused */ }
 async function endAdminSecuritySession(){return false;}
 function watchAdminTampering(){ /* temporarily paused */ }
 
-const titles={overview:'Dashboard',content:'Website Content',services:'Services Manager',leadership:'Owner & Vision',gallery:'Photo Gallery',contact:'Contact & SEO',enquiries:'Customer Enquiries',profile:'Company Profile PDF',testimonials:'Client Testimonials',faq:'FAQ Manager',careers:'Careers / Apply for Job',logo:'Logo Manager',export:'Website Export Centre',security:'Security & Account Protection'};
+const titles={overview:'Dashboard',content:'Website Content',services:'Services Manager',leadership:'Owner & Vision',gallery:'Photo Gallery',contact:'Contact & SEO',enquiries:'Customer Enquiries',profile:'Company Profile PDF',testimonials:'Client Testimonials',faq:'FAQ Manager',careers:'Careers / Apply for Job',logo:'Logo Manager',export:'Website Export Centre',security:'Security & Account Protection',maintenance:'Maintenance & Site Availability'};
 function notify(t,type='ok'){const e=$('globalMessage');e.textContent=t;e.className='status '+type;window.scrollTo({top:0,behavior:'smooth'})}
 function loginError(t){$('loginMessage').textContent=t;$('loginMessage').className='status error'}
 function enterApp(){ $('loginView').classList.add('hidden');$('app').classList.remove('hidden');loadAll();loadVisitorStats();loadVisitorList();updateAdminClock();setInterval(updateAdminClock,1000); }
@@ -517,7 +574,7 @@ $('exportEnquiries')?.addEventListener('click',exportCsv);
 $('exportSheets')?.addEventListener('click',()=>{exportCsv();window.open('https://sheets.new','_blank','noopener');notify('CSV download ho rahi hai. Google Sheets mein File → Import → Upload se CSV select karo.')});
 $('refreshEnquiries').onclick=loadEnquiries;
 async function loadAll(){await Promise.all([loadSettings(),loadPhotos()])}
-async function loadSettings(){try{const {data,error}=await supabaseClient.from('site_settings').select('data').eq('id','main').single();if(error)throw error;settings=data.data||{};fillForm('contentForm',settings);fillForm('contactForm',settings);fillForm('festivalForm',settings);fillForm('leadershipForm',settings);fillForm('profilePdfForm',settings);fillForm('testimonialsForm',settings);loadPublicFeedback();fillForm('faqForm',settings);if(!String(settings.faqItems||'').trim())$('faqForm').elements.faqItems.value="Which services does ANVIKA provide? | ANVIKA provides integrated facility management, housekeeping, deep cleaning and trained manpower support for hospitals, offices and commercial facilities.\nWhich locations does ANVIKA serve? | We serve clients in Chas and Bokaro, Jharkhand. For nearby locations, please contact our team to confirm availability.\nCan I request housekeeping services for a hospital or office? | Yes. Share your facility type, location and service requirements with us. Our team will review the scope and discuss a suitable service plan.\nHow can I request a quotation? | Call +91 82280 15480 or submit the enquiry form on our website. Please include your location and the services you need.\nCan ANVIKA provide trained manpower? | Yes. Manpower requirements are assessed according to the role, number of staff, site needs and project schedule.\nHow can I contact ANVIKA? | Call +91 82280 15480, email info.anvikafm@gmail.com or use the website enquiry form.";renderFAQEditor($('faqForm').elements.faqItems.value);fillForm('careersForm',settings);renderBrandLogo();renderOwnerPhotos();renderServices();$('serviceCount').textContent=(settings.services||[]).length}catch(e){notify('Settings load failed: '+e.message,'error')}}
+async function loadSettings(){try{const {data,error}=await supabaseClient.from('site_settings').select('data').eq('id','main').single();if(error)throw error;settings=data.data||{};fillForm('contentForm',settings);fillMaintenanceForm();fillForm('contactForm',settings);fillForm('festivalForm',settings);fillForm('leadershipForm',settings);fillForm('profilePdfForm',settings);fillForm('testimonialsForm',settings);loadPublicFeedback();fillForm('faqForm',settings);if(!String(settings.faqItems||'').trim())$('faqForm').elements.faqItems.value="Which services does ANVIKA provide? | ANVIKA provides integrated facility management, housekeeping, deep cleaning and trained manpower support for hospitals, offices and commercial facilities.\nWhich locations does ANVIKA serve? | We serve clients in Chas and Bokaro, Jharkhand. For nearby locations, please contact our team to confirm availability.\nCan I request housekeeping services for a hospital or office? | Yes. Share your facility type, location and service requirements with us. Our team will review the scope and discuss a suitable service plan.\nHow can I request a quotation? | Call +91 82280 15480 or submit the enquiry form on our website. Please include your location and the services you need.\nCan ANVIKA provide trained manpower? | Yes. Manpower requirements are assessed according to the role, number of staff, site needs and project schedule.\nHow can I contact ANVIKA? | Call +91 82280 15480, email info.anvikafm@gmail.com or use the website enquiry form.";renderFAQEditor($('faqForm').elements.faqItems.value);fillForm('careersForm',settings);renderBrandLogo();renderOwnerPhotos();renderServices();$('serviceCount').textContent=(settings.services||[]).length}catch(e){notify('Settings load failed: '+e.message,'error')}}
 let selectedBrandLogo=null,brandLogoObjectUrl=null;
 function renderBrandLogo(){
  const path=String(settings.logoStoragePath||'').trim(),img=$('brandLogoPreview'),hint=$('brandLogoHint');
@@ -650,6 +707,65 @@ $('downloadCompanyProfile').onclick=()=>{
 
 $('festivalForm').onsubmit=async e=>{e.preventDefault();try{const values=readFields('festivalForm');if(values.newYearMode==='custom'&&(!values.newYearDate||!values.newYearTitle||!values.newYearMessage)){notify('For a custom wish, choose a date and enter both a headline and message.','error');return}if(values.newYearImageUrl){const u=new URL(values.newYearImageUrl);if(u.protocol!=='https:')throw new Error('Poster image URL must use HTTPS.')}await saveSettings(values);notify('Festival wishes saved. Refresh the public website to see the update.')}catch(err){notify(err.message,'error')}};
 $('contactForm').onsubmit=async e=>{e.preventDefault();try{await saveSettings(readFields('contactForm'));notify('Contact and SEO details saved.')}catch(err){notify(err.message,'error')}};
+
+function localDateTimeValue(iso){
+ if(!iso)return '';
+ const d=new Date(iso);if(Number.isNaN(d.getTime()))return '';
+ const pad=n=>String(n).padStart(2,'0');
+ return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+'T'+pad(d.getHours())+':'+pad(d.getMinutes());
+}
+function formatMaintenanceTime(iso){
+ if(!iso)return 'Not set';
+ const d=new Date(iso);if(Number.isNaN(d.getTime()))return 'Not set';
+ return d.toLocaleString('en-IN',{timeZone:'Asia/Kolkata',dateStyle:'medium',timeStyle:'short'});
+}
+function fillMaintenanceForm(){
+ const f=$('maintenanceForm');if(!f)return;
+ f.elements.maintenanceMode.value=settings.maintenanceMode||'live';
+ f.elements.maintenanceStartAt.value=localDateTimeValue(settings.maintenanceStartAt);
+ f.elements.maintenanceEndAt.value=localDateTimeValue(settings.maintenanceEndAt);
+ f.elements.maintenanceTitle.value=settings.maintenanceTitle||'Scheduled Website Maintenance';
+ f.elements.maintenanceMessage.value=settings.maintenanceMessage||'We are carrying out scheduled website maintenance to improve your experience. Please visit us again shortly.';
+ f.elements.publishMaintenanceNotice.checked=settings.publishMaintenanceNotice===undefined?true:(settings.publishMaintenanceNotice===true||settings.publishMaintenanceNotice==='true');
+ renderMaintenanceStatus();
+}
+function renderMaintenanceStatus(){
+ const el=$('maintenanceCurrentStatus');if(!el)return;
+ const mode=settings.maintenanceMode||'live',start=settings.maintenanceStartAt,end=settings.maintenanceEndAt,now=Date.now();
+ const startMs=Date.parse(start||''),endMs=Date.parse(end||'');
+ let active=mode==='maintenance',label='LIVE — Public website is open.';
+ if(mode==='scheduled'&&Number.isFinite(startMs)&&Number.isFinite(endMs)&&endMs>startMs){
+  active=now>=startMs&&now<endMs;
+  if(active)label='MAINTENANCE ACTIVE — Scheduled end: '+formatMaintenanceTime(end);
+  else if(now<startMs)label='SCHEDULED — '+formatMaintenanceTime(start)+' to '+formatMaintenanceTime(end);
+  else label='SCHEDULE COMPLETED — Website is live again.';
+ }else if(active)label='MAINTENANCE MODE ON — Public visitors see the maintenance notice.';
+ el.className='status '+(active?'error':'ok');el.textContent=label;
+}
+async function saveMaintenanceSettings(modeOverride){
+ const f=$('maintenanceForm'),mode=modeOverride||f.elements.maintenanceMode.value;
+ const startRaw=f.elements.maintenanceStartAt.value,endRaw=f.elements.maintenanceEndAt.value;
+ let startAt='',endAt='';
+ if(mode==='scheduled'){
+  if(!startRaw||!endRaw)throw new Error('Scheduled maintenance ke liye start aur end date/time dono bharna zaroori hai.');
+  const startDate=new Date(startRaw),endDate=new Date(endRaw);
+  if(!Number.isFinite(startDate.getTime())||!Number.isFinite(endDate.getTime())||endDate<=startDate)throw new Error('End date/time, start date/time ke baad hona chahiye.');
+  if(endDate.getTime()-startDate.getTime()>31*24*60*60*1000)throw new Error('Ek schedule maximum 31 din ka rakhein.');
+  startAt=startDate.toISOString();endAt=endDate.toISOString();
+ }
+ const title=f.elements.maintenanceTitle.value.trim()||'Scheduled Website Maintenance';
+ const message=f.elements.maintenanceMessage.value.trim()||'We are carrying out website maintenance. Please visit us again shortly.';
+ if(title.length>120||message.length>1200)throw new Error('Public notice text allowed limit se zyada hai.');
+ const values={maintenanceMode:mode,maintenanceStartAt:startAt,maintenanceEndAt:endAt,maintenanceTitle:title,maintenanceMessage:message,publishMaintenanceNotice:f.elements.publishMaintenanceNotice.checked};
+ await saveSettings(values);
+ fillMaintenanceForm();
+ const out=$('maintenanceSaveStatus');out.className='status ok';out.textContent=mode==='live'?'Website LIVE mode mein save ho gayi.':mode==='maintenance'?'Maintenance mode ON ho gaya. Public visitors ko notice dikhega.':'Maintenance schedule save ho gaya. Public notice schedule ke mutabik dikhega.';
+ out.classList.remove('hidden');
+}
+$('maintenanceForm')?.addEventListener('submit',async e=>{e.preventDefault();const b=$('maintenanceForm').querySelector('button[type="submit"]');b.disabled=true;try{await saveMaintenanceSettings()}catch(err){const out=$('maintenanceSaveStatus');out.className='status error';out.textContent=err.message;out.classList.remove('hidden')}finally{b.disabled=false}});
+$('maintenanceStartNow')?.addEventListener('click',async()=>{const b=$('maintenanceStartNow');b.disabled=true;try{await saveMaintenanceSettings('maintenance')}catch(err){const out=$('maintenanceSaveStatus');out.className='status error';out.textContent=err.message;out.classList.remove('hidden')}finally{b.disabled=false}});
+$('maintenanceGoLive')?.addEventListener('click',async()=>{const b=$('maintenanceGoLive');b.disabled=true;try{await saveMaintenanceSettings('live')}catch(err){const out=$('maintenanceSaveStatus');out.className='status error';out.textContent=err.message;out.classList.remove('hidden')}finally{b.disabled=false}});
+
 
 /* Admin-only moderation for public feedback */
 async function loadPublicFeedback(){
