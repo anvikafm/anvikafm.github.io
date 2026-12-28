@@ -689,11 +689,10 @@ function renderEnquiries(){
   statusTd.append(status,save);tr.append(statusTd);
   const actionsTd=document.createElement('td'),actions=document.createElement('div');actions.className='enquiry-row-actions';
   const call=document.createElement('a');call.className='btn secondary';call.textContent='Call';call.href=item.phone?'tel:+91'+String(item.phone).replace(/\\D/g,''):'#';
-  const wa=document.createElement('a');wa.className='btn secondary';wa.textContent='WhatsApp';wa.target='_blank';wa.rel='noopener';wa.href=item.phone?'https://wa.me/91'+String(item.phone).replace(/[^0-9]/g,'')+'?text='+encodeURIComponent('Hello '+(item.name||'')+', regarding your enquiry to ANVIKA.'):'#';
   const mail=document.createElement('a');mail.className='btn secondary';mail.textContent='Email';mail.href=item.email?'mailto:'+item.email+'?subject='+encodeURIComponent('Regarding your ANVIKA enquiry'):'#';
-  if(!item.phone){call.setAttribute('aria-disabled','true');wa.setAttribute('aria-disabled','true')}
+  if(!item.phone)call.setAttribute('aria-disabled','true');
   if(!item.email)mail.setAttribute('aria-disabled','true');
-  actions.append(call,wa,mail);actionsTd.append(actions);tr.append(actionsTd);
+  actions.append(call,mail);actionsTd.append(actions);tr.append(actionsTd);
   tbody.append(tr);
  });
  table.append(tbody);wrap.append(table);root.append(wrap);
