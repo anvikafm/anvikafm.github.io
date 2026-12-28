@@ -379,6 +379,82 @@ label{color:#30425c;font-size:.86rem;letter-spacing:.01em}
 @media(max-width:1150px){#tab-enquiries>.main-card{padding:22px 18px}#tab-enquiries>.main-card>.row:first-child>.row{grid-template-columns:repeat(4,minmax(0,1fr))}#tab-enquiries #enquirySearch{grid-column:span 2}}
 @media(max-width:700px){#tab-enquiries>.main-card{padding:16px 12px;border-radius:14px}#tab-enquiries>.main-card>.row:first-child>.row{grid-template-columns:1fr 1fr}#tab-enquiries #enquirySearch{grid-column:1/-1}#tab-enquiries #enquiryStats{grid-template-columns:1fr 1fr!important;gap:9px!important}#tab-enquiries #enquiryStats .stat{padding:14px}#tab-enquiries .main-card>.row:nth-of-type(2){align-items:stretch;flex-direction:column}#tab-enquiries .main-card>.row:nth-of-type(2) label{justify-content:space-between}#tab-enquiries #enquiryResultCount{margin-left:0}#tab-enquiries table.enquiry-sheet{width:1600px!important;min-width:1600px!important}}
 
+
+/* ANVIKA Admin — Pace-style CRM interface refresh */
+:root{--navy:#123b83;--gold:#c9ac6b;--bg:#e9eaee;--ink:#172033;--muted:#778092;--line:#e1e4ea;--white:#fff}
+body{background:#e9eaee!important;color:#172033!important;font-family:Inter,Arial,sans-serif!important}
+.layout{grid-template-columns:190px minmax(0,1fr)!important;min-height:100vh!important;background:#e9eaee!important}
+.sidebar{position:sticky!important;top:0!important;height:100vh!important;overflow-y:auto!important;background:#fff!important;color:#1b2433!important;border-right:1px solid #e2e5eb!important;padding:18px 12px!important;box-shadow:2px 0 12px rgba(24,39,75,.035)!important}
+.sidebar .brand{color:#151b29!important;padding:0 8px 24px!important;letter-spacing:0!important;font-size:16px!important}
+.sidebar .brand img{max-width:126px!important;max-height:48px!important;object-fit:contain!important}
+.sidebar nav{display:grid!important;gap:5px!important}
+.sidebar .navbtn{display:flex!important;align-items:center!important;gap:10px!important;width:100%!important;min-height:39px!important;padding:10px 11px!important;border-radius:7px!important;background:transparent!important;color:#303949!important;font-size:13px!important;font-weight:650!important;transition:background .15s,color .15s!important}
+.sidebar .navbtn:hover{background:#edf2fb!important;color:#123b83!important}
+.sidebar .navbtn.active{background:#123b83!important;color:#fff!important;box-shadow:0 3px 8px rgba(18,59,131,.18)!important}
+.sidebar .side-note{margin:22px 8px!important;color:#7b8493!important;font-size:11px!important;line-height:1.5!important}
+.sidebar .btn,.sidebar button#logoutBtn{border-radius:7px!important}
+.main{width:100%!important;max-width:none!important;margin:0!important;padding:22px 26px 36px!important;background:#e9eaee!important}
+.top{margin:0 0 18px!important;padding:0 0 14px!important;border-bottom:1px solid #d9dde5!important}
+.top h1{font-size:22px!important;font-weight:800!important;letter-spacing:-.035em!important;color:#172033!important}
+.top .btn,.top a.btn{border-radius:7px!important}
+.main-card{border:1px solid #e1e4ea!important;border-radius:12px!important;background:#fff!important;box-shadow:0 3px 12px rgba(28,39,60,.045)!important}
+.stat{border:1px solid #e5e7ec!important;border-radius:11px!important;background:#fff!important;box-shadow:0 2px 8px rgba(28,39,60,.035)!important}
+.btn{border-radius:7px!important}
+.btn.secondary{background:#f3f5f8!important;border:1px solid #dce1e9!important;color:#263244!important}
+#tab-enquiries{max-width:none!important;width:100%!important}
+#tab-enquiries>.main-card{padding:18px 16px 20px!important;border:0!important;border-radius:12px!important;background:#fff!important;box-shadow:0 3px 12px rgba(28,39,60,.045)!important}
+#tab-enquiries>.main-card>.row:first-child{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:14px!important;padding:0 0 14px!important;border:0!important}
+#tab-enquiries>.main-card>.row:first-child>div:first-child h2{margin:0 0 4px!important;color:#172033!important;font-size:19px!important;font-weight:800!important}
+#tab-enquiries>.main-card>.row:first-child>div:first-child p{margin:0!important;color:#7a8493!important;font-size:12px!important}
+#tab-enquiries>.main-card>.row:first-child>.row{display:flex!important;flex-wrap:wrap!important;gap:8px!important;align-items:center!important}
+#tab-enquiries #enquirySearch{width:230px!important;min-width:190px!important;height:38px!important;padding:9px 11px!important;border:1px solid #cfd5df!important;border-radius:6px!important}
+#tab-enquiries #enquiryFilter,#tab-enquiries #enquirySort{width:auto!important;min-width:125px!important;height:38px!important;padding:8px 10px!important;border:1px solid #cfd5df!important;border-radius:6px!important}
+#tab-enquiries>.main-card>.row:first-child .btn{height:38px!important;padding:0 12px!important;border-radius:6px!important;font-size:12px!important}
+#tab-enquiries #enquiryStats{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:10px!important;margin:0 0 16px!important}
+#tab-enquiries #enquiryStats .stat{position:relative!important;display:flex!important;align-items:center!important;gap:12px!important;min-height:64px!important;padding:12px 14px 12px 13px!important;border:1px solid #e5e7ec!important;border-radius:10px!important;background:#fff!important;box-shadow:0 2px 7px rgba(28,39,60,.035)!important}
+#tab-enquiries #enquiryStats .stat:before{content:"";display:block;flex:0 0 36px;width:36px;height:36px;border-radius:50%;background:#123b83}
+#tab-enquiries #enquiryStats .stat:nth-child(1):before{background:#1746c7}
+#tab-enquiries #enquiryStats .stat:nth-child(2):before{background:#c2185b}
+#tab-enquiries #enquiryStats .stat:nth-child(3):before{background:#159447}
+#tab-enquiries #enquiryStats .stat:nth-child(4):before{background:#6d28d9}
+#tab-enquiries #enquiryStats .stat strong{display:block!important;color:#172033!important;font-size:19px!important;line-height:1.1!important}
+#tab-enquiries #enquiryStats .stat span{display:block!important;margin-top:3px!important;color:#4b5565!important;font-size:11px!important;font-weight:650!important}
+#tab-enquiries .main-card>.row:nth-of-type(2){display:flex!important;align-items:center!important;flex-wrap:wrap!important;gap:10px!important;padding:0!important;margin:0 0 12px!important;border:0!important;background:transparent!important}
+#tab-enquiries .main-card>.row:nth-of-type(2) label{display:flex!important;align-items:center!important;gap:7px!important;margin:0!important;color:#344054!important;font-size:12px!important}
+#tab-enquiries .main-card>.row:nth-of-type(2) input[type=date]{height:36px!important;padding:7px 9px!important;border:1px solid #cfd5df!important;border-radius:6px!important}
+#tab-enquiries #clearEnquiryDates{height:36px!important}
+#tab-enquiries #enquiryResultCount{font-size:11px!important;color:#788293!important}
+#tab-enquiries #enquiriesList{display:block!important;width:100%!important;max-width:100%!important;min-width:0!important;margin-top:12px!important;overflow:visible!important}
+#tab-enquiries .enquiry-sheet-wrap{display:block!important;width:100%!important;max-width:100%!important;min-width:0!important;overflow:auto!important;border:1px solid #e0e4eb!important;border-radius:8px!important;background:#fff!important;box-shadow:none!important;scrollbar-width:thin!important;overscroll-behavior-x:contain!important}
+#tab-enquiries table.enquiry-sheet{display:table!important;width:1600px!important;min-width:1600px!important;max-width:none!important;table-layout:fixed!important;border-collapse:separate!important;border-spacing:0!important;font-size:11px!important}
+#tab-enquiries table.enquiry-sheet thead{display:table-header-group!important}
+#tab-enquiries table.enquiry-sheet tbody{display:table-row-group!important}
+#tab-enquiries table.enquiry-sheet tr{display:table-row!important}
+#tab-enquiries table.enquiry-sheet th,#tab-enquiries table.enquiry-sheet td{display:table-cell!important;box-sizing:border-box!important}
+#tab-enquiries table.enquiry-sheet thead th{position:sticky!important;top:0!important;z-index:2!important;padding:12px 10px!important;background:#e8ebf0!important;color:#263244!important;border:0!important;border-bottom:1px solid #cdd3dd!important;text-align:left!important;font-size:10px!important;font-weight:800!important;white-space:nowrap!important}
+#tab-enquiries table.enquiry-sheet tbody td{padding:12px 10px!important;border:0!important;border-bottom:1px solid #edf0f4!important;color:#202b3b!important;line-height:1.45!important;vertical-align:middle!important;overflow-wrap:anywhere!important;background:#fff!important}
+#tab-enquiries table.enquiry-sheet tbody tr:nth-child(even) td{background:#fcfcfd!important}
+#tab-enquiries table.enquiry-sheet tbody tr:hover td{background:#f3f7ff!important}
+#tab-enquiries table.enquiry-sheet th:nth-child(1),#tab-enquiries table.enquiry-sheet td:nth-child(1){width:48px!important}
+#tab-enquiries table.enquiry-sheet th:nth-child(2),#tab-enquiries table.enquiry-sheet td:nth-child(2){width:120px!important}
+#tab-enquiries table.enquiry-sheet th:nth-child(3),#tab-enquiries table.enquiry-sheet td:nth-child(3){width:165px!important}
+#tab-enquiries table.enquiry-sheet th:nth-child(4),#tab-enquiries table.enquiry-sheet td:nth-child(4){width:150px!important}
+#tab-enquiries table.enquiry-sheet th:nth-child(5),#tab-enquiries table.enquiry-sheet td:nth-child(5){width:140px!important}
+#tab-enquiries table.enquiry-sheet th:nth-child(6),#tab-enquiries table.enquiry-sheet td:nth-child(6){width:205px!important}
+#tab-enquiries table.enquiry-sheet th:nth-child(7),#tab-enquiries table.enquiry-sheet td:nth-child(7){width:160px!important}
+#tab-enquiries table.enquiry-sheet th:nth-child(8),#tab-enquiries table.enquiry-sheet td:nth-child(8){width:245px!important}
+#tab-enquiries table.enquiry-sheet th:nth-child(9),#tab-enquiries table.enquiry-sheet td:nth-child(9){width:130px!important}
+#tab-enquiries table.enquiry-sheet th:nth-child(10),#tab-enquiries table.enquiry-sheet td:nth-child(10){width:170px!important}
+#tab-enquiries table.enquiry-sheet .enq-id{font-family:ui-monospace,monospace!important;color:#526078!important;font-weight:700!important;white-space:nowrap!important}
+#tab-enquiries table.enquiry-sheet .enq-customer{font-weight:750!important;color:#172033!important}
+#tab-enquiries table.enquiry-sheet select{display:block!important;width:100%!important;min-width:100px!important;padding:8px!important;border:1px solid #d4dae3!important;border-radius:6px!important;background:#fff!important;color:#263244!important;font-size:11px!important}
+#tab-enquiries table.enquiry-sheet .enquiry-save{display:block!important;width:100%!important;margin-top:6px!important;padding:7px 9px!important;border:1px solid #d7c58f!important;border-radius:6px!important;background:#f5edda!important;color:#39445a!important;font-size:10px!important;font-weight:750!important}
+#tab-enquiries .enquiry-row-actions{display:flex!important;gap:5px!important;flex-wrap:wrap!important;align-items:center!important;min-width:0!important}
+#tab-enquiries .enquiry-row-actions .btn{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-width:54px!important;padding:7px 9px!important;border:1px solid #d8dee8!important;border-radius:6px!important;background:#f7f9fc!important;color:#23334b!important;font-size:10px!important;font-weight:700!important;white-space:nowrap!important}
+#tab-enquiries .enquiry-row-actions .enquiry-delete{border-color:#edcaca!important;background:#fff7f7!important;color:#ad3434!important}
+@media(max-width:1000px){.layout{grid-template-columns:175px minmax(0,1fr)!important}.main{padding:18px 16px 28px!important}#tab-enquiries #enquiryStats{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:650px){.layout{grid-template-columns:1fr!important}.sidebar{position:relative!important;height:auto!important;padding:10px!important}.sidebar nav{grid-template-columns:repeat(2,minmax(0,1fr))!important}.sidebar .side-note{display:none!important}.main{padding:14px 10px 24px!important}#tab-enquiries>.main-card{padding:14px 10px!important}#tab-enquiries #enquiryStats{grid-template-columns:1fr 1fr!important;gap:7px!important}#tab-enquiries #enquiryStats .stat{padding:9px!important;gap:8px!important}#tab-enquiries #enquiryStats .stat:before{flex-basis:28px;width:28px;height:28px}#tab-enquiries>.main-card>.row:first-child>.row{display:grid!important;grid-template-columns:1fr 1fr!important}#tab-enquiries #enquirySearch{grid-column:1/-1!important;width:100%!important;min-width:0!important}}
+
 </style></head><body>
 <div id="loginView" class="login-wrap"><div class="login-card"><div class="brand"><img src="../anvika-logo.jpg" alt="ANVIKA"><span>ADMIN PORTAL</span></div><h1>Welcome back</h1><p class="muted">Sign in to manage your ANVIKA website.</p><form id="loginForm" onsubmit="return window.anvikaAdminLogin(event);"><label for="email">Admin email</label><input id="email" type="email" autocomplete="username" required><label for="password">Admin password</label><input id="password" type="password" autocomplete="current-password" required><p><button class="btn" type="submit">Secure Login</button> <button class="btn secondary" id="sendMagicLink" type="button">Email me a secure login link</button> <button class="btn secondary" id="forgotPassword" type="button">Forgot password?</button> <a class="btn secondary" href="recover.html" style="display:inline-block;text-decoration:none">Admin recovery</a></p></form><form id="resetForm" class="hidden"><label for="newPassword">New password</label><input id="newPassword" type="password" minlength="12" autocomplete="new-password" required><label for="confirmPassword">Confirm new password</label><input id="confirmPassword" type="password" minlength="12" autocomplete="new-password" required><p><button class="btn" type="submit">Update password</button></p></form><div id="loginMessage" class="status hidden" role="status"></div></div></div>
 
