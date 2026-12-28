@@ -731,8 +731,15 @@ document.getElementById('careerApplicationForm')?.addEventListener('submit',asyn
   if(uploadError)throw uploadError;uploadedPath=upload.path;
   button.textContent='Submitting application…';
   const payload={job_title:data.job_title||'General Application',applicant_name:data.applicant_name.trim(),phone:data.phone.trim(),email:data.email.trim(),qualification:data.qualification.trim(),experience:data.experience.trim(),current_location:data.current_location.trim(),notice_period:'',resume_link:uploadedPath,message:data.message.trim()};
-  const {error}=await supabase.from('career_applications').insert(payload);if(error)throw error;
-  form.reset();document.getElementById('careerJobChoice').value='General Application';status.textContent='Thank you! Your application and Resume/CV have been submitted successfully.';status.style.color='#176b45';
+  const {data:savedApplication,error}=await supabase.from('career_applications').insert(payload).select('id').single();if(error)throw error;
+  button.textContent='Sending confirmation…';
+  let notification={data:null,error:null};
+  try{notification=await supabase.functions.invoke('notify-enquiry',{body:{event:'career_application_received',applicationId:savedApplication.id}})}catch(notifyError){notification.error=notifyError}
+  form.reset();document.getElementById('careerJobChoice').value='General Application';
+  if(notification.error){status.textContent='Your application has been saved successfully. Email confirmation could not be verified right now; our recruitment team can still view your application in the Admin Dashboard.';status.style.color='#9a6700';console.warn('Career application saved; notification request failed:',notification.error)}
+  else if(notification.data?.adminEmailSent&&notification.data?.candidateEmailSent){status.textContent='Application received successfully! A confirmation email with your submitted details has been sent to your email address. ANVIKA recruitment team has also been notified.';status.style.color='#176b45'}
+  else{status.textContent='Your application has been saved successfully. Email notifications are pending or could not be delivered; our recruitment team can still view your application in the Admin Dashboard.';status.style.color='#9a6700';console.warn('Career application email status:',notification.data)}
+
  }catch(err){if(uploadedPath)await supabase.storage.from('career-resumes').remove([uploadedPath]);status.textContent='Application could not be submitted. Please try again.';status.style.color='#a33';console.error('Career application error:',err)}
  finally{button.disabled=false;button.textContent='Submit Application →'}
 });
