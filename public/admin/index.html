@@ -333,13 +333,17 @@ label{color:#30425c;font-size:.86rem;letter-spacing:.01em}
 <div class="profile-tip"><span class="profile-tip-icon">✦</span><div><strong>Make a strong first impression</strong><p>Your saved introduction and approach will appear in the public Company Profile section. For the PDF, choose <b>Save as PDF</b> in the browser's print window.</p></div></div>
 </section>
 <section id="tab-testimonials" class="section">
-<div class="main-card"><h2>Client Testimonials</h2><p class="help">Add only genuine, permission-approved client feedback. One testimonial per line: Client name | Organisation / role | Testimonial. Leave empty to hide client feedback from the public website.</p>
+<div class="main-card"><div style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap"><div><h2>Client Testimonials</h2><p class="help">Manage approved company testimonials here. Only add genuine client feedback with permission. One testimonial per line: Client name | Organisation / role | Testimonial.</p></div><span class="badge">PUBLIC CONTENT</span></div>
+<div class="linkcard" style="margin:12px 0 16px"><div><b>Publishing checklist</b><div class="help">Confirm the client's name, organisation and written permission. Do not invent reviews, ratings or client identities. Leave the box empty to hide this manual testimonial section.</div></div><a href="../#managed-company-profile" target="_blank" rel="noopener">Preview public section ↗</a></div>
 <form id="testimonialsForm" class="form-grid">
-<div class="full"><label>Client testimonials</label><textarea name="managedTestimonials" maxlength="6000" rows="8" placeholder="Client name | Organisation | Feedback"></textarea></div>
+<div class="full"><label>Approved client testimonials</label><textarea name="managedTestimonials" maxlength="6000" rows="8" placeholder="Client name | Organisation / role | Genuine feedback&#10;Client name | Organisation / role | Genuine feedback"></textarea><small class="help">One testimonial per line. Use the | separator between the three fields. Maximum 6,000 characters.</small></div>
 <div class="full"><button class="btn" type="submit">Save Client Testimonials</button><a class="btn secondary" href="../#managed-company-profile" target="_blank" rel="noopener">View Public Section ↗</a></div>
 </form></div>
 <div class="main-card" id="feedbackModerationCard" style="margin-top:20px">
- <div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap"><div><h2>Public Feedback — Approval Centre</h2><p class="help">Every public rating and feedback comes here first. Nothing is published until you approve it.</p></div><button class="btn secondary" type="button" id="refreshPublicFeedback">↻ Refresh Feedback</button></div>
+ <div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap"><div><h2>Public Feedback — Approval Centre</h2><p class="help">New visitor feedback is private until you approve it. Review the message and rating before publishing.</p></div><button class="btn secondary" type="button" id="refreshPublicFeedback">↻ Refresh Feedback</button></div>
+ <div id="feedbackModerationStats" class="stats" style="grid-template-columns:repeat(3,minmax(0,1fr));margin:14px 0"><div class="stat"><strong id="feedbackPendingCount">—</strong><span>Pending review</span></div><div class="stat"><strong id="feedbackApprovedCount">—</strong><span>Published</span></div><div class="stat"><strong id="feedbackRejectedCount">—</strong><span>Rejected</span></div></div>
+ <div class="form-grid" style="grid-template-columns:2fr 1fr 1fr;gap:10px;margin:12px 0"><div><label for="feedbackSearch">Search feedback</label><input id="feedbackSearch" type="search" placeholder="Client, organisation or message…"></div><div><label for="feedbackStatusFilter">Status</label><select id="feedbackStatusFilter"><option value="">All statuses</option><option value="pending">Pending</option><option value="approved">Published</option><option value="rejected">Rejected</option></select></div><div><label for="feedbackRatingFilter">Rating</label><select id="feedbackRatingFilter"><option value="">All ratings</option><option value="5">5 stars</option><option value="4">4 stars</option><option value="3">3 stars</option><option value="2">2 stars</option><option value="1">1 star</option></select></div></div>
+ <p id="feedbackFilterSummary" class="help">Loading feedback…</p>
  <div id="feedbackModerationMessage" class="status hidden" role="status"></div>
  <div id="feedbackModerationList" style="display:grid;gap:12px"><p class="help">Loading feedback…</p></div>
 </div>
@@ -919,15 +923,23 @@ $('maintenanceGoLive')?.addEventListener('click',async()=>{const b=$('maintenanc
 
 
 /* Admin-only moderation for public feedback */
+function applyFeedbackFilters(){
+ const q=String($('feedbackSearch')?.value||'').trim().toLowerCase(),status=String($('feedbackStatusFilter')?.value||''),rating=String($('feedbackRatingFilter')?.value||'');
+ let visible=0;document.querySelectorAll('#feedbackModerationList article[data-feedback-search]').forEach(card=>{const match=(!q||card.dataset.feedbackSearch.includes(q))&&(!status||card.dataset.feedbackStatus===status)&&(!rating||card.dataset.feedbackRating===rating);card.hidden=!match;if(match)visible++});
+ const summary=$('feedbackFilterSummary');if(summary)summary.textContent='Showing '+visible+' of '+document.querySelectorAll('#feedbackModerationList article[data-feedback-search]').length+' feedback item(s).';
+}
+$('feedbackSearch')?.addEventListener('input',applyFeedbackFilters);$('feedbackStatusFilter')?.addEventListener('change',applyFeedbackFilters);$('feedbackRatingFilter')?.addEventListener('change',applyFeedbackFilters);
 async function loadPublicFeedback(){
  const root=$('feedbackModerationList'),msg=$('feedbackModerationMessage');if(!root)return;
  root.innerHTML='<p class="help">Loading feedback…</p>';
  try{
   const {data,error}=await supabaseClient.from('client_feedback').select('*').order('created_at',{ascending:false});
   if(error)throw error;root.innerHTML='';
-  if(!data?.length){root.innerHTML='<p class="help">No public feedback received yet.</p>';return}
-  data.forEach(item=>{
-   const card=document.createElement('article');card.style.cssText='padding:16px;border:1px solid #e3e9f1;border-radius:12px;background:#fbfcfe';
+  const all=data||[];const count=(status)=>all.filter(x=>x.status===status).length;
+  $('feedbackPendingCount').textContent=count('pending');$('feedbackApprovedCount').textContent=count('approved');$('feedbackRejectedCount').textContent=count('rejected');
+  if(!all.length){root.innerHTML='<p class="help">No public feedback received yet.</p>';applyFeedbackFilters();return}
+  all.forEach(item=>{
+   const card=document.createElement('article');card.dataset.feedbackSearch=[item.name,item.organisation,item.feedback].join(' ').toLowerCase();card.dataset.feedbackStatus=item.status||'pending';card.dataset.feedbackRating=String(item.rating||'');card.style.cssText='padding:16px;border:1px solid #e3e9f1;border-radius:12px;background:#fbfcfe';
    const top=document.createElement('div');top.style.cssText='display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap';
    const who=document.createElement('strong');who.textContent=item.name+(item.organisation?' · '+item.organisation:'');
    const rating=document.createElement('strong');rating.textContent='★'.repeat(item.rating)+'☆'.repeat(5-item.rating);rating.style.color='#b58a31';top.append(who,rating);
@@ -941,6 +953,7 @@ async function loadPublicFeedback(){
    const del=document.createElement('button');del.className='btn danger';del.type='button';del.textContent='Delete';del.onclick=async()=>{if(!confirm('Permanently delete this feedback?'))return;const {error}=await supabaseClient.from('client_feedback').delete().eq('id',item.id);if(error){notify(error.message,'error');return}notify('Feedback deleted.');await loadPublicFeedback()};actions.append(del);
    card.append(top,feedback,meta,actions);root.append(card);
   });
+  applyFeedbackFilters();
  }catch(e){root.innerHTML='<p class="status error">Feedback could not be loaded: '+e.message+'</p>'}
 }
 $('refreshPublicFeedback')?.addEventListener('click',loadPublicFeedback);
