@@ -2,9 +2,7 @@
 <html lang="en">
 <head>
 <meta name="google-site-verification" content="pze47BqLDXyLjPS8456-t11wVZbQF8tyQFt4mEOp-d8" />
-<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<meta http-equiv="Pragma" content="no-cache">
-<meta http-equiv="Expires" content="0">
+<!-- Let the browser cache static assets normally; deploys are versioned by GitHub Pages. -->
 <!-- ANVIKA public LIVE cache refresh: 2026-12-28 -->
 <!-- Public maintenance mode is applied from the shared Supabase site_settings record. -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://yffworylbqxlmweujmjs.supabase.co wss://yffworylbqxlmweujmjs.supabase.co; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; upgrade-insecure-requests">
@@ -937,9 +935,8 @@ function renderNewYearWish(settings={}){
  window.clearTimeout(window.__anvikaWishPopupHideTimer);
  const kill=()=>document.querySelectorAll('#anvika-wish-popup,.anvika-wish-popup,.anvika-wish-overlay,[data-anvika-wish-popup]').forEach(el=>el.remove());
  kill();
- const observer=new MutationObserver(kill);
- observer.observe(document.documentElement,{childList:true,subtree:true});
- window.__anvikaLegacyWishPopupObserver=observer;
+ // Remove any legacy popup once; do not watch the entire page DOM.
+ // A document-wide observer caused repeated full-page scans during normal rendering.
 })();
 renderNewYearWish({});
 const enquiryForm=document.getElementById('enquiry-form');
@@ -1217,7 +1214,10 @@ function applyAnvikaMaintenance(settings={}){
   const more=document.getElementById('publicFaqMore');if(more){const label=more.querySelector('span');if(label){const count=Math.max(0,document.querySelectorAll('#publicFaqList .anvika-faq-item').length-5);label.textContent=more.getAttribute('aria-expanded')==='true'?(hi?'कम दिखाएँ ↑':'Show Less ↑'):(hi?'और प्रश्न ('+count+') ↓':'More Questions ('+count+') ↓')}}
  }
  selector.addEventListener('change',apply);
- const faqRoot=document.getElementById('publicFaqList');if(faqRoot)new MutationObserver(apply).observe(faqRoot,{childList:true,subtree:true});
+ // Watch only direct FAQ-list changes. Watching all descendants caused apply()
+ // to observe its own text updates and repeatedly re-run, slowing the page.
+ const faqRoot=document.getElementById('publicFaqList');
+ if(faqRoot)new MutationObserver(()=>apply()).observe(faqRoot,{childList:true,subtree:false});
  apply();
 })();
 </script>
