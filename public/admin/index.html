@@ -258,6 +258,14 @@ label{color:#30425c;font-size:.86rem;letter-spacing:.01em}
 .faq-editor-empty{padding:28px 16px;border:1px dashed #d7dee8;border-radius:12px;text-align:center;color:#8995a6;background:#fbfcfe}
 @media(max-width:600px){.faq-editor-row{padding:13px}.faq-editor-toolbar{align-items:stretch}.faq-editor-toolbar .btn{width:100%}}
 
+
+/* Password visibility controls */
+.password-field{position:relative;width:100%;display:block}
+.password-field>input{width:100%;padding-right:52px!important}
+.password-visibility-toggle{position:absolute;right:7px;top:50%;transform:translateY(-50%);width:38px;height:36px;padding:0;border:0;border-radius:8px;background:#f1f4f8;color:#263b59;display:grid;place-items:center;cursor:pointer;font-size:19px;line-height:1}
+.password-visibility-toggle:hover{background:#e5ebf3}
+.password-visibility-toggle:focus-visible{outline:2px solid #c4a45d;outline-offset:2px}
+
 </style></head><body>
 <div id="loginView" class="login-wrap"><div class="login-card"><div class="brand"><img src="../anvika-logo.jpg" alt="ANVIKA"><span>ADMIN PORTAL</span></div><h1>Welcome back</h1><p class="muted">Sign in to manage your ANVIKA website.</p><form id="loginForm"><label for="email">Admin email</label><input id="email" type="email" autocomplete="username" required><label for="password">Admin password</label><input id="password" type="password" autocomplete="current-password" required><p><button class="btn" type="submit">Secure Login</button> <button class="btn secondary" id="sendMagicLink" type="button">Email me a secure login link</button> <button class="btn secondary" id="forgotPassword" type="button">Forgot password?</button> <a class="btn secondary" href="recover.html" style="display:inline-block;text-decoration:none">Admin recovery</a></p></form><form id="resetForm" class="hidden"><label for="newPassword">New password</label><input id="newPassword" type="password" minlength="12" autocomplete="new-password" required><label for="confirmPassword">Confirm new password</label><input id="confirmPassword" type="password" minlength="12" autocomplete="new-password" required><p><button class="btn" type="submit">Update password</button></p></form><div id="loginMessage" class="status hidden" role="status"></div></div></div>
 
@@ -1021,5 +1029,31 @@ $('testSecurityEmail')?.addEventListener('click',async()=>{const b=$('testSecuri
 $('securityPasswordForm')?.addEventListener('submit',async e=>{e.preventDefault();const out=$('securityPasswordStatus'),b=e.submitter||$('securityPasswordForm').querySelector('button[type=submit]'),old=$('securityCurrentPassword').value,next=$('securityNewPassword').value,confirm=$('securityConfirmPassword').value;out.className='status';out.classList.remove('hidden');if(next.length<12){out.textContent='New password must be at least 12 characters.';out.className='status error';return}if(next!==confirm){out.textContent='New password and confirmation do not match.';out.className='status error';return}if(next===old){out.textContent='New password must be different from the current password.';out.className='status error';return}b.disabled=true;b.textContent='Verifying current password…';try{const {error:verifyError}=await supabaseClient.auth.signInWithPassword({email:currentUser?.email||'info.anvikafm@gmail.com',password:old});if(verifyError)throw new Error('Current password verification failed.');const {error:updateError}=await supabaseClient.auth.updateUser({password:next});if(updateError)throw updateError;$('securityPasswordForm').reset();out.textContent='Password changed successfully. Use the new password next time you sign in.';out.className='status ok'}catch(err){out.textContent='Password change failed: '+(err.message||String(err));out.className='status error'}finally{b.disabled=false;b.textContent='Verify & Change Password'}});
 $('securitySendReset')?.addEventListener('click',async()=>{const b=$('securitySendReset'),out=$('securityResetStatus');b.disabled=true;b.textContent='Sending reset link…';out.className='status';out.classList.remove('hidden');try{const {error}=await supabaseClient.auth.resetPasswordForEmail('info.anvikafm@gmail.com',{redirectTo:'https://anvikafm.github.io/admin/recover.html'});if(error)throw error;out.textContent='Supabase accepted the reset request. Check the admin inbox and Spam folder. If no email arrives, SMTP/provider delivery needs configuration.';out.className='status ok'}catch(err){out.textContent='Reset request failed: '+(err.message||String(err));out.className='status error'}finally{b.disabled=false;b.textContent='Send Password Reset Email'}});
 $('securityGlobalLogout')?.addEventListener('click',async()=>{if(!confirm('Sign out this admin account from all devices? You will need to log in again.'))return;const b=$('securityGlobalLogout'),out=$('securitySessionStatus');b.disabled=true;b.textContent='Revoking sessions…';out.className='status';out.classList.remove('hidden');try{const {error}=await supabaseClient.auth.signOut({scope:'global'});if(error)throw error;currentUser=null;$('app').classList.add('hidden');$('loginView').classList.remove('hidden');$('loginMessage').textContent='All admin sessions have been signed out. Please log in again.';$('loginMessage').className='status ok'}catch(err){out.textContent='Could not revoke all sessions: '+(err.message||String(err));out.className='status error';b.disabled=false;b.textContent='Sign Out All Devices'}});
+
+// Add accessible show/hide controls to every admin password field (login and Security).
+document.querySelectorAll('input[type="password"]').forEach(input=>{
+ if(input.dataset.visibilityControl==='ready')return;
+ input.dataset.visibilityControl='ready';
+ const wrapper=document.createElement('div');
+ wrapper.className='password-field';
+ input.parentNode.insertBefore(wrapper,input);
+ wrapper.appendChild(input);
+ const toggle=document.createElement('button');
+ toggle.type='button';
+ toggle.className='password-visibility-toggle';
+ toggle.textContent='👁';
+ toggle.setAttribute('aria-label','Show password');
+ toggle.title='Show password';
+ toggle.addEventListener('click',()=>{
+  const show=input.type==='password';
+  input.type=show?'text':'password';
+  toggle.textContent=show?'🙈':'👁';
+  toggle.setAttribute('aria-label',show?'Hide password':'Show password');
+  toggle.title=show?'Hide password':'Show password';
+  input.focus();
+ });
+ wrapper.appendChild(toggle);
+});
+
 </script>
 </body></html>
