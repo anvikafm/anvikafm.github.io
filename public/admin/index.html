@@ -364,55 +364,16 @@ if(loginFormEarly){loginFormEarly.noValidate=true;loginFormEarly.addEventListene
 const categories=['Hospital Housekeeping','Office Deep Cleaning','Security Services','Manpower Services','Glass & Floor Cleaning','Hospital Facility Management','Machine & Equipment Maintenance'];
 let settings={},photos=[],currentUser=null,selectedPhotoIds=new Set();
 let adminSessionStartedAt=0,adminSessionStartPerf=0,adminSessionEnded=false,adminTamperObserver=null;
-securityAlert('admin_page_open');
-async function securityAlert(event,extra={}){
- const body={event,email:currentUser?.email||$('email')?.value?.trim()||'',...extra};
- const url='https://yffworylbqxlmweujmjs.supabase.co/functions/v1/notify-enquiry';
- try{
-  const response=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json','apikey':'sb_publishable_zFV0IkeO4f1Nj6Jvj3z1yA_v7ct06BX'},body:JSON.stringify(body),keepalive:true,mode:'cors'});
-  const result=await response.json().catch(()=>({}));
-  if(!response.ok||result.emailSent!==true){
-   console.error('ANVIKA security email delivery not confirmed:',event,{status:response.status,result});
-   return false;
-  }
-  return true;
- }catch(err){
-  console.error('ANVIKA security alert request failed:',event,err);
-  return false;
- }
-}
-function startAdminSecuritySession(){
- adminSessionStartedAt=Date.now();adminSessionStartPerf=performance.now();adminSessionEnded=false;
- try{sessionStorage.setItem('anvika_admin_session_started',String(adminSessionStartedAt))}catch(_){}
-}
-async function endAdminSecuritySession(reason){
- if(!currentUser||adminSessionEnded||!adminSessionStartedAt)return false;
- adminSessionEnded=true;
- const durationSeconds=Math.max(0,Math.floor((performance.now()-adminSessionStartPerf)/1000));
- const delivered=await securityAlert('admin_session_end',{durationSeconds,reason});
- try{sessionStorage.removeItem('anvika_admin_session_started')}catch(_){}
- return delivered;
-}
-function watchAdminTampering(){
- if(adminTamperObserver)adminTamperObserver.disconnect();
- const protectedIds=new Set(['loginForm','app','logout','sidebarLogout','loginView']);
- adminTamperObserver=new MutationObserver(records=>{
-  for(const record of records){
-   for(const node of record.removedNodes){
-    if(node.nodeType!==1)continue;
-    const removed=[node,...node.querySelectorAll?.('[id]')||[]];
-    const target=removed.find(el=>protectedIds.has(el.id));
-    if(target){securityAlert('admin_tamper_detected',{reason:'protected_element_removed',details:'Protected interface element removed: '+target.id});adminTamperObserver.disconnect();return}
-   }
-  }
- });
- adminTamperObserver.observe(document.body,{childList:true,subtree:true});
-}
+// TEMPORARY: security notifications paused while restoring normal admin login.
+async function securityAlert(){return false;}
+function startAdminSecuritySession(){ /* temporarily paused */ }
+async function endAdminSecuritySession(){return false;}
+function watchAdminTampering(){ /* temporarily paused */ }
 
 const titles={overview:'Dashboard',content:'Website Content',services:'Services Manager',leadership:'Owner & Vision',gallery:'Photo Gallery',contact:'Contact & SEO',enquiries:'Customer Enquiries',profile:'Company Profile PDF',testimonials:'Client Testimonials',faq:'FAQ Manager',careers:'Careers / Apply for Job',logo:'Logo Manager',export:'Website Export Centre'};
 function notify(t,type='ok'){const e=$('globalMessage');e.textContent=t;e.className='status '+type;window.scrollTo({top:0,behavior:'smooth'})}
 function loginError(t){$('loginMessage').textContent=t;$('loginMessage').className='status error'}
-function enterApp(){ startAdminSecuritySession();watchAdminTampering(); $('loginView').classList.add('hidden');$('app').classList.remove('hidden');loadAll();loadVisitorStats();loadVisitorList();updateAdminClock();setInterval(updateAdminClock,1000); }
+function enterApp(){ $('loginView').classList.add('hidden');$('app').classList.remove('hidden');loadAll();loadVisitorStats();loadVisitorList();updateAdminClock();setInterval(updateAdminClock,1000); }
 async function loadVisitorList(){const root=$('visitorList');if(!root)return;root.textContent='Loading visits…';try{const {data,error}=await supabase.from('site_visits').select('visited_at,page_path').order('visited_at',{ascending:false}).limit(15);if(error)throw error;root.innerHTML='';if(!data?.length){root.textContent='No visits recorded yet.';return}data.forEach(v=>{const card=document.createElement('article');card.className='photo';const body=document.createElement('div');body.className='body';const when=document.createElement('strong');when.textContent=new Date(v.visited_at).toLocaleString('en-IN');const path=document.createElement('small');path.textContent=v.page_path||'/';body.append(when,path);card.append(body);root.append(card)})}catch(e){root.textContent='Visitor list unavailable: '+e.message}}
 $('refreshVisits')?.addEventListener('click',loadVisitorList);
 function updateAdminClock(){const now=new Date();$('adminDate').textContent=new Intl.DateTimeFormat('en-IN',{timeZone:'Asia/Kolkata',weekday:'short',day:'2-digit',month:'short',year:'numeric'}).format(now);$('adminTime').textContent=new Intl.DateTimeFormat('en-IN',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true}).format(now);}
