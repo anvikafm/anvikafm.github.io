@@ -537,7 +537,7 @@ function startAdminSecuritySession(resumed=false){
  adminSessionStartedAt=stored>0?stored:Date.now();
  if(!stored)sessionStorage.setItem('anvika_admin_session_started_at',String(adminSessionStartedAt));
  adminSessionStartPerf=performance.now();
- securityAlert('admin_login_success',currentUser?.email||'info.anvikafm@gmail.com',{details:resumed?'Existing authenticated admin session restored in this tab.':'Admin session started'}).catch(()=>{});
+ watchAdminTampering();
 }
 async function endAdminSecuritySession(reason='user_clicked_logout'){
  if(adminSessionEnded)return false;
