@@ -757,11 +757,9 @@ async function loadCareerApplications(){
  const cells=[app.applicant_name,app.job_title,app.phone+' / '+app.email,(app.experience||'—')+' / '+(app.qualification||'—')];
  cells.forEach(v=>{const td=document.createElement('td');td.style.cssText='padding:11px;vertical-align:top';td.textContent=v||'—';tr.append(td)});
  const resume=document.createElement('td');resume.style.cssText='padding:11px;vertical-align:top';if(app.resume_link){
-  const view=document.createElement('button');view.type='button';view.className='btn secondary';view.textContent='View CV ↗';view.style.cssText='padding:7px 10px;margin:0 0 7px 0;display:block';
-  view.onclick=async()=>{view.disabled=true;view.textContent='Preparing secure link…';try{const {data,error}=await supabaseClient.storage.from('career-resumes').createSignedUrl(app.resume_link,300);if(error)throw error;const opened=window.open(data.signedUrl,'_blank','noopener');if(!opened)notify('CV link ready, but the browser blocked the new tab. Allow pop-ups and try again.','error')}catch(err){notify('Could not open CV: '+(err.message||String(err)),'error')}finally{view.disabled=false;view.textContent='View CV ↗'}};
   const download=document.createElement('button');download.type='button';download.className='btn';download.textContent='↓ Download CV';download.style.cssText='padding:7px 10px;display:block';
   download.onclick=async()=>{download.disabled=true;download.textContent='Preparing download…';try{const parts=String(app.resume_link).split('/');const original=parts[parts.length-1]||'resume';const ext=(original.match(/\.[a-z0-9]{2,8}$/i)||['.pdf'])[0];const safeName=(String(app.applicant_name||'Candidate').replace(/[^a-z0-9_-]+/gi,'_').replace(/^_+|_+$/g,'')||'Candidate')+'_CV'+ext;const {data,error}=await supabaseClient.storage.from('career-resumes').createSignedUrl(app.resume_link,300,{download:safeName});if(error)throw error;const link=document.createElement('a');link.href=data.signedUrl;link.download=safeName;link.rel='noopener';document.body.append(link);link.click();link.remove();notify('Secure CV download started.')}catch(err){notify('CV download failed: '+(err.message||String(err)),'error')}finally{download.disabled=false;download.textContent='↓ Download CV'}};
-  resume.append(view,download);
+  resume.append(download);
  }else resume.textContent='Not uploaded';tr.append(resume);
  const status=document.createElement('td');status.style.cssText='padding:11px;vertical-align:top;min-width:235px';
  const sel=document.createElement('select');['New','Shortlisted','Contacted','Rejected','Hired'].forEach(v=>{const o=document.createElement('option');o.value=v;o.textContent=v;sel.append(o)});sel.value=app.status||'New';sel.style.marginBottom='7px';
@@ -796,8 +794,8 @@ $('exportCareerApps').onclick=async()=>{
  try{
   await loadCareerApplications();
   if(!careerApplicationsCache.length){notify('No applications received yet.','error');return}
-  const cols=['Application ID','Applicant Name','Job Title','Mobile Number','Email Address','Qualification','Experience','Current Location','Notice Period','Resume File Path','Message','Application Status','Received Date & Time'];
-  const rows=careerApplicationsCache.map(a=>[a.id,a.applicant_name,a.job_title,a.phone,a.email,a.qualification,a.experience,a.current_location,a.notice_period,a.resume_link,a.message,a.status,a.created_at?new Date(a.created_at).toLocaleString('en-IN'):'']);
+  const cols=['Application ID','Applicant Name','Job Title','Mobile Number','Email Address','Qualification','Experience','Current Location','Notice Period','Resume Attached','Message','Application Status','Received Date & Time'];
+  const rows=careerApplicationsCache.map(a=>[a.id,a.applicant_name,a.job_title,a.phone,a.email,a.qualification,a.experience,a.current_location,a.notice_period,a.resume_link?'Yes':'No',a.message,a.status,a.created_at?new Date(a.created_at).toLocaleString('en-IN'):'']);
   const csv=[cols,...rows].map(r=>r.map(csvCell).join(',')).join('\\r\\n');
   const url=URL.createObjectURL(new Blob(['\\ufeff'+csv],{type:'text/csv;charset=utf-8'}));const link=document.createElement('a');link.href=url;link.download='ANVIKA_All_Career_Applications_'+new Date().toISOString().slice(0,10)+'.csv';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);notify(careerApplicationsCache.length+' application(s) exported successfully.');
  }catch(err){notify('Export failed: '+err.message,'error')}
