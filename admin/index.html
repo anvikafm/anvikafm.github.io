@@ -136,6 +136,36 @@ option{background:#102b57!important;color:#fff!important}
 a{color:#b8d4ff}
 @media(max-width:650px){.sidebar{background:#102b57!important}.main{background:#0b1d3a!important}}
 
+</style><style id="anvika-navy-readable-text">
+/* ANVIKA navy theme: enforce readable foreground text across every dashboard panel. */
+:root{color-scheme:dark}
+body,#app,#adminApp,.admin-shell,.dashboard,.main-content,.content-area{color:#f8fbff!important}
+#app h1,#app h2,#app h3,#app h4,#app h5,#app h6,
+#app p,#app label,#app span,#app strong,#app b,#app small,#app li,
+#app td,#app th,#app caption,#app .card-title,#app .stat-label,
+#app .help,#app .muted,#app .description,
+#app .sidebar a,#app .nav-link,#app .menu-item,
+#app [class*="title"],#app [class*="label"],#app [class*="text"],
+#app [class*="description"],#app [class*="heading"]{
+ color:#f4f7ff!important;
+}
+#app a{color:#9ec5ff!important}
+#app input,#app textarea,#app select,
+#app input::placeholder,#app textarea::placeholder{
+ color:#f8fbff!important;
+ background-color:#102b50!important;
+ border-color:#49678e!important;
+}
+#app input::placeholder,#app textarea::placeholder{color:#bdcce0!important;opacity:1!important}
+#app button,#app .btn,#app [role="button"]{color:#fff!important}
+#app button.primary,#app .btn.primary,#app button.gold,#app .btn.gold,
+#app .enquiry-save{color:#10213d!important}
+#app .status.ok,#app .success,#app .text-success{color:#9bf0bd!important}
+#app .status.error,#app .error,#app .text-danger{color:#ffb4b4!important}
+#app table,#app table td,#app table th{color:#f4f7ff!important}
+#app table th{background:#091b38!important}
+#app table td{background:#142f5b!important}
+#app .help,#app small{color:#c8d7eb!important}
 </style></head><body>
 <div id="loginView" class="login-wrap"><div class="login-card"><div class="brand"><img src="../anvika-logo.jpg" alt="ANVIKA"><span>ADMIN PORTAL</span></div><h1>Welcome back</h1><p class="muted">Sign in to manage your ANVIKA website.</p><form id="loginForm"><label for="email">Admin email</label><input id="email" type="email" autocomplete="username" required><label for="password">Admin password</label><input id="password" type="password" autocomplete="current-password" required><p><button class="btn" type="submit">Secure Login</button> <button class="btn secondary" id="forgotPassword" type="button">Forgot password?</button> <a class="btn secondary" href="recover.html" style="display:inline-block;text-decoration:none">Admin recovery</a></p></form><form id="resetForm" class="hidden"><label for="newPassword">New password</label><input id="newPassword" type="password" minlength="12" autocomplete="new-password" required><label for="confirmPassword">Confirm new password</label><input id="confirmPassword" type="password" minlength="12" autocomplete="new-password" required><p><button class="btn" type="submit">Update password</button></p></form><div id="loginMessage" class="status hidden" role="status"></div></div></div>
 <div id="app" class="layout hidden"><aside class="sidebar"><div class="brand"><img src="../anvika-logo.jpg" alt="ANVIKA"><span>ADMIN</span></div><nav>
