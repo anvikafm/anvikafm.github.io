@@ -762,6 +762,31 @@ body,#app,#adminApp,.admin-shell,.dashboard,.main-content,.content-area{color:#f
 #app #tab-testimonials #feedbackModerationList>div strong,#app #tab-testimonials #feedbackModerationList article strong{color:#f2d58e!important}
 #app #tab-testimonials #feedbackModerationList>div p,#app #tab-testimonials #feedbackModerationList article p{color:#f5f7fc!important}
 #app #tab-testimonials #feedbackModerationList>div small,#app #tab-testimonials #feedbackModerationList article small{color:#eaf0fa!important}
+</style><style id="anvika-testimonials-hero-text-contrast">
+/* Client Testimonials hero: enforce readable gold/ivory typography on navy. */
+html body #app main #tab-testimonials .testimonials-editor-card .testimonials-editor-hero,
+html body #app main #tab-testimonials .testimonials-editor-card .testimonials-editor-hero *{
+ text-shadow:none!important;
+}
+html body #app main #tab-testimonials .testimonials-editor-card .testimonials-editor-hero{
+ background:linear-gradient(115deg,#071a34 0%,#102b50 58%,#173d63 100%)!important;
+ color:#f4f7ff!important;border-bottom:3px solid #d6b96f!important;
+}
+html body #app main #tab-testimonials .testimonials-editor-card .testimonials-editor-hero .testimonials-editor-brand,
+html body #app main #tab-testimonials .testimonials-editor-card .testimonials-editor-hero .testimonials-editor-brand *,
+html body #app main #tab-testimonials .testimonials-editor-card .testimonials-editor-hero .testimonials-editor-pill,
+html body #app main #tab-testimonials .testimonials-editor-card .testimonials-editor-hero h2,
+html body #app main #tab-testimonials .testimonials-editor-card .testimonials-editor-hero h3{
+ color:#f2d58e!important;opacity:1!important;
+}
+html body #app main #tab-testimonials .testimonials-editor-card .testimonials-editor-hero p,
+html body #app main #tab-testimonials .testimonials-editor-card .testimonials-editor-hero .testimonials-editor-herofoot,
+html body #app main #tab-testimonials .testimonials-editor-card .testimonials-editor-hero .testimonials-editor-herofoot *{
+ color:#f4f7ff!important;opacity:1!important;
+}
+html body #app main #tab-testimonials .testimonials-editor-card .testimonials-editor-hero .testimonials-editor-icon{
+ background:#173967!important;color:#f2d58e!important;border:1px solid #d6b96f!important;
+}
 </style></head><body>
 <div id="loginView" class="login-wrap"><div class="login-card"><div class="brand"><img src="../anvika-logo.jpg" alt="ANVIKA"><span>ADMIN PORTAL</span></div><h1>Welcome back</h1><p class="muted">Sign in to manage your ANVIKA website.</p><form id="loginForm"><label for="email">Admin email</label><input id="email" type="email" autocomplete="username" required><label for="password">Admin password</label><input id="password" type="password" autocomplete="current-password" required><p><button class="btn" type="submit">Secure Login</button> <button class="btn secondary" id="forgotPassword" type="button">Forgot password?</button> <a class="btn secondary" href="recover.html" style="display:inline-block;text-decoration:none">Admin recovery</a></p></form><form id="resetForm" class="hidden"><label for="newPassword">New password</label><input id="newPassword" type="password" minlength="12" autocomplete="new-password" required><label for="confirmPassword">Confirm new password</label><input id="confirmPassword" type="password" minlength="12" autocomplete="new-password" required><p><button class="btn" type="submit">Update password</button></p></form><div id="loginMessage" class="status hidden" role="status"></div></div></div>
 <div id="app" class="layout hidden"><aside class="sidebar"><div class="brand"><img src="../anvika-logo.jpg" alt="ANVIKA"><span>ADMIN</span></div><nav>
