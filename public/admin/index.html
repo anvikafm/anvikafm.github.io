@@ -758,6 +758,35 @@ body,#app,#adminApp,.admin-shell,.dashboard,.main-content,.content-area{color:#f
  color:#e4edf9!important;
  opacity:1!important;
 }
+</style><style id="anvika-password-eye-contrast">
+/* Security password visibility controls — high-contrast navy and gold eye button */
+#app #tab-security .password-field{
+ background:#f8fbff!important;border:1px solid #9db0ca!important;
+ border-radius:9px!important;overflow:hidden!important;
+}
+#app #tab-security .password-field input{
+ background:#f8fbff!important;color:#142b49!important;
+ border:0!important;box-shadow:none!important;
+}
+#app #tab-security button.password-visibility-toggle{
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ min-width:42px!important;width:42px!important;height:38px!important;
+ margin:3px!important;padding:0!important;
+ background:#102b57!important;color:#f2d58e!important;
+ border:1px solid #c9ac6b!important;border-radius:7px!important;
+ opacity:1!important;box-shadow:0 2px 6px rgba(0,0,0,.18)!important;
+}
+#app #tab-security button.password-visibility-toggle *,
+#app #tab-security button.password-visibility-toggle svg{
+ color:#f2d58e!important;stroke:#f2d58e!important;fill:none!important;
+ opacity:1!important;visibility:visible!important;
+}
+#app #tab-security button.password-visibility-toggle:hover{
+ background:#1c4678!important;border-color:#f0d38d!important;
+}
+#app #tab-security button.password-visibility-toggle:focus-visible{
+ outline:2px solid #f0d38d!important;outline-offset:2px!important;
+}
 </style></head><body>
 <div id="loginView" class="login-wrap"><div class="login-card"><div class="brand"><img src="../anvika-logo.jpg" alt="ANVIKA"><span>ADMIN PORTAL</span></div><h1>Welcome back</h1><p class="muted">Sign in to manage your ANVIKA website.</p><form id="loginForm" onsubmit="return window.anvikaAdminLogin(event);"><label for="email">Admin email</label><input id="email" type="email" autocomplete="username" required><label for="password">Admin password</label><input id="password" type="password" autocomplete="current-password" required><p><button class="btn" type="submit">Secure Login</button> <button class="btn secondary" id="sendMagicLink" type="button">Email me a secure login link</button> <button class="btn secondary" id="forgotPassword" type="button">Forgot password?</button> <a class="btn secondary" href="recover.html" style="display:inline-block;text-decoration:none">Admin recovery</a></p></form><form id="resetForm" class="hidden"><label for="newPassword">New password</label><input id="newPassword" type="password" minlength="12" autocomplete="new-password" required><label for="confirmPassword">Confirm new password</label><input id="confirmPassword" type="password" minlength="12" autocomplete="new-password" required><p><button class="btn" type="submit">Update password</button></p></form><div id="loginMessage" class="status hidden" role="status"></div></div></div>
 
