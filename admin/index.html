@@ -820,6 +820,29 @@ html body #app #tab-enquiries #enquirySort option{
 html body #app #tab-enquiries #enquirySearch,
 html body #app #tab-enquiries #enquiryFilter,
 html body #app #tab-enquiries #enquirySort{font-weight:600!important}
+</style><style id="anvika-testimonial-textarea-final">
+/* Client story editor textarea — deep navy field with readable ivory text and gold edge. */
+html body #app #tab-testimonials #managedTestimonialsInput{
+ background:#0b1d3a!important;
+ background-image:none!important;
+ color:#f7f4ea!important;
+ -webkit-text-fill-color:#f7f4ea!important;
+ border:1.5px solid #d6b96f!important;
+ border-radius:12px!important;
+ box-shadow:inset 0 2px 8px rgba(0,0,0,.28)!important;
+ caret-color:#f2d58e!important;
+}
+html body #app #tab-testimonials #managedTestimonialsInput::placeholder{
+ color:#d9c58e!important;
+ -webkit-text-fill-color:#d9c58e!important;
+ opacity:1!important;
+}
+html body #app #tab-testimonials #managedTestimonialsInput:focus{
+ outline:2px solid #e7cb7e!important;
+ outline-offset:2px!important;
+ border-color:#f2d58e!important;
+ box-shadow:0 0 0 4px rgba(214,185,111,.16),inset 0 2px 8px rgba(0,0,0,.28)!important;
+}
 </style></head><body>
 <div id="loginView" class="login-wrap"><div class="login-card"><div class="brand"><img src="../anvika-logo.jpg" alt="ANVIKA"><span>ADMIN PORTAL</span></div><h1>Welcome back</h1><p class="muted">Sign in to manage your ANVIKA website.</p><form id="loginForm"><label for="email">Admin email</label><input id="email" type="email" autocomplete="username" required><label for="password">Admin password</label><input id="password" type="password" autocomplete="current-password" required><p><button class="btn" type="submit">Secure Login</button> <button class="btn secondary" id="forgotPassword" type="button">Forgot password?</button> <a class="btn secondary" href="recover.html" style="display:inline-block;text-decoration:none">Admin recovery</a></p></form><form id="resetForm" class="hidden"><label for="newPassword">New password</label><input id="newPassword" type="password" minlength="12" autocomplete="new-password" required><label for="confirmPassword">Confirm new password</label><input id="confirmPassword" type="password" minlength="12" autocomplete="new-password" required><p><button class="btn" type="submit">Update password</button></p></form><div id="loginMessage" class="status hidden" role="status"></div></div></div>
 <div id="app" class="layout hidden"><aside class="sidebar"><div class="brand"><img src="../anvika-logo.jpg" alt="ANVIKA"><span>ADMIN</span></div><nav>
