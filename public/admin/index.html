@@ -1162,6 +1162,39 @@ html body #app main #tab-testimonials .testimonials-editor-card .testimonials-ed
 html body #app main #tab-testimonials .testimonials-editor-card .testimonials-editor-hero .testimonials-editor-icon{
  background:#173967!important;color:#f2d58e!important;border:1px solid #d6b96f!important;
 }
+</style><style id="anvika-enquiry-search-theme">
+/* ANVIKA enquiries controls — coordinated navy, gold and ivory palette */
+html body #app #tab-enquiries #enquirySearch,
+html body #app #tab-enquiries #enquiryFilter,
+html body #app #tab-enquiries #enquirySort,
+html body #app #tab-enquiries #enquiryDateFrom,
+html body #app #tab-enquiries #enquiryDateTo{
+ background:#0b1d3a!important;
+ color:#f7f8fb!important;
+ border:1.5px solid #c9aa5d!important;
+ border-radius:9px!important;
+ box-shadow:inset 0 1px 3px rgba(0,0,0,.22)!important;
+ color-scheme:dark;
+}
+html body #app #tab-enquiries #enquirySearch::placeholder{
+ color:#d7c58f!important;opacity:1!important;
+}
+html body #app #tab-enquiries #enquirySearch:focus,
+html body #app #tab-enquiries #enquiryFilter:focus,
+html body #app #tab-enquiries #enquirySort:focus,
+html body #app #tab-enquiries #enquiryDateFrom:focus,
+html body #app #tab-enquiries #enquiryDateTo:focus{
+ outline:2px solid #e3c778!important;outline-offset:2px!important;
+ border-color:#f0d68b!important;
+ box-shadow:0 0 0 3px rgba(227,199,120,.18)!important;
+}
+html body #app #tab-enquiries #enquiryFilter option,
+html body #app #tab-enquiries #enquirySort option{
+ background:#0b1d3a!important;color:#f7f8fb!important;
+}
+html body #app #tab-enquiries #enquirySearch,
+html body #app #tab-enquiries #enquiryFilter,
+html body #app #tab-enquiries #enquirySort{font-weight:600!important}
 </style></head><body>
 <div id="loginView" class="login-wrap"><div class="login-card"><div class="brand"><img src="../anvika-logo.jpg" alt="ANVIKA"><span>ADMIN PORTAL</span></div><h1>Welcome back</h1><p class="muted">Sign in to manage your ANVIKA website.</p><form id="loginForm" onsubmit="return window.anvikaAdminLogin(event);"><label for="email">Admin email</label><input id="email" type="email" autocomplete="username" required><label for="password">Admin password</label><input id="password" type="password" autocomplete="current-password" required><p><button class="btn" type="submit">Secure Login</button> <button class="btn secondary" id="sendMagicLink" type="button">Email me a secure login link</button> <button class="btn secondary" id="forgotPassword" type="button">Forgot password?</button> <a class="btn secondary" href="recover.html" style="display:inline-block;text-decoration:none">Admin recovery</a></p></form><form id="resetForm" class="hidden"><label for="newPassword">New password</label><input id="newPassword" type="password" minlength="12" autocomplete="new-password" required><label for="confirmPassword">Confirm new password</label><input id="confirmPassword" type="password" minlength="12" autocomplete="new-password" required><p><button class="btn" type="submit">Update password</button></p></form><div id="loginMessage" class="status hidden" role="status"></div></div></div>
 
