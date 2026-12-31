@@ -1119,6 +1119,24 @@ body,#app,#adminApp,.admin-shell,.dashboard,.main-content,.content-area{color:#f
 #tab-testimonials #feedbackModerationList article button.secondary{
  background:#214779!important;color:#fff!important;border:1px solid #c9ac6b!important;
 }
+</style><style id="anvika-testimonials-safe-head-override">
+/* Testimonials contrast fix — placed in document head so it cannot alter JS export strings. */
+#app #tab-testimonials .testimonials-editor-body{background:#102747!important;color:#f5f7fc!important}
+#app #tab-testimonials .testimonials-editor-guidance{background:#0b1d3a!important;border:1px solid #d6b96f!important;border-left:4px solid #d6b96f!important;color:#f5f7fc!important}
+#app #tab-testimonials .testimonials-editor-guidance strong,#app #tab-testimonials .testimonials-editor-guidance-icon{color:#f2d58e!important}
+#app #tab-testimonials .testimonials-editor-guidance p{color:#eaf0fa!important}
+#app #tab-testimonials .testimonials-editor-guidance a{color:#f2d58e!important}
+#app #tab-testimonials .testimonials-editor-fieldhead label{color:#f2d58e!important}
+#app #tab-testimonials .testimonials-editor-fieldhead small{color:#eaf0fa!important}
+#app #tab-testimonials .testimonials-editor-format{background:#0b1d3a!important;color:#eaf0fa!important;border:1px solid #d6b96f!important}
+#app #tab-testimonials .testimonials-editor-format code{color:#f2d58e!important}
+#app #tab-testimonials #feedbackModerationCard{background:#102747!important;color:#f5f7fc!important;border:1px solid #d6b96f!important}
+#app #tab-testimonials #feedbackModerationCard h2,#app #tab-testimonials #feedbackModerationCard label{color:#f2d58e!important}
+#app #tab-testimonials #feedbackModerationCard p,#app #tab-testimonials #feedbackModerationCard .help{color:#eaf0fa!important}
+#app #tab-testimonials #feedbackModerationList>div,#app #tab-testimonials #feedbackModerationList article{background:linear-gradient(135deg,#0b1d3a,#173967)!important;color:#f5f7fc!important;border:1px solid #d6b96f!important}
+#app #tab-testimonials #feedbackModerationList>div strong,#app #tab-testimonials #feedbackModerationList article strong{color:#f2d58e!important}
+#app #tab-testimonials #feedbackModerationList>div p,#app #tab-testimonials #feedbackModerationList article p{color:#f5f7fc!important}
+#app #tab-testimonials #feedbackModerationList>div small,#app #tab-testimonials #feedbackModerationList article small{color:#eaf0fa!important}
 </style></head><body>
 <div id="loginView" class="login-wrap"><div class="login-card"><div class="brand"><img src="../anvika-logo.jpg" alt="ANVIKA"><span>ADMIN PORTAL</span></div><h1>Welcome back</h1><p class="muted">Sign in to manage your ANVIKA website.</p><form id="loginForm" onsubmit="return window.anvikaAdminLogin(event);"><label for="email">Admin email</label><input id="email" type="email" autocomplete="username" required><label for="password">Admin password</label><input id="password" type="password" autocomplete="current-password" required><p><button class="btn" type="submit">Secure Login</button> <button class="btn secondary" id="sendMagicLink" type="button">Email me a secure login link</button> <button class="btn secondary" id="forgotPassword" type="button">Forgot password?</button> <a class="btn secondary" href="recover.html" style="display:inline-block;text-decoration:none">Admin recovery</a></p></form><form id="resetForm" class="hidden"><label for="newPassword">New password</label><input id="newPassword" type="password" minlength="12" autocomplete="new-password" required><label for="confirmPassword">Confirm new password</label><input id="confirmPassword" type="password" minlength="12" autocomplete="new-password" required><p><button class="btn" type="submit">Update password</button></p></form><div id="loginMessage" class="status hidden" role="status"></div></div></div>
 
@@ -1512,60 +1530,7 @@ function exportTable(kind){
  const rows=getExportRows();if(!rows.length){notify('Export ke liye koi enquiry nahi mili.','error');return}
  const esc=value=>String(value??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
  const table='<table border="1"><thead><tr>'+exportColumns.map(c=>'<th>'+c[1]+'</th>').join('')+'</tr></thead><tbody>'+rows.map(item=>'<tr>'+exportColumns.map(c=>'<td>'+esc(c[0]==='created_at'?(item.created_at?new Date(item.created_at).toLocaleString('en-IN'):''):(item[c[0]]??(c[0]==='status'?'new':'')))+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
- const doc='<!doctype html><html><head><meta charset="utf-8"><title>ANVIKA Enquiries</title></head><body><h2>ANVIKA - Customer Enquiries</h2><p>Exported: '+new Date().toLocaleString('en-IN')+'</p>'+table+'<style id="anvika-testimonials-last-loaded-override">
-/* LAST-LOADED override for Testimonials: replace the pale editor and feedback cards. */
-html body #app main #tab-testimonials .testimonials-editor-card .testimonials-editor-body{
- background:#102747!important;background-image:linear-gradient(135deg,#0b1d3a,#173967)!important;
- color:#f5f7fc!important;border-top:2px solid #d6b96f!important;
-}
-html body #app main #tab-testimonials .testimonials-editor-body .testimonials-editor-guidance{
- background:#0b1d3a!important;background-image:none!important;
- border:1px solid #d6b96f!important;border-left:4px solid #d6b96f!important;
- color:#f5f7fc!important;
-}
-html body #app main #tab-testimonials .testimonials-editor-body .testimonials-editor-guidance strong,
-html body #app main #tab-testimonials .testimonials-editor-body .testimonials-editor-guidance-icon{
- color:#f2d58e!important;
-}
-html body #app main #tab-testimonials .testimonials-editor-body .testimonials-editor-guidance p{
- color:#eaf0fa!important;
-}
-html body #app main #tab-testimonials .testimonials-editor-body .testimonials-editor-guidance a{
- color:#f2d58e!important;
-}
-html body #app main #tab-testimonials .testimonials-editor-body .testimonials-editor-fieldhead label{
- color:#f2d58e!important;
-}
-html body #app main #tab-testimonials .testimonials-editor-body .testimonials-editor-fieldhead small{
- color:#eaf0fa!important;
-}
-html body #app main #tab-testimonials .testimonials-editor-body .testimonials-editor-form textarea{
- background:#f8fbff!important;color:#142b49!important;
-}
-html body #app main #tab-testimonials .testimonials-editor-body .testimonials-editor-format{
- background:#0b1d3a!important;color:#eaf0fa!important;border:1px solid #d6b96f!important;
-}
-html body #app main #tab-testimonials .testimonials-editor-body .testimonials-editor-format code{
- color:#f2d58e!important;
-}
-html body #app main #tab-testimonials #feedbackModerationCard #feedbackModerationList>div,
-html body #app main #tab-testimonials #feedbackModerationCard #feedbackModerationList article{
- background:#102b57!important;background-image:linear-gradient(135deg,#0b1d3a,#173967)!important;
- color:#f5f7fc!important;border:1px solid #d6b96f!important;
-}
-html body #app main #tab-testimonials #feedbackModerationCard #feedbackModerationList>div *,
-html body #app main #tab-testimonials #feedbackModerationCard #feedbackModerationList article *{
- color:#f5f7fc!important;
-}
-html body #app main #tab-testimonials #feedbackModerationCard #feedbackModerationList>div strong,
-html body #app main #tab-testimonials #feedbackModerationCard #feedbackModerationList article strong{
- color:#f2d58e!important;
-}
-html body #app main #tab-testimonials #feedbackModerationCard #feedbackModerationList>div small,
-html body #app main #tab-testimonials #feedbackModerationCard #feedbackModerationList article small{
- color:#eaf0fa!important;
-}
-</style></body></html>';
+ const doc='<!doctype html><html><head><meta charset="utf-8"><title>ANVIKA Enquiries</title></head><body><h2>ANVIKA - Customer Enquiries</h2><p>Exported: '+new Date().toLocaleString('en-IN')+'</p>'+table+'</body></html>';
  const mime=kind==='word'?'application/msword':'application/vnd.ms-excel';
  const ext=kind==='word'?'doc':'xls';
  const url=URL.createObjectURL(new Blob(['\uFEFF',doc],{type:mime+';charset=utf-8'}));
