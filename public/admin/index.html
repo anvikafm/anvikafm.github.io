@@ -848,6 +848,25 @@ body,#app,#adminApp,.admin-shell,.dashboard,.main-content,.content-area{color:#f
 }
 #app #tab-logo>.main-card button:not(.secondary){color:#14233d!important}
 #app #tab-logo>.main-card img{object-fit:contain!important}
+</style><style id="anvika-logo-preview-contrast">
+/* Logo preview panel: navy/gold text on its pale preview surface */
+#app #tab-logo .uploadbox .owner-upload-preview{
+ background:linear-gradient(135deg,#102b57,#173967)!important;
+ border:1px solid #c9ac6b!important;
+ border-radius:10px!important;
+ color:#f2d58e!important;
+}
+#app #tab-logo .uploadbox .owner-upload-preview *,
+#app #tab-logo .uploadbox .owner-upload-preview .help,
+#app #tab-logo .uploadbox .owner-upload-preview strong,
+#app #tab-logo .uploadbox .owner-upload-preview small{
+ color:#f2d58e!important;
+ opacity:1!important;
+}
+#app #tab-logo .uploadbox .owner-upload-preview img{
+ background:#fff!important;object-fit:contain!important;
+ border:1px solid #c9ac6b!important;border-radius:8px!important;
+}
 </style></head><body>
 <div id="loginView" class="login-wrap"><div class="login-card"><div class="brand"><img src="../anvika-logo.jpg" alt="ANVIKA"><span>ADMIN PORTAL</span></div><h1>Welcome back</h1><p class="muted">Sign in to manage your ANVIKA website.</p><form id="loginForm" onsubmit="return window.anvikaAdminLogin(event);"><label for="email">Admin email</label><input id="email" type="email" autocomplete="username" required><label for="password">Admin password</label><input id="password" type="password" autocomplete="current-password" required><p><button class="btn" type="submit">Secure Login</button> <button class="btn secondary" id="sendMagicLink" type="button">Email me a secure login link</button> <button class="btn secondary" id="forgotPassword" type="button">Forgot password?</button> <a class="btn secondary" href="recover.html" style="display:inline-block;text-decoration:none">Admin recovery</a></p></form><form id="resetForm" class="hidden"><label for="newPassword">New password</label><input id="newPassword" type="password" minlength="12" autocomplete="new-password" required><label for="confirmPassword">Confirm new password</label><input id="confirmPassword" type="password" minlength="12" autocomplete="new-password" required><p><button class="btn" type="submit">Update password</button></p></form><div id="loginMessage" class="status hidden" role="status"></div></div></div>
 
