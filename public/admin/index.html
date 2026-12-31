@@ -1218,6 +1218,32 @@ html body #app #tab-testimonials #managedTestimonialsInput:focus{
  border-color:#f2d58e!important;
  box-shadow:0 0 0 4px rgba(214,185,111,.16),inset 0 2px 8px rgba(0,0,0,.28)!important;
 }
+</style><style id="anvika-testimonial-format-code-final">
+/* Gold-on-navy formatting example in the Testimonials editor */
+html body #app #tab-testimonials #testimonialsForm .testimonials-editor-format{
+ background:#0b1d3a!important;
+ border:1.5px solid #d6b96f!important;
+ color:#f7f4ea!important;
+}
+html body #app #tab-testimonials #testimonialsForm .testimonials-editor-format .testimonials-format-mark{
+ background:#173967!important;
+ color:#f2d58e!important;
+ border:1px solid #d6b96f!important;
+}
+html body #app #tab-testimonials #testimonialsForm .testimonials-editor-format code{
+ display:inline-block!important;
+ background:#173967!important;
+ color:#f2d58e!important;
+ -webkit-text-fill-color:#f2d58e!important;
+ border:1px solid #c9aa5d!important;
+ border-radius:6px!important;
+ padding:7px 10px!important;
+ font-weight:700!important;
+}
+html body #app #tab-testimonials #testimonialsForm .testimonials-editor-format small{
+ color:#f7f4ea!important;
+ -webkit-text-fill-color:#f7f4ea!important;
+}
 </style></head><body>
 <div id="loginView" class="login-wrap"><div class="login-card"><div class="brand"><img src="../anvika-logo.jpg" alt="ANVIKA"><span>ADMIN PORTAL</span></div><h1>Welcome back</h1><p class="muted">Sign in to manage your ANVIKA website.</p><form id="loginForm" onsubmit="return window.anvikaAdminLogin(event);"><label for="email">Admin email</label><input id="email" type="email" autocomplete="username" required><label for="password">Admin password</label><input id="password" type="password" autocomplete="current-password" required><p><button class="btn" type="submit">Secure Login</button> <button class="btn secondary" id="sendMagicLink" type="button">Email me a secure login link</button> <button class="btn secondary" id="forgotPassword" type="button">Forgot password?</button> <a class="btn secondary" href="recover.html" style="display:inline-block;text-decoration:none">Admin recovery</a></p></form><form id="resetForm" class="hidden"><label for="newPassword">New password</label><input id="newPassword" type="password" minlength="12" autocomplete="new-password" required><label for="confirmPassword">Confirm new password</label><input id="confirmPassword" type="password" minlength="12" autocomplete="new-password" required><p><button class="btn" type="submit">Update password</button></p></form><div id="loginMessage" class="status hidden" role="status"></div></div></div>
 
