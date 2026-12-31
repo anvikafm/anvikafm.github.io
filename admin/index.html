@@ -589,6 +589,57 @@ body,#app,#adminApp,.admin-shell,.dashboard,.main-content,.content-area{color:#f
 #app #tab-faq .faq-admin-note strong{color:#f2d58e!important}
 #app #tab-faq button.secondary{background:#214779!important;color:#fff!important;border:1px solid #c9ac6b!important}
 #app #tab-faq button:not(.secondary){color:#14233d!important}
+</style><style id="anvika-testimonials-guidance-navy-gold">
+/* Testimonials editor body: override legacy light-card rule with readable navy/gold surfaces. */
+#app #tab-testimonials .testimonials-editor-body{
+ background:linear-gradient(145deg,#102747,#142f5b)!important;
+ color:#f4f7ff!important;border-top:1px solid #c9ac6b!important;
+}
+#app #tab-testimonials .testimonials-editor-guidance{
+ background:linear-gradient(145deg,#0b1d3a,#173967)!important;
+ border:1px solid #c9ac6b!important;border-left:4px solid #c9ac6b!important;
+ color:#f4f7ff!important;box-shadow:0 8px 22px rgba(0,0,0,.18)!important;
+}
+#app #tab-testimonials .testimonials-editor-guidance *,
+#app #tab-testimonials .testimonials-editor-guidance strong{
+ color:#f2d58e!important;opacity:1!important;
+}
+#app #tab-testimonials .testimonials-editor-guidance p,
+#app #tab-testimonials .testimonials-editor-guidance li{
+ color:#e4edf9!important;
+}
+#app #tab-testimonials .testimonials-editor-guidance a{
+ color:#f2d58e!important;text-decoration:underline!important;
+}
+#app #tab-testimonials .testimonials-editor-fieldhead label,
+#app #tab-testimonials .testimonials-editor-fieldhead strong{
+ color:#f2d58e!important;
+}
+#app #tab-testimonials .testimonials-editor-fieldhead span,
+#app #tab-testimonials .testimonials-editor-fieldhead small{
+ color:#e4edf9!important;
+}
+#app #tab-testimonials .testimonials-editor-form textarea{
+ background:#f8fbff!important;color:#142b49!important;
+ border:1px solid #9db0ca!important;
+}
+#app #tab-testimonials .testimonials-editor-form textarea::placeholder{
+ color:#667a95!important;opacity:1!important;
+}
+#app #tab-testimonials .testimonials-editor-format{
+ background:#0b1d3a!important;border:1px solid #49678e!important;
+ color:#e4edf9!important;
+}
+#app #tab-testimonials .testimonials-editor-format *,
+#app #tab-testimonials .testimonials-editor-format code{
+ color:#f2d58e!important;
+}
+#app #tab-testimonials .testimonials-editor-actions .btn.secondary{
+ background:#214779!important;color:#fff!important;border:1px solid #c9ac6b!important;
+}
+#app #tab-testimonials .testimonials-editor-actions .btn:first-child{
+ background:linear-gradient(110deg,#e0c47e,#c5a052)!important;color:#102947!important;
+}
 </style></head><body>
 <div id="loginView" class="login-wrap"><div class="login-card"><div class="brand"><img src="../anvika-logo.jpg" alt="ANVIKA"><span>ADMIN PORTAL</span></div><h1>Welcome back</h1><p class="muted">Sign in to manage your ANVIKA website.</p><form id="loginForm"><label for="email">Admin email</label><input id="email" type="email" autocomplete="username" required><label for="password">Admin password</label><input id="password" type="password" autocomplete="current-password" required><p><button class="btn" type="submit">Secure Login</button> <button class="btn secondary" id="forgotPassword" type="button">Forgot password?</button> <a class="btn secondary" href="recover.html" style="display:inline-block;text-decoration:none">Admin recovery</a></p></form><form id="resetForm" class="hidden"><label for="newPassword">New password</label><input id="newPassword" type="password" minlength="12" autocomplete="new-password" required><label for="confirmPassword">Confirm new password</label><input id="confirmPassword" type="password" minlength="12" autocomplete="new-password" required><p><button class="btn" type="submit">Update password</button></p></form><div id="loginMessage" class="status hidden" role="status"></div></div></div>
 <div id="app" class="layout hidden"><aside class="sidebar"><div class="brand"><img src="../anvika-logo.jpg" alt="ANVIKA"><span>ADMIN</span></div><nav>
