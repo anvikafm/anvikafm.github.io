@@ -1512,7 +1512,60 @@ function exportTable(kind){
  const rows=getExportRows();if(!rows.length){notify('Export ke liye koi enquiry nahi mili.','error');return}
  const esc=value=>String(value??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
  const table='<table border="1"><thead><tr>'+exportColumns.map(c=>'<th>'+c[1]+'</th>').join('')+'</tr></thead><tbody>'+rows.map(item=>'<tr>'+exportColumns.map(c=>'<td>'+esc(c[0]==='created_at'?(item.created_at?new Date(item.created_at).toLocaleString('en-IN'):''):(item[c[0]]??(c[0]==='status'?'new':'')))+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
- const doc='<!doctype html><html><head><meta charset="utf-8"><title>ANVIKA Enquiries</title></head><body><h2>ANVIKA - Customer Enquiries</h2><p>Exported: '+new Date().toLocaleString('en-IN')+'</p>'+table+'</body></html>';
+ const doc='<!doctype html><html><head><meta charset="utf-8"><title>ANVIKA Enquiries</title></head><body><h2>ANVIKA - Customer Enquiries</h2><p>Exported: '+new Date().toLocaleString('en-IN')+'</p>'+table+'<style id="anvika-testimonials-last-loaded-override">
+/* LAST-LOADED override for Testimonials: replace the pale editor and feedback cards. */
+html body #app main #tab-testimonials .testimonials-editor-card .testimonials-editor-body{
+ background:#102747!important;background-image:linear-gradient(135deg,#0b1d3a,#173967)!important;
+ color:#f5f7fc!important;border-top:2px solid #d6b96f!important;
+}
+html body #app main #tab-testimonials .testimonials-editor-body .testimonials-editor-guidance{
+ background:#0b1d3a!important;background-image:none!important;
+ border:1px solid #d6b96f!important;border-left:4px solid #d6b96f!important;
+ color:#f5f7fc!important;
+}
+html body #app main #tab-testimonials .testimonials-editor-body .testimonials-editor-guidance strong,
+html body #app main #tab-testimonials .testimonials-editor-body .testimonials-editor-guidance-icon{
+ color:#f2d58e!important;
+}
+html body #app main #tab-testimonials .testimonials-editor-body .testimonials-editor-guidance p{
+ color:#eaf0fa!important;
+}
+html body #app main #tab-testimonials .testimonials-editor-body .testimonials-editor-guidance a{
+ color:#f2d58e!important;
+}
+html body #app main #tab-testimonials .testimonials-editor-body .testimonials-editor-fieldhead label{
+ color:#f2d58e!important;
+}
+html body #app main #tab-testimonials .testimonials-editor-body .testimonials-editor-fieldhead small{
+ color:#eaf0fa!important;
+}
+html body #app main #tab-testimonials .testimonials-editor-body .testimonials-editor-form textarea{
+ background:#f8fbff!important;color:#142b49!important;
+}
+html body #app main #tab-testimonials .testimonials-editor-body .testimonials-editor-format{
+ background:#0b1d3a!important;color:#eaf0fa!important;border:1px solid #d6b96f!important;
+}
+html body #app main #tab-testimonials .testimonials-editor-body .testimonials-editor-format code{
+ color:#f2d58e!important;
+}
+html body #app main #tab-testimonials #feedbackModerationCard #feedbackModerationList>div,
+html body #app main #tab-testimonials #feedbackModerationCard #feedbackModerationList article{
+ background:#102b57!important;background-image:linear-gradient(135deg,#0b1d3a,#173967)!important;
+ color:#f5f7fc!important;border:1px solid #d6b96f!important;
+}
+html body #app main #tab-testimonials #feedbackModerationCard #feedbackModerationList>div *,
+html body #app main #tab-testimonials #feedbackModerationCard #feedbackModerationList article *{
+ color:#f5f7fc!important;
+}
+html body #app main #tab-testimonials #feedbackModerationCard #feedbackModerationList>div strong,
+html body #app main #tab-testimonials #feedbackModerationCard #feedbackModerationList article strong{
+ color:#f2d58e!important;
+}
+html body #app main #tab-testimonials #feedbackModerationCard #feedbackModerationList>div small,
+html body #app main #tab-testimonials #feedbackModerationCard #feedbackModerationList article small{
+ color:#eaf0fa!important;
+}
+</style></body></html>';
  const mime=kind==='word'?'application/msword':'application/vnd.ms-excel';
  const ext=kind==='word'?'doc':'xls';
  const url=URL.createObjectURL(new Blob(['\uFEFF',doc],{type:mime+';charset=utf-8'}));
