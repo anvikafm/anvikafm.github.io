@@ -1450,7 +1450,7 @@ html body #app #tab-testimonials input#feedbackSearch:focus{
 <form id="careersForm" class="form-grid">
 <div><label>Careers section</label><select name="careersEnabled"><option value="false">Hidden from public</option><option value="true">Show on public website</option></select></div>
 <div><label>Careers contact email</label><input name="careerEmail" type="email" maxlength="220" placeholder="careers@example.com"></div>
-<div class="full"><label>Job openings — Excel-style vacancy sheet</label><div class="career-sheet-wrap"><div class="career-sheet-toolbar"><span>Enter each vacancy in its own row, like an Excel sheet.</span><button class="btn secondary" type="button" id="addCareerVacancy">＋ Add Vacancy</button></div><div class="career-sheet-scroll"><table class="career-sheet"><thead><tr><th>Job Title *</th><th>Department</th><th>Vacancies</th><th>Location</th><th>Salary</th><th>Qualification</th><th>Experience</th><th>Job Type</th><th>Last Date</th><th>Job Description</th><th>Action</th></tr></thead><tbody id="careerVacancyRows"></tbody></table></div><small class="help">Fill one row per vacancy. Use Add Vacancy to create another row. Existing published vacancies will load here automatically.</small></div><textarea name="careerPositions" maxlength="8000" rows="7" hidden aria-hidden="true"></textarea><style>.career-sheet-wrap{border:1px solid #c9ac6b;border-radius:12px;padding:12px;background:#102747}.career-sheet-toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;color:#f2d58e}.career-sheet-scroll{overflow-x:auto;border:1px solid #c9ac6b;border-radius:9px}.career-sheet{border-collapse:separate;border-spacing:0;min-width:1500px;width:100%;background:#f4f0e5;color:#102747}.career-sheet th{background:#102747;color:#f2d58e;padding:10px 8px;text-align:left;font-size:12px;position:sticky;top:0}.career-sheet td{padding:6px;border-top:1px solid #d5c69f;border-right:1px solid #ded5c1}.career-sheet input,.career-sheet select{width:100%;min-width:100px;box-sizing:border-box;border:1px solid #b8a77d;border-radius:6px;padding:9px 8px;background:#fff;color:#102747;font:inherit}.career-sheet td:first-child input{min-width:155px}.career-sheet td:last-child input{min-width:240px}.career-sheet .remove-vacancy{background:#7b2c40;color:white;border:0;border-radius:6px;padding:8px 10px;cursor:pointer}.career-sheet input:focus,.career-sheet select:focus{outline:2px solid #c9ac6b;outline-offset:1px}@media(max-width:700px){.career-sheet-wrap{padding:8px}}</style></div>
+<div class="full"><label>Job openings — Add vacancies one by one</label><div class="career-sheet-wrap"><div class="career-sheet-toolbar"><span>Har vacancy alag form mein bharein. Sirf selected vacancies public website par publish hongi.</span><button class="btn secondary" type="button" id="addCareerVacancy">＋ Add Another Vacancy</button></div><div id="careerVacancyRows" class="career-vacancy-list"></div><small class="help">“Publish on website” ko sirf un vacancies ke liye select karein jinhe public ko dikhana hai. Baaki drafts save rahenge.</small></div><textarea name="careerPositions" maxlength="8000" hidden aria-hidden="true"></textarea><textarea name="careerDraftPositions" maxlength="16000" hidden aria-hidden="true"></textarea><style>.career-vacancy-list{display:grid;gap:14px}.career-vacancy-card{background:#102747;border:1px solid #c9ac6b;border-radius:12px;padding:15px;color:#f5f7fb}.career-vacancy-card h3{color:#f2d58e;margin:0 0 12px}.career-vacancy-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.career-vacancy-fields label{color:#f2d58e;font-size:12px}.career-vacancy-fields input,.career-vacancy-fields select{display:block;width:100%;box-sizing:border-box;margin-top:5px;background:#fff;color:#102747;border:1px solid #c9ac6b;border-radius:7px;padding:10px;min-height:40px}.career-vacancy-footer{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:13px;padding-top:12px;border-top:1px solid #49617e}.career-publish-choice{display:flex;align-items:center;gap:8px;color:#f2d58e;font-weight:700}.career-publish-choice input{width:18px;height:18px;accent-color:#c9ac6b}.career-vacancy-card .remove-vacancy{background:#7b2c40;color:white;border:0;border-radius:7px;padding:9px 13px;cursor:pointer}@media(max-width:700px){.career-vacancy-fields{grid-template-columns:1fr}}</style></div><style>.career-sheet-wrap{border:1px solid #c9ac6b;border-radius:12px;padding:12px;background:#102747}.career-sheet-toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;color:#f2d58e}.career-sheet-scroll{overflow-x:auto;border:1px solid #c9ac6b;border-radius:9px}.career-sheet{border-collapse:separate;border-spacing:0;min-width:1500px;width:100%;background:#f4f0e5;color:#102747}.career-sheet th{background:#102747;color:#f2d58e;padding:10px 8px;text-align:left;font-size:12px;position:sticky;top:0}.career-sheet td{padding:6px;border-top:1px solid #d5c69f;border-right:1px solid #ded5c1}.career-sheet input,.career-sheet select{width:100%;min-width:100px;box-sizing:border-box;border:1px solid #b8a77d;border-radius:6px;padding:9px 8px;background:#fff;color:#102747;font:inherit}.career-sheet td:first-child input{min-width:155px}.career-sheet td:last-child input{min-width:240px}.career-sheet .remove-vacancy{background:#7b2c40;color:white;border:0;border-radius:6px;padding:8px 10px;cursor:pointer}.career-sheet input:focus,.career-sheet select:focus{outline:2px solid #c9ac6b;outline-offset:1px}@media(max-width:700px){.career-sheet-wrap{padding:8px}}</style></div>
 <div class="full"><button class="btn" type="submit">Save & Publish Vacancies</button> <a class="btn secondary" href="../#managed-careers" target="_blank" rel="noopener">View Public Careers ↗</a></div>
 </form></div>
 <div class="main-card career-admin" style="margin-top:20px"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><div><h2>Applications Received</h2><p class="help">Review candidate details, update status and export applications to CSV / Excel.</p></div><div><button class="btn secondary" id="refreshCareerApps" type="button">↻ Refresh</button> <button class="btn" id="exportCareerApps" type="button">↓ Export All Applications</button></div></div>
@@ -1920,39 +1920,50 @@ $('exportCareerApps').onclick=async()=>{
  }catch(err){notify('Export failed: '+err.message,'error')}
  finally{button.disabled=false;button.textContent=oldLabel}
 };
-const careerVacancyFields=['Job Title','Department','Vacancies','Location','Salary','Qualification','Experience','Job Type','Last Date','Job Description'];
+const careerVacancyFields=['Job Title','Department','Number of Vacancies','Location','Salary','Qualification','Experience','Job Type','Last Date','Job Description'];
 const careerVacancyRows=$('careerVacancyRows');
 const careerPositionsField=$('careersForm').elements.careerPositions;
-const renderCareerVacancyRows=(raw='')=>{
+const careerDraftField=$('careersForm').elements.careerDraftPositions;
+const renderCareerVacancyRows=(raw='',draftMode=false)=>{
  careerVacancyRows.innerHTML='';
- const entries=String(raw||'').split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
- const data=entries.length?entries.map(line=>{const p=line.split('|').map(x=>x.trim());return p.length>1?p:[p[0]||''];}):[['']];
- entries.forEach(()=>{});
- data.forEach(values=>addCareerVacancyRow(values));
+ const entries=String(raw||'').split(/\\r?\\n/).map(x=>x.trim()).filter(Boolean);
+ const data=entries.length?entries.map(line=>{const p=line.split('|').map(x=>x.trim());return {values:p.slice(0,10),publish:draftMode?p[10]!=='false':true};}):[{values:[],publish:false}];
+ data.forEach(item=>addCareerVacancyRow(item.values,item.publish));
  syncCareerVacancyRows();
 };
 const syncCareerVacancyRows=()=>{
- const lines=[...careerVacancyRows.querySelectorAll('tr')].map(tr=>[...tr.querySelectorAll('input')].map(input=>input.value.trim()));
- careerPositionsField.value=lines.filter(row=>row.some(Boolean)).map(row=>row.join(' | ')).join('\\n').slice(0,8000);
+ const all=[...careerVacancyRows.querySelectorAll('.career-vacancy-card')].map(card=>{
+  const values=[...card.querySelectorAll('[data-vacancy-field]')].map(input=>input.value.trim());
+  return {values,publish:card.querySelector('[data-vacancy-publish]').checked};
+ }).filter(item=>item.values.some(Boolean));
+ careerDraftField.value=all.map(item=>item.values.join(' | ')+' | '+String(item.publish)).join('\\n').slice(0,16000);
+ careerPositionsField.value=all.filter(item=>item.publish&&item.values[0]).map(item=>item.values.join(' | ')).join('\\n').slice(0,8000);
 };
-const addCareerVacancyRow=(values=[])=>{
- const tr=document.createElement('tr');
+const addCareerVacancyRow=(values=[],publish=false)=>{
+ const card=document.createElement('article');card.className='career-vacancy-card';
+ const heading=document.createElement('h3');heading.textContent='Vacancy '+(careerVacancyRows.children.length+1);card.append(heading);
+ const fields=document.createElement('div');fields.className='career-vacancy-fields';
  careerVacancyFields.forEach((field,i)=>{
-  const td=document.createElement('td');const input=document.createElement('input');
-  input.type=i===8?'text':'text';input.placeholder=field;input.setAttribute('aria-label',field);
-  input.value=values[i]||'';input.maxLength=i===9?500:180;
-  if(i===2){input.type='number';input.min='1';input.step='1';input.placeholder='1';}
-  if(i===8){input.placeholder='DD-MM-YYYY';}
-  input.addEventListener('input',syncCareerVacancyRows);td.append(input);tr.append(td);
+  const label=document.createElement('label');label.textContent=field+(i===0?' *':'');
+  let input;
+  if(i===7){input=document.createElement('select');['Select job type','Full-time','Part-time','Contract','Temporary','Internship'].forEach((v,n)=>{const op=document.createElement('option');op.value=n?v:'';op.textContent=v;input.append(op)});}
+  else{input=document.createElement('input');input.type=i===2?'number':i===8?'date':'text';if(i===2){input.min='1';input.step='1';input.placeholder='e.g. 2'}if(i===9)input.maxLength=500;}
+  input.dataset.vacancyField=String(i);input.setAttribute('aria-label',field);input.value=values[i]||'';
+  input.addEventListener('input',syncCareerVacancyRows);input.addEventListener('change',syncCareerVacancyRows);
+  label.append(input);fields.append(label);
  });
- const action=document.createElement('td');const remove=document.createElement('button');
- remove.type='button';remove.className='remove-vacancy';remove.textContent='Remove';
- remove.addEventListener('click',()=>{tr.remove();if(!careerVacancyRows.children.length)addCareerVacancyRow();syncCareerVacancyRows();});
- action.append(remove);tr.append(action);careerVacancyRows.append(tr);
+ card.append(fields);
+ const footer=document.createElement('div');footer.className='career-vacancy-footer';
+ const choice=document.createElement('label');choice.className='career-publish-choice';
+ const check=document.createElement('input');check.type='checkbox';check.checked=publish;check.dataset.vacancyPublish='true';check.addEventListener('change',syncCareerVacancyRows);
+ choice.append(check,document.createTextNode('Publish this vacancy on public website'));
+ const remove=document.createElement('button');remove.type='button';remove.className='remove-vacancy';remove.textContent='Remove vacancy';
+ remove.addEventListener('click',()=>{card.remove();[...careerVacancyRows.children].forEach((node,index)=>{node.querySelector('h3').textContent='Vacancy '+(index+1)});if(!careerVacancyRows.children.length)addCareerVacancyRow();syncCareerVacancyRows();});
+ footer.append(choice,remove);card.append(footer);careerVacancyRows.append(card);
 };
-$('addCareerVacancy').addEventListener('click',()=>{addCareerVacancyRow();syncCareerVacancyRows();});
+$('addCareerVacancy').addEventListener('click',()=>{addCareerVacancyRow([],false);syncCareerVacancyRows();});
 $('careersForm').onsubmit=async e=>{e.preventDefault();try{await saveSettings(readFields('careersForm'));notify('Careers and job openings published.')}catch(err){notify(err.message,'error')}};
-renderCareerVacancyRows(settings.careerPositions||'');
+renderCareerVacancyRows(settings.careerDraftPositions||settings.careerPositions||'',!!settings.careerDraftPositions);
 $('careersForm').elements.careersEnabled.value=String(settings.careersEnabled||'false');
 $('careersForm').elements.careerEmail.value=settings.careerEmail||'';
 $('refreshCareerApps').addEventListener('click',()=>{});
