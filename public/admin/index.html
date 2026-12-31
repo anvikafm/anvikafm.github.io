@@ -1925,7 +1925,7 @@ const careerVacancyRows=$('careerVacancyRows');
 const careerPositionsField=$('careersForm').elements.careerPositions;
 const renderCareerVacancyRows=(raw='')=>{
  careerVacancyRows.innerHTML='';
- const entries=String(raw||'').split(/\\r?\\n/).map(x=>x.trim()).filter(Boolean);
+ const entries=String(raw||'').split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
  const data=entries.length?entries.map(line=>{const p=line.split('|').map(x=>x.trim());return p.length>1?p:[p[0]||''];}):[['']];
  entries.forEach(()=>{});
  data.forEach(values=>addCareerVacancyRow(values));
