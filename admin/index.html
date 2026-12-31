@@ -444,6 +444,35 @@ body,#app,#adminApp,.admin-shell,.dashboard,.main-content,.content-area{color:#f
 #app #tab-security>.main-card>div.main-card:nth-of-type(3) .password-field button.password-visibility-toggle svg{
  stroke:#f2d58e!important;
 }
+</style><style id="anvika-logo-manager-navy-gold">
+/* Logo Manager — navy/gold text contrast, preserve the current logo preview */
+#app #tab-logo>.main-card{
+ background:linear-gradient(145deg,#102747,#142f5b)!important;
+ border:1px solid #c9ac6b!important;color:#f4f7ff!important;
+}
+#app #tab-logo>.main-card>h2,
+#app #tab-logo>.main-card h3{color:#f2d58e!important}
+#app #tab-logo>.main-card>p,
+#app #tab-logo>.main-card .help{color:#e1eaf7!important}
+#app #tab-logo>.main-card>div:not(.logo-preview-wrap),
+#app #tab-logo>.main-card .logo-manager-card{
+ color:#f4f7ff!important;
+}
+#app #tab-logo>.main-card label{color:#f2d58e!important}
+#app #tab-logo>.main-card input[type=file]{
+ background:#0b1d3a!important;color:#fff!important;
+ border:1px solid #c9ac6b!important;border-radius:9px!important;
+}
+#app #tab-logo>.main-card input[type=file]::file-selector-button{
+ background:#c9ac6b!important;color:#10213d!important;
+ border:0!important;border-radius:6px!important;padding:7px 12px!important;
+ font-weight:800!important;
+}
+#app #tab-logo>.main-card button.secondary{
+ background:#214779!important;color:#fff!important;border:1px solid #c9ac6b!important;
+}
+#app #tab-logo>.main-card button:not(.secondary){color:#14233d!important}
+#app #tab-logo>.main-card img{object-fit:contain!important}
 </style></head><body>
 <div id="loginView" class="login-wrap"><div class="login-card"><div class="brand"><img src="../anvika-logo.jpg" alt="ANVIKA"><span>ADMIN PORTAL</span></div><h1>Welcome back</h1><p class="muted">Sign in to manage your ANVIKA website.</p><form id="loginForm"><label for="email">Admin email</label><input id="email" type="email" autocomplete="username" required><label for="password">Admin password</label><input id="password" type="password" autocomplete="current-password" required><p><button class="btn" type="submit">Secure Login</button> <button class="btn secondary" id="forgotPassword" type="button">Forgot password?</button> <a class="btn secondary" href="recover.html" style="display:inline-block;text-decoration:none">Admin recovery</a></p></form><form id="resetForm" class="hidden"><label for="newPassword">New password</label><input id="newPassword" type="password" minlength="12" autocomplete="new-password" required><label for="confirmPassword">Confirm new password</label><input id="confirmPassword" type="password" minlength="12" autocomplete="new-password" required><p><button class="btn" type="submit">Update password</button></p></form><div id="loginMessage" class="status hidden" role="status"></div></div></div>
 <div id="app" class="layout hidden"><aside class="sidebar"><div class="brand"><img src="../anvika-logo.jpg" alt="ANVIKA"><span>ADMIN</span></div><nav>
