@@ -492,6 +492,48 @@ body,#app,#adminApp,.admin-shell,.dashboard,.main-content,.content-area{color:#f
  background:#fff!important;object-fit:contain!important;
  border:1px solid #c9ac6b!important;border-radius:8px!important;
 }
+</style><style id="anvika-careers-navy-gold-contrast">
+/* Careers & Recruitment — fix low-contrast text throughout admin section */
+#app #tab-careers>.main-card,
+#app #tab-careers .main-card{
+ background:linear-gradient(145deg,#102747,#142f5b)!important;
+ border:1px solid #49678e!important;color:#f4f7ff!important;
+}
+#app #tab-careers h2,#app #tab-careers h3,#app #tab-careers h4,
+#app #tab-careers label{color:#f2d58e!important}
+#app #tab-careers p,#app #tab-careers .help,
+#app #tab-careers small,#app #tab-careers .muted{color:#dce7f6!important}
+#app #tab-careers .careers-badge,
+#app #tab-careers .live-recruitment{color:#f2d58e!important}
+#app #tab-careers input:not([type=checkbox]),
+#app #tab-careers textarea,#app #tab-careers select{
+ background:#f8fbff!important;color:#142b49!important;
+ border:1px solid #9db0ca!important;
+}
+#app #tab-careers input::placeholder,#app #tab-careers textarea::placeholder{
+ color:#657992!important;opacity:1!important;
+}
+#app #tab-careers textarea{color:#142b49!important}
+#app #tab-careers textarea::selection,
+#app #tab-careers input::selection{background:#c9ac6b!important;color:#10213d!important}
+#app #tab-careers table{background:#142f5b!important;color:#f4f7ff!important}
+#app #tab-careers table th{background:#0b1d3a!important;color:#f2d58e!important}
+#app #tab-careers table td{background:#173967!important;color:#f4f7ff!important;border-color:#49678e!important}
+#app #tab-careers table tr:nth-child(even) td{background:#193967!important}
+#app #tab-careers .status,#app #tab-careers .notice{
+ background:#0b1d3a!important;color:#f2d58e!important;border:1px solid #c9ac6b!important;
+}
+#app #tab-careers .status *{color:#f2d58e!important}
+#app #tab-careers button.primary,#app #tab-careers button:not(.secondary):not(.danger){
+ color:#14233d!important;
+}
+#app #tab-careers button.secondary{background:#214779!important;color:#fff!important;border:1px solid #c9ac6b!important}
+#app #tab-careers button.danger{color:#fff!important}
+#app #tab-careers a{color:#f2d58e!important}
+#app #tab-careers .cv-preview,#app #tab-careers .application-detail{
+ background:#0b1d3a!important;color:#f4f7ff!important;border:1px solid #49678e!important;
+}
+#app #tab-careers .cv-preview * ,#app #tab-careers .application-detail *{color:#f4f7ff!important}
 </style></head><body>
 <div id="loginView" class="login-wrap"><div class="login-card"><div class="brand"><img src="../anvika-logo.jpg" alt="ANVIKA"><span>ADMIN PORTAL</span></div><h1>Welcome back</h1><p class="muted">Sign in to manage your ANVIKA website.</p><form id="loginForm"><label for="email">Admin email</label><input id="email" type="email" autocomplete="username" required><label for="password">Admin password</label><input id="password" type="password" autocomplete="current-password" required><p><button class="btn" type="submit">Secure Login</button> <button class="btn secondary" id="forgotPassword" type="button">Forgot password?</button> <a class="btn secondary" href="recover.html" style="display:inline-block;text-decoration:none">Admin recovery</a></p></form><form id="resetForm" class="hidden"><label for="newPassword">New password</label><input id="newPassword" type="password" minlength="12" autocomplete="new-password" required><label for="confirmPassword">Confirm new password</label><input id="confirmPassword" type="password" minlength="12" autocomplete="new-password" required><p><button class="btn" type="submit">Update password</button></p></form><div id="loginMessage" class="status hidden" role="status"></div></div></div>
 <div id="app" class="layout hidden"><aside class="sidebar"><div class="brand"><img src="../anvika-logo.jpg" alt="ANVIKA"><span>ADMIN</span></div><nav>
