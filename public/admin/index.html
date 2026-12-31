@@ -1298,6 +1298,46 @@ html body #app #tab-careers input#careerAppSearch:focus{
   outline-offset:2px!important;
   border-color:#c9ac6b!important;
 }
+</style><style id="anvika-logo-upload-palette">
+/* Logo upload panel: warm ivory surface with navy copy and ANVIKA gold accents */
+html body #app #tab-logo .uploadbox{
+ background:#f4f0e5!important;
+ border:2px solid #c9ac6b!important;
+ border-radius:13px!important;
+ color:#102747!important;
+}
+html body #app #tab-logo .uploadbox label,
+html body #app #tab-logo .uploadbox .help,
+html body #app #tab-logo .uploadbox small,
+html body #app #tab-logo .uploadbox p,
+html body #app #tab-logo .uploadbox .owner-upload-caption{
+ color:#102747!important;
+}
+html body #app #tab-logo .uploadbox input[type="file"]{
+ display:block!important;
+ background:#102747!important;
+ color:#f8f5ec!important;
+ border:1px solid #c9ac6b!important;
+ border-radius:9px!important;
+ padding:8px!important;
+}
+html body #app #tab-logo .uploadbox input[type="file"]::file-selector-button{
+ background:#c9ac6b!important;
+ color:#102747!important;
+ border:0!important;
+ border-radius:7px!important;
+ padding:8px 12px!important;
+ font-weight:800!important;
+}
+html body #app #tab-logo .uploadbox .owner-upload-preview{
+ background:#fff!important;
+ color:#102747!important;
+ border:1px solid #c9ac6b!important;
+ border-radius:10px!important;
+}
+html body #app #tab-logo .uploadbox .owner-upload-preview *{
+ color:#102747!important;
+}
 </style></head><body>
 <div id="loginView" class="login-wrap"><div class="login-card"><div class="brand"><img src="../anvika-logo.jpg" alt="ANVIKA"><span>ADMIN PORTAL</span></div><h1>Welcome back</h1><p class="muted">Sign in to manage your ANVIKA website.</p><form id="loginForm" onsubmit="return window.anvikaAdminLogin(event);"><label for="email">Admin email</label><input id="email" type="email" autocomplete="username" required><label for="password">Admin password</label><input id="password" type="password" autocomplete="current-password" required><p><button class="btn" type="submit">Secure Login</button> <button class="btn secondary" id="sendMagicLink" type="button">Email me a secure login link</button> <button class="btn secondary" id="forgotPassword" type="button">Forgot password?</button> <a class="btn secondary" href="recover.html" style="display:inline-block;text-decoration:none">Admin recovery</a></p></form><form id="resetForm" class="hidden"><label for="newPassword">New password</label><input id="newPassword" type="password" minlength="12" autocomplete="new-password" required><label for="confirmPassword">Confirm new password</label><input id="confirmPassword" type="password" minlength="12" autocomplete="new-password" required><p><button class="btn" type="submit">Update password</button></p></form><div id="loginMessage" class="status hidden" role="status"></div></div></div>
 
