@@ -640,6 +640,55 @@ body,#app,#adminApp,.admin-shell,.dashboard,.main-content,.content-area{color:#f
  #app #tab-enquiries #enquiryStats .stat strong{font-size:25px!important}
  #app #tab-enquiries #enquiryStats .stat span{font-size:12px!important}
 }
+</style><style id="anvika-maintenance-navy-gold">
+/* Maintenance Control — navy & gold contrast theme */
+#app #tab-maintenance>.main-card{
+ background:linear-gradient(145deg,#142f5b,#102747)!important;
+ border:1px solid #49678e!important;color:#f5f8ff!important;
+}
+#app #tab-maintenance>.main-card>h2,
+#app #tab-maintenance>.main-card h3{color:#f3d58d!important}
+#app #tab-maintenance>.main-card>p,
+#app #tab-maintenance>.main-card .help{color:#d6e3f5!important}
+#app #tab-maintenance .maintenance-status-card{
+ background:linear-gradient(145deg,#0b1d3a,#142f5b)!important;
+ border:1px solid #c9ac6b!important;box-shadow:0 10px 26px rgba(0,0,0,.2)!important;
+}
+#app #tab-maintenance .maintenance-status-heading h3{color:#f3d58d!important}
+#app #tab-maintenance .maintenance-status-heading p{color:#d6e3f5!important}
+#app #tab-maintenance .maintenance-status-icon{
+ background:#1d3b67!important;border:1px solid #c9ac6b!important;color:#f3d58d!important;
+}
+#app #tab-maintenance .maintenance-status-banner{
+ background:#173967!important;border:1px solid #c9ac6b!important;
+ color:#f8fbff!important;
+}
+#app #tab-maintenance .maintenance-status-banner span{color:#f8fbff!important}
+#app #tab-maintenance .maintenance-status-details{
+ background:#0b1d3a!important;border:1px solid #49678e!important;
+ color:#f1d58e!important;
+}
+#app #tab-maintenance .maintenance-status-details *{color:#f1d58e!important}
+#app #tab-maintenance .maintenance-status-foot,
+#app #tab-maintenance .maintenance-status-foot small{color:#c5d4e9!important}
+#app #tab-maintenance #maintenanceForm label{color:#f3d58d!important}
+#app #tab-maintenance #maintenanceForm .help{color:#d6e3f5!important}
+#app #tab-maintenance #maintenanceForm input:not([type=checkbox]),
+#app #tab-maintenance #maintenanceForm textarea,
+#app #tab-maintenance #maintenanceForm select{
+ background:#0b1d3a!important;color:#fff!important;
+ border:1px solid #6682a8!important;
+}
+#app #tab-maintenance #maintenanceForm input::placeholder,
+#app #tab-maintenance #maintenanceForm textarea::placeholder{color:#b8c9df!important;opacity:1!important}
+#app #tab-maintenance #maintenanceForm select option{background:#102b57!important;color:#fff!important}
+#app #tab-maintenance #maintenanceForm input[type=checkbox]{accent-color:#c9ac6b}
+#app #tab-maintenance>.main-card>.status{
+ background:#0b1d3a!important;border:1px solid #c9ac6b!important;
+ color:#f3d58d!important;
+}
+#app #tab-maintenance>.main-card>.status *{color:#f3d58d!important}
+#app #tab-maintenance .maintenance-status-refresh-btn{color:#fff!important}
 </style></head><body>
 <div id="loginView" class="login-wrap"><div class="login-card"><div class="brand"><img src="../anvika-logo.jpg" alt="ANVIKA"><span>ADMIN PORTAL</span></div><h1>Welcome back</h1><p class="muted">Sign in to manage your ANVIKA website.</p><form id="loginForm" onsubmit="return window.anvikaAdminLogin(event);"><label for="email">Admin email</label><input id="email" type="email" autocomplete="username" required><label for="password">Admin password</label><input id="password" type="password" autocomplete="current-password" required><p><button class="btn" type="submit">Secure Login</button> <button class="btn secondary" id="sendMagicLink" type="button">Email me a secure login link</button> <button class="btn secondary" id="forgotPassword" type="button">Forgot password?</button> <a class="btn secondary" href="recover.html" style="display:inline-block;text-decoration:none">Admin recovery</a></p></form><form id="resetForm" class="hidden"><label for="newPassword">New password</label><input id="newPassword" type="password" minlength="12" autocomplete="new-password" required><label for="confirmPassword">Confirm new password</label><input id="confirmPassword" type="password" minlength="12" autocomplete="new-password" required><p><button class="btn" type="submit">Update password</button></p></form><div id="loginMessage" class="status hidden" role="status"></div></div></div>
 
