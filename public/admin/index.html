@@ -1947,7 +1947,7 @@ const addCareerVacancyRow=(values=[],publish=false)=>{
   const label=document.createElement('label');label.textContent=field+(i===0?' *':'');
   let input;
   if(i===7){input=document.createElement('select');['Select job type','Full-time','Part-time','Contract','Temporary','Internship'].forEach((v,n)=>{const op=document.createElement('option');op.value=n?v:'';op.textContent=v;input.append(op)});}
-  else{input=document.createElement('input');input.type=i===2?'number':i===8?'date':'text';if(i===2){input.min='1';input.step='1';input.placeholder='e.g. 2'}if(i===9)input.maxLength=500;}
+  else{input=document.createElement(i===9?'textarea':'input');input.type=i===2?'number':'text';if(i===2){input.min='1';input.step='1';input.placeholder='e.g. 2'}if(i===8)input.placeholder='DD-MM-YYYY';if(i===9){input.maxLength=500;input.rows=3;}}
   input.dataset.vacancyField=String(i);input.setAttribute('aria-label',field);input.value=values[i]||'';
   input.addEventListener('input',syncCareerVacancyRows);input.addEventListener('change',syncCareerVacancyRows);
   label.append(input);fields.append(label);
